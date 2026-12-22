@@ -50,6 +50,17 @@ def lock(path):
         path.rmdir()
 
 
+def use_edge(robot, target):
+    """Both copies in Microsoft Edge instead of Chrome and Chromium."""
+    changes = [(f, "    New Browser    chromium", "    New Browser    chromium    channel=msedge") for f in robot.rglob("*.r*") if "New Browser    chromium" in f.read_text(encoding="utf-8")]
+    changes += [(robot / "Config/env.resource", "${BROWSER}          chrome", "${BROWSER}          edge"),
+                (target / "playwright.config.ts", "...devices['Desktop Chrome']", "...devices['Desktop Edge'], channel: 'msedge'")]
+    for f, old, new in changes:
+        s = f.read_text(encoding="utf-8")
+        assert old in s, f"{old!r} not in {f}"
+        f.write_text(s.replace(old, new), encoding="utf-8")
+
+
 def kill_tree(p):
     if sys.platform == "win32":
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
@@ -91,6 +102,8 @@ def prepared(tmp_path_factory, app):
             target = shared / "pw"
             shutil.copytree(SKILL / "assets/playwright-template", target)
             shutil.copytree(MIGRATED, target, dirs_exist_ok=True)
+            if os.environ.get("RFMIG_TEST_BROWSER") == "edge":
+                use_edge(shared / "robot", target)
             (target / "node_modules").symlink_to(modules / "node_modules", target_is_directory=True)
             w = shared / "work"
             run_script("discover", shared / "robot", "--out", w, check=True)

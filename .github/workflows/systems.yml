@@ -8,6 +8,11 @@ on:
         type: choice
         options: [windows-latest, ubuntu-latest]
         default: windows-latest
+      browser:
+        description: Browser
+        type: choice
+        options: [chrome, edge]
+        default: chrome
       tests:
         description: Arguments for pytest
         default: tests
@@ -39,4 +44,5 @@ jobs:
       - name: Test
         env:
           TESTS: ${{ inputs.tests }}
+          RFMIG_TEST_BROWSER: ${{ inputs.browser }}
         run: uv run pytest -q -ra --durations=10 ($env:TESTS -split ' ')
