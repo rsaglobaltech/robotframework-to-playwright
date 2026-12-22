@@ -102,6 +102,33 @@ Defects of the skill found here, all fixed:
 - A keyword name held in a variable with one value was not followed when written directly in `Run Keyword`.
 - `manifest.py next` and the report repeated the same cause for each blocked test, five and nine megabytes in Spryker.
 
+## Dental-appointment: a whole project
+
+React, Django and PostgreSQL, revision 3a26b16: 10 suites, 48 tests, all migrated. The originals ran in Firefox, the migrated tests in Chromium.
+
+| Check | Result |
+|---|---|
+| Validation, original three times | 48 of 48 `validated` |
+| Original that always fails in Firefox, because it reads a list without waiting | its reference comes from Chromium, 3 of 3 |
+| The application ignores appointments in conflict | the same test fails in both versions, at the same check; the other 6 of the suite pass in both |
+| The application says "updated" without saving | the same test fails in both versions, at the same check; the other 6 of the suite pass in both |
+
+What a reader should know:
+
+- Nine Python keywords have a declared replacement. The scripts do not compare those with the originals.
+- Two checks of `logout` always pass in the original, because their script has no `return`. They were migrated with the same meaning and prove nothing.
+- When a test of `complete_registration` fails, Playwright prepares the data again and removes a user that two later tests need. They can fail as a consequence.
+- On its first run the application tried to send three real mails with the credentials in its code. All were rejected. After that it ran without access to the internet.
+- One validation reached the 30 second limit while other tests ran on the same computer. Alone, the test takes 11 seconds and passes; the limit was not changed.
+
+Defects of the skill found here, all fixed:
+
+- A variable file imported as a Python module (`Variables    variables`) was reported as missing.
+- When the suite setup and the test made the same check, only one of the two counts was kept, so a lost repetition could go unseen.
+- `option:checked`, which the skill recommends, was rejected as an invented selector.
+- A declared replacement was reported as unused when another function of its file called it.
+- The guide recommended serial mode for tests that share only data. After a failure it skips the rest, and Robot does not. The first migration had this error, 48 of 48 validated with it, and only the fault control showed it.
+
 ## Windows and Linux
 
 The complete suite, browsers included, on GitHub's machines (2026-12-22, commit of REQ-028 to REQ-031): 211 of 211 on Windows (run 51120564646) and 211 of 211 on Linux (run 51120571906). Folder names have spaces and accents.

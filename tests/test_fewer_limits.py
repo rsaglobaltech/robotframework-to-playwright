@@ -134,6 +134,28 @@ def test_req_029_declared_python_keyword(work):
     assert "Make Order" in missing_replacements(pw, "tests/a.spec.ts", g, declared)[0]
 
 
+def test_req_029_a_replacement_used_through_a_helper_of_its_file(tmp_path):
+    """Found in dental-appointment: the test calls a login helper, and the helper calls the replacement beside it."""
+    from rfmig.state import missing_replacements
+    (tmp_path / "support").mkdir()
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "support/backend.ts").write_text("""export function makeOrder() { return 1; }
+const viaConst = async () => makeOrder();
+export async function login() {
+  return viaConst();
+}
+export function unused() { makeOrder(); }
+// login and unused both know makeOrder
+export function other() { return 2; }
+""")
+    g = {"library_keywords": [{"name": "Make Order", "target": "python:Orders"}]}
+    declared = {"makeorder": {"to": "support/backend.ts#makeOrder"}}
+    spec = tmp_path / "tests/a.spec.ts"
+    for body, found in [("login();", 0), ("makeOrder();", 0), ("other();", 1)]:
+        spec.write_text("import * as b from '../support/backend';\n" + body + "\n")
+        assert len(missing_replacements(tmp_path, "tests/a.spec.ts", g, declared)) == found, body
+
+
 # -- REQ-030 -----------------------------------------------------------------------------------------------
 
 def test_req_030_only_the_last_attempt_counts(work):
@@ -162,6 +184,23 @@ def test_req_030_nested_wrappers_and_a_quiet_last_attempt():
     r = [{"k": "a", "retry": [[1, 1]]}, {"k": "b", "retry": [[1, 2], [2, 1]]}, {"k": "c", "retry": [[1, 2], [2, 2]]}, {"k": "d", "retry": []},
          {"retry_end": [2, 2]}, {"retry_end": [1, 2]}, {"k": "e", "retry": [[3, 1]]}, {"retry_end": [3, 2]}]
     assert [x["k"] for x in last_attempts(r)] == ["c", "d"]
+
+
+def test_req_012_a_check_of_the_test_and_of_the_suite_setup_is_counted_in_both(work):
+    """Found in dental-appointment: the count of the suite setup replaced the count of the test, so a lost repetition stayed unseen."""
+    work.write(work.root, a_DOT_robot="""*** Settings ***
+Suite Setup    Same Check    a
+*** Test Cases ***
+One
+    Same Check    b
+    Same Check    c
+*** Keywords ***
+Same Check
+    [Arguments]    ${x}
+    Should Be Equal    ${x}    ${x}
+""")
+    e = baseline(work)["executed"]["a.robot/same-check#1"]
+    assert (e["count"], e["failed"], e["expected"]) == (3, 0, ["a", "b", "c"])
 
 
 # -- REQ-031 -----------------------------------------------------------------------------------------------

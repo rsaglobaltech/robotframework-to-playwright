@@ -33,3 +33,16 @@ mkdir -p plone-run/migration/evidence && plone-runner/up.sh      # http://localh
 ```
 
 Name the installed package in the analysis: copy `plone/app/robotframework` out of the container and pass its parent folder with `--pythonpath`. Run the originals with `--robot "$PWD/plone-runner/robot.sh"`.
+
+## Dental-appointment pilot
+
+`dental-runner/` runs a React and Django application, its database and its Robot suites in containers. The application sends real mail, so its network has no way out and a fake mail server answers. `dental-run/` holds the migration of its 48 tests and is not versioned.
+
+```bash
+git clone https://github.com/shanebishop/dental-appointment projects/dental-appointment      # revision 3a26b16
+docker build --build-context runner=dental-runner -t rf-dental-runner -f dental-runner/Dockerfile projects/dental-appointment
+dental-runner/up.sh                                               # http://localhost, uses port 80
+docker rm -f rf-dental-web rf-dental rf-dental-db; docker network rm rf-dental
+```
+
+Run the originals with `--robot "$PWD/dental-runner/robot.sh"`, and give the URLs of `robot/variables/__init__.py` with `--variable`.

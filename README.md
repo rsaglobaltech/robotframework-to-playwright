@@ -32,12 +32,14 @@ npx specgate check                       # the gate
 ## Known limits
 
 - A click on another element shows only if a later assertion depends on it; fewer clicks give a warning. The content of uploaded files and multipart requests are not compared.
-- An assertion that is always true can be inverted and still says nothing. Someone has to read it.
+- An assertion that is always true can be inverted and still says nothing. Someone has to read it. One example: `Execute Javascript` without `return` always gives an empty value.
 - Of a `Suite Teardown`, clicks, typed texts and requests are compared. Other work only has to run.
 - Data left in the application by one test for another is not detected.
 - A custom Python keyword blocks a test until a person declares its replacement, and an unknown library until someone decides. The scripts do not compare a replacement with the original.
 - A keyword name computed while the test runs blocks the test. A fixed name given to a wrapper is followed.
 - `.tsv`, `.txt` and `.rst` test files are listed but not analyzed.
-- The host guard covers navigation and RequestsLibrary calls, not requests made by pages or Python code.
+- The host guard covers navigation and RequestsLibrary calls, not requests made by pages, by Python code or by the application itself. An application can send real mail or payments during a test: check it before the first run (`references/execution-safety.md`).
+- Python variable files are not executed. When a URL is defined in one, give its value with `--variable`, or the original does not run.
+- An original that fails always in one browser has no passing reference there. It needs another browser, validated apart, or it stays unvalidated.
 - Library keyword lists come from SeleniumLibrary 6.9.0, Browser 21.1.0 and RequestsLibrary 0.9.7. A keyword that exists only in another version appears as unresolved.
-- Supported browsers: Chrome and Edge. Tested with Chrome and Chromium on macOS, Linux and Windows, and with Edge on Windows. Firefox, WebKit and remote grids are out of scope and not tested.
+- Supported browsers: Chrome and Edge. Tested with Chrome and Chromium on macOS, Linux and Windows, and with Edge on Windows. Firefox, WebKit and remote grids are out of scope. The originals of one pilot ran in Firefox; the migrated tests never did.

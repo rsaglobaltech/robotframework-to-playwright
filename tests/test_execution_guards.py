@@ -206,3 +206,12 @@ def test_req_008_only_the_chosen_tests_are_checked(make_project, tmp_path):
     assert "cannot determine" in run("Neighbour").stderr
     assert "far.example.com" in run("Mine", "Far").stderr
     assert "cannot determine" in run().stderr
+
+
+@pytest.mark.parametrize("selector, found", [("option:checked", 0), ("#operation option:checked", 0), ("#invented option:checked", 1), ("#checked", 1)])
+def test_req_013_the_selected_option_is_not_an_invented_selector(tmp_path, selector, found):
+    """Found in dental-appointment: the mapping recommends `option:checked` for the selection of a list."""
+    from rfmig.static import scan
+    f = tmp_path / "a.spec.ts"
+    f.write_text(f"await page.locator('{selector}').click();\n")
+    assert [x["code"] for x in scan([f], "Get Selected List Label    operation", {})] == ["untraceable-selector"] * found

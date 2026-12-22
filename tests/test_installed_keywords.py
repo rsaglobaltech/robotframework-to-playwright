@@ -96,6 +96,17 @@ def test_req_022_libraries_and_variable_files(work):
                                                                        ("acme/settings.py", "variable-file")}
 
 
+@pytest.mark.parametrize("name,file", [("settings", "settings.py"), ("acme.settings", "acme/settings.py"), ("settings", "settings/__init__.py")])
+def test_req_022_variable_file_imported_as_a_module(work, name, file):
+    """Found in dental-appointment: Robot also imports a variable file by its Python name."""
+    work.write(work.root, a_DOT_robot=f"*** Settings ***\nVariables    {name}\n*** Test Cases ***\nOne\n    Log    1\n")
+    (work.pkg / file).parent.mkdir(parents=True, exist_ok=True)
+    (work.pkg / file).write_text("raise SystemExit('imported')\n")
+    status = lambda g: [p["status"] for p in g["import_problems"]]
+    assert status(work.analyse()) == ["missing"]
+    assert status(work.analyse(work.pkg)) == ["variable-file"]
+
+
 def test_req_022_assertions_of_a_package_are_recorded(work):
     work.write(work.root, a_DOT_robot="*** Settings ***\nResource    acme/shared.resource\n*** Test Cases ***\nOne\n    Check It\n")
     work.write(work.pkg, acme__shared_DOT_resource="*** Keywords ***\nCheck It\n    Should Be Equal    1    1\n")

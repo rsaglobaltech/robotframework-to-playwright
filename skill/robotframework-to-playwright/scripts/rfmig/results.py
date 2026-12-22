@@ -90,6 +90,16 @@ def attach(records, points, root):
     return out
 
 
+def add_counts(test, suite):
+    """One keyword can check something in the test and also in the suite setup: both executions count."""
+    out = {**suite, **test}
+    for i in set(test) & set(suite):
+        a, b = test[i], suite[i]
+        expected = sorted({*(a["expected"] or []), *(b["expected"] or [])}) if a["expected"] and b["expected"] else None
+        out[i] = {"count": a["count"] + b["count"], "failed": a["failed"] + b["failed"], "expected": expected}
+    return out
+
+
 def merge_runs(runs):
     """Values that change between runs are generated data and cannot be compared literally."""
     out = {}

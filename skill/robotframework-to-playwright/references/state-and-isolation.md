@@ -14,7 +14,9 @@ This is where migrations go wrong most often. Robot suites usually open one brow
 2. **Only the login is shared**: use a fixture that logs in, or `storageState`. Keep one test that logs in through the page if the original did.
 3. **Tests depend on each other**: keep the dependency, with `test.describe.configure({ mode: 'serial' })` and one `page` opened in `beforeAll`. Making them independent changes the tests; propose it as a separate step after validation.
 
-In serial mode Playwright does not run the tests after a failed one. Robot runs them all. Tell the user when that changes what a failure shows.
+In serial mode Playwright does not run the tests after a failed one. Robot runs them all. So use serial mode only when the tests share a `page` or variables in memory.
+
+When they share only data in the application, leave serial mode out: with `fullyParallel: false`, the tests of a file already run in order. After a failure Playwright starts a new worker and runs `beforeAll` again. If that resets the data, a later test that needs it can fail as a consequence. Tell the user when either thing changes what a failure shows.
 
 ## Evidence in `beforeAll`
 

@@ -85,6 +85,12 @@ def assertion_kind(lib, kw, args):
     return None
 
 
+def module(dotted, bases):
+    """The file of a Python module in one of some folders."""
+    parts = dotted.replace(".", "/")
+    return next((p for b in bases for p in (b / f"{parts}.py", b / parts / "__init__.py") if p.is_file()), None)
+
+
 class Project:
     def __init__(self, inv, root, env=None, overrides=None, sinks=None):
         self.sinks = sinks      # tells which other calls must see the values given by callers
@@ -163,10 +169,6 @@ class Project:
             return python_keywords(path) if path else None
         if not re.fullmatch(r"[\w.]+", name):
             return None
-
-        def module(dotted, bases):
-            parts = dotted.replace(".", "/")
-            return next((p for b in bases for p in (b / f"{parts}.py", b / parts / "__init__.py") if p.is_file()), None)
         bases = [self.root, self.path(rel).parent, *self.folders]
         if path := module(name, bases):
             own = python_keywords(path, name.rpartition(".")[2])        # a class named like its module is the library
@@ -233,6 +235,8 @@ class Project:
                 self.problems.append({**where, "status": "dynamic"})
                 continue
             path = self._find_file(rel, name)
+            if i["type"] == "VARIABLES" and not path and not name.endswith((".py", ".yaml", ".yml", ".json")):
+                path = module(name, self.folders)          # Robot imports it by its Python name
             if i["type"] == "RESOURCE":
                 target = self._key(path) if path else None
                 if target in self.files:

@@ -6,6 +6,7 @@ from pathlib import Path
 from .common import UsageError, file_sha, norm, portable_path, read_json, sha, write_json
 from .model import load_project
 from .analysis import analyze
+from .static import mask
 
 STATUSES = ["discovered", "planned", "generated", "validated", "equivalent-failing", "failed", "blocked", "unverified", "stale"]
 EVIDENCE_ONLY = {"validated", "equivalent-failing"}
@@ -37,6 +38,21 @@ def target_hash(root, rel):
     return sha([(portable_path(p, base), file_sha(p)) for p in target_files(root, rel)])
 
 
+def used_in_file(path, symbol, others):
+    """Whether a top-level function of the file that uses the symbol is, directly or not, used by the other files."""
+    text = mask(path.read_text(encoding="utf-8"))[1]
+    starts = list(re.finditer(r"^(?:export\s+)?(?:default\s+)?(?:async\s+)?(?:function\*?|const|let|class)\s+(\w+)", text, re.M))
+    body = {m[1]: set(re.findall(r"\w+", text[m.end():n.start() if n else len(text)])) for m, n in zip(starts, [*starts[1:], None])}
+    outside = {w for p in others for w in re.findall(r"\w+", mask(p.read_text(encoding="utf-8"))[1])}
+    own, seen, stack = symbol.split(".")[0], set(), [n for n in body if n in outside]
+    while stack:
+        n = stack.pop()
+        if n not in seen and n != own:
+            seen.add(n)
+            stack += [x for x in body[n] if x in body]
+    return any(symbol.split(".")[-1] in body[n] for n in seen)
+
+
 def missing_replacements(root, rel, g, declared):
     """Server and Python keywords of a test whose declared replacement its migrated code does not use."""
     base, files, out = Path(root).resolve(), target_files(root, rel), []
@@ -48,7 +64,8 @@ def missing_replacements(root, rel, g, declared):
         path, word = (base / file).resolve(), re.compile(rf"\b{re.escape(symbol.split('.')[-1])}\b")
         if path not in files or not word.search(path.read_text(encoding="utf-8")):
             out.append(f"{k['name']}: {d['to']} is not in the code of this test")
-        elif not any(word.search(p.read_text(encoding="utf-8")) for p in files if p != path) and path != (base / rel).resolve():
+        elif not any(word.search(p.read_text(encoding="utf-8")) for p in files if p != path) and path != (base / rel).resolve() \
+                and not used_in_file(path, symbol, [p for p in files if p != path]):
             out.append(f"{k['name']}: nothing in the code of this test uses {d['to']}")
     return out
 

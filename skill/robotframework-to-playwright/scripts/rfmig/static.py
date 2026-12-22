@@ -46,7 +46,7 @@ def mask(text):
 
 
 def selector_words(sel):
-    sel = re.sub(r"\$\{[^}]*\}", " ", sel)
+    sel = re.sub(r"\$\{[^}]*\}|\boption:checked\b", " ", sel)     # option:checked is the selection of a list, whatever the page
     return [w for w in re.findall(r"[A-Za-z_][\w-]{2,}", sel) if w.lower() not in WORDS]
 
 

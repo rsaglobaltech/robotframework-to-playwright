@@ -11,7 +11,7 @@ from .commands import check_commands
 from .common import Redactor, UsageError, read_json, sha, split_command, write_json
 from .guard import check_hosts
 from .actions import last_attempts, merge_actions, original_actions, suite_teardown_work, trace_actions, typed_values
-from .results import attach, classify, merge_runs, merge_typed, playwright_results
+from .results import add_counts, attach, classify, merge_runs, merge_typed, playwright_results
 
 LISTENER = Path(__file__).with_name("listener.py")
 REPORTER = Path(__file__).with_name("actions-reporter.mjs")
@@ -19,6 +19,9 @@ REPORTER = Path(__file__).with_name("actions-reporter.mjs")
 
 def suite_slug(sid):
     return re.sub(r"[^A-Za-z0-9]+", "_", sid).strip("_")
+
+
+FORMAT = 2          # of the results in a baseline; an older one is measured again
 
 
 def run(cmd, timeout, **options):
@@ -97,7 +100,7 @@ def baseline(man, inv, graph, sid, runs=3, robot=None, variables=(), timeout=900
         tests[tid] = {"outcome": classify([r["status"] for r in rs]), "statuses": [r["status"] for r in rs],
                       "message": next((r["message"] for r in rs if r["message"]), ""), "executed": merged, "typed": merge_typed([r["typed"] for r in rs]),
                       "actions": merge_actions([r["actions"] for r in rs]), "suite_teardown": merge_typed([r["suite_teardown"] for r in rs]),
-                      "source_hash": graph["tests"][tid]["source_hash"], "variables_hash": settings, "seconds": round(sum(r["seconds"] for r in rs) / max(len(rs), 1), 2)}
+                      "format": FORMAT, "source_hash": graph["tests"][tid]["source_hash"], "variables_hash": settings, "seconds": round(sum(r["seconds"] for r in rs) / max(len(rs), 1), 2)}
     data = {"suite": sid, "hosts": hosts, "tests": tests}
     write_json(out / "baseline.json", data)
     return data
@@ -124,7 +127,7 @@ def _read_run(xml, records, inv, graph, sid, points, root):
         g = graph["tests"][tid]
         mine = [r for r in records if r["test"] == t.name]
         executed = attach(mine, g["assertions"], root)
-        executed.update(attach(suite_level, g["suite_assertions"], root))
+        executed = add_counts(executed, attach(suite_level, g["suite_assertions"], root))
         out[tid] = {"status": t.status, "message": t.message, "executed": executed, "typed": typed_values(mine),
                     "actions": original_actions(mine), "suite_teardown": ending,
                     "seconds": t.elapsedtime / 1000}
@@ -139,7 +142,7 @@ def stored_baseline(man, graph, sid, runs, variables, wanted):
 
     def usable(t):
         x = b["tests"].get(t)
-        return x and x["source_hash"] == graph["tests"][t]["source_hash"] and x["variables_hash"] == settings and len(x["statuses"]) >= runs and "actions" in x
+        return x and x["source_hash"] == graph["tests"][t]["source_hash"] and x["variables_hash"] == settings and len(x["statuses"]) >= runs and x.get("format") == FORMAT
     return b if wanted and all(usable(t) for t in wanted) else None
 
 
