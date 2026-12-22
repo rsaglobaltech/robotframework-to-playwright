@@ -12,4 +12,4 @@ The system SHALL give the same analysis, state and validation results on Windows
 - WHEN the user analyses and validates it from PowerShell
 - THEN the test ids are the same as on other systems and the equivalent tests are validated
 
-<!-- specgate:trace uc=UC-001 feature=features/windows-support/REQ-025.feature actor=QA-engineer kind=functional -->
+<!-- specgate:trace status=Implemented feature=features/windows-support/REQ-025.feature uc=UC-001 actor=QA-engineer kind=functional -->

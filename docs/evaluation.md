@@ -102,6 +102,14 @@ Defects of the skill found here, all fixed:
 - A keyword name held in a variable with one value was not followed when written directly in `Run Keyword`.
 - `manifest.py next` and the report repeated the same cause for each blocked test, five and nine megabytes in Spryker.
 
+## Windows and Linux
+
+The complete suite, browsers included, on GitHub's machines (2026-12-22, commit of REQ-028 to REQ-031): 211 of 211 on Windows (run 51120564646) and 211 of 211 on Linux (run 51120571906). Folder names have spaces and accents.
+
+The first Windows run passed 166 of 169. One failure was in a test, one was a page of the demo application that was too fast for a slow machine, and one was a defect of the skill: reading the manifest failed while a validation was saving it.
+
+The Harbor and Plone pilots were validated before actions other than typed text were compared, and were not repeated.
+
 ## Defects found by the exam and the official examples, all fixed
 
 - A test was validated while it typed the wrong password.

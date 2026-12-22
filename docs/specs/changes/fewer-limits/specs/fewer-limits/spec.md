@@ -12,7 +12,7 @@ The system SHALL report as an error every list option, key, uploaded file or req
 - WHEN it is validated
 - THEN it is not validated and the missing option is named
 
-<!-- specgate:trace uc=UC-001 feature=features/fewer-limits/REQ-028.feature actor=QA-engineer kind=functional -->
+<!-- specgate:trace status=Implemented feature=features/fewer-limits/REQ-028.feature uc=UC-001 actor=QA-engineer kind=functional -->
 
 ### Requirement: REQ-029 — Declare the replacement of Python keywords
 
@@ -24,7 +24,7 @@ The system SHALL keep a test blocked while it uses a Python keyword of the proje
 - WHEN the user declares where its replacement is
 - THEN the test is no longer blocked and the report names the keyword, the replacement and who declared it
 
-<!-- specgate:trace uc=UC-001 feature=features/fewer-limits/REQ-029.feature actor=QA-engineer kind=functional -->
+<!-- specgate:trace status=Implemented feature=features/fewer-limits/REQ-029.feature uc=UC-001 actor=QA-engineer kind=functional -->
 
 ### Requirement: REQ-030 — Do not count retries as checks
 
@@ -36,7 +36,7 @@ The system SHALL count the attempts of a retry wrapper as one check when it comp
 - WHEN they are compared
 - THEN no lost check is reported
 
-<!-- specgate:trace uc=UC-001 feature=features/fewer-limits/REQ-030.feature actor=QA-engineer kind=functional -->
+<!-- specgate:trace status=Implemented feature=features/fewer-limits/REQ-030.feature uc=UC-001 actor=QA-engineer kind=functional -->
 
 ### Requirement: REQ-031 — Compare the work at the end of a suite
 
@@ -48,4 +48,4 @@ The system SHALL report as an error the suite teardown work that the original do
 - WHEN they are validated
 - THEN the missing suite teardown is reported
 
-<!-- specgate:trace uc=UC-001 feature=features/fewer-limits/REQ-031.feature actor=QA-engineer kind=functional -->
+<!-- specgate:trace status=Implemented feature=features/fewer-limits/REQ-031.feature uc=UC-001 actor=QA-engineer kind=functional -->

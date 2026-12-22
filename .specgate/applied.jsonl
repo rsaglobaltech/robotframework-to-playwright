@@ -19,3 +19,8 @@
 {"req":"REQ-022","capability":"installed-keywords","at":"2026-12-22T16:06:25.210Z"}
 {"req":"REQ-023","capability":"installed-keywords","at":"2026-12-22T16:06:25.258Z"}
 {"req":"REQ-024","capability":"installed-keywords","at":"2026-12-22T16:06:25.302Z"}
+{"req":"REQ-028","capability":"fewer-limits","at":"2026-12-22T17:19:23.728Z"}
+{"req":"REQ-029","capability":"fewer-limits","at":"2026-12-22T17:19:23.757Z"}
+{"req":"REQ-030","capability":"fewer-limits","at":"2026-12-22T17:19:23.794Z"}
+{"req":"REQ-031","capability":"fewer-limits","at":"2026-12-22T17:19:23.833Z"}
+{"req":"REQ-025","capability":"windows-support","at":"2026-12-22T17:28:13.940Z"}
