@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "fixtures" / "app"))
 
 def run_script(name, *args, env=None, check=False):
     p = subprocess.run([sys.executable, str(SCRIPTS / f"{name}.py"), *map(str, args)],
-                       capture_output=True, text=True, env={**os.environ, **(env or {})})
+                       capture_output=True, encoding="utf-8", errors="replace", env={**os.environ, **(env or {})})
     if check:
         assert p.returncode == 0, p.stdout + p.stderr
     return p
@@ -28,8 +28,8 @@ def analyzed(tmp_path_factory):
     out = tmp_path_factory.mktemp("work")
     run_script("discover", PROJECT, "--out", out, check=True)
     run_script("analyze_dependencies", "--work", out, check=True)
-    return {"dir": out, "inventory": json.loads((out / "inventory.json").read_text()),
-            "graph": json.loads((out / "graph.json").read_text())}
+    return {"dir": out, "inventory": json.loads((out / "inventory.json").read_text(encoding="utf-8")),
+            "graph": json.loads((out / "graph.json").read_text(encoding="utf-8"))}
 
 
 @pytest.fixture
@@ -43,5 +43,5 @@ def make_project(tmp_path):
         out = tmp_path / "work"
         run_script("discover", root, "--out", out, check=True)
         run_script("analyze_dependencies", "--work", out, check=True)
-        return root, json.loads((out / "inventory.json").read_text()), json.loads((out / "graph.json").read_text())
+        return root, json.loads((out / "inventory.json").read_text(encoding="utf-8")), json.loads((out / "graph.json").read_text(encoding="utf-8"))
     return make

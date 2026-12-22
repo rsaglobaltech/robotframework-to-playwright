@@ -30,7 +30,7 @@ def m(work, *args, **kw):
 
 
 def load(work):
-    return json.loads((work / "manifest.json").read_text())
+    return json.loads((work / "manifest.json").read_text(encoding="utf-8"))
 
 
 def approve(work):
@@ -97,7 +97,7 @@ def test_req_010_shared_keyword_change_makes_only_dependents_stale(work):
     out = json.loads(m(work, "next", "--json", check=True).stdout)
     assert out["stale"] == [] and out["skipped_validated"] == 2
     res = work.parent / "robot" / "Resources" / "login.resource"
-    res.write_text(res.read_text().replace("Welcome, ${user}", "Hello, ${user}"))
+    res.write_text(res.read_text(encoding="utf-8").replace("Welcome, ${user}", "Hello, ${user}"))
     out = json.loads(m(work, "next", "--json", check=True).stdout)
     assert out["stale"] == [T1]
     assert load(work)["tests"][T2]["status"] == "validated"
@@ -108,22 +108,22 @@ def test_req_010_moved_lines_are_not_stale_but_target_edit_is(work):
     m(work, "generated", "--test", T1, "--file", "tests/login.spec.ts", check=True)
     force_validated(work, T1, "tests/login.spec.ts")
     s = work.parent / "robot" / "Suite" / "login.robot"
-    s.write_text("# a comment\n\n" + s.read_text())
+    s.write_text("# a comment\n\n" + s.read_text(encoding="utf-8"))
     assert json.loads(m(work, "next", "--json", check=True).stdout)["stale"] == []
     (work.parent / "pw" / "tests" / "login.spec.ts").write_text("// edited\n")
     assert json.loads(m(work, "next", "--json", check=True).stdout)["stale"] == [T1]
 
 
 def test_req_010_interrupted_write_keeps_last_good_manifest(work):
-    before = (work / "manifest.json").read_text()
+    before = (work / "manifest.json").read_text(encoding="utf-8")
     (work / "manifest.json.tmp").write_text('{"half": ')
     m(work, "next", check=True)
-    assert json.loads((work / "manifest.json").read_text())["tests"].keys() == json.loads(before)["tests"].keys()
+    assert json.loads((work / "manifest.json").read_text(encoding="utf-8"))["tests"].keys() == json.loads(before)["tests"].keys()
 
 
 def test_req_010_new_and_removed_tests(work):
     s = work.parent / "robot" / "Suite" / "login.robot"
-    s.write_text(s.read_text().replace("Admin Sees Admin Link", "Admin Sees Panel"))
+    s.write_text(s.read_text(encoding="utf-8").replace("Admin Sees Admin Link", "Admin Sees Panel"))
     m(work, "next", check=True)
     d = load(work)["tests"]
     assert d["Suite/login.robot::Admin Sees Panel"]["status"] == "discovered"
@@ -138,10 +138,10 @@ def test_req_015_totals_add_up_and_unverified_is_not_validated(work):
     force_validated(work, T2, "tests/items.spec.ts")
     m(work, "set", "--test", T1, "--status", "unverified", "--reason", "no browser here", check=True)
     run_script("generate_report", "--work", work, check=True)
-    r = json.loads((work / "report.json").read_text())
+    r = json.loads((work / "report.json").read_text(encoding="utf-8"))
     assert r["totals"]["tests"] == 17 == sum(r["by_status"].values())
     assert r["totals"]["validated"] == 1 and r["by_status"]["unverified"] == 1 and r["totals"]["migrated"] == 2
-    md = (work / "report.md").read_text()
+    md = (work / "report.md").read_text(encoding="utf-8")
     assert "no browser here" in md and "Approve Invoice" in md and "demo-pass-123" not in md
 
 
@@ -151,7 +151,7 @@ def test_req_010_validating_a_stale_test_ends_the_staleness(work):
     m(work, "generated", "--test", T1, "--file", "tests/login.spec.ts", check=True)
     force_validated(work, T1, "tests/login.spec.ts")
     res = work.parent / "robot" / "Resources" / "login.resource"
-    res.write_text(res.read_text().replace("Welcome, ${user}", "Hello, ${user}"))
+    res.write_text(res.read_text(encoding="utf-8").replace("Welcome, ${user}", "Hello, ${user}"))
     assert json.loads(m(work, "next", "--json", check=True).stdout)["stale"] == [T1]
     force_validated(work, T1, "tests/login.spec.ts")
     assert json.loads(m(work, "next", "--json", check=True).stdout)["stale"] == []

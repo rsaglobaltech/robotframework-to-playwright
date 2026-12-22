@@ -2,11 +2,10 @@
 """Create and update the migration manifest (state, approval, hosts, mappings)."""
 import argparse
 import json
-import os
 from pathlib import Path
 
 from rfmig.commands import describe, list_commands
-from rfmig.common import UsageError, ensure_outside, main_guard, read_json
+from rfmig.common import UsageError, ensure_outside, main_guard, portable_path, read_json
 from rfmig.state import Manifest, next_action, blocked_by
 
 
@@ -70,7 +69,7 @@ def main():
 
     if a.cmd == "init":
         if a.target:
-            man.data["target_root"] = os.path.relpath(ensure_outside(man.source_root, a.target), work)
+            man.data["target_root"] = portable_path(ensure_outside(man.source_root, a.target), work)
         man.sync()
         print(f"{len(man.data['tests'])} tests in {work / 'manifest.json'}")
     elif a.cmd == "approve":

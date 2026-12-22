@@ -1,0 +1,42 @@
+# The complete test suite on Windows or Linux. Started by a person only: Windows minutes count double.
+name: Systems
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: System
+        type: choice
+        options: [windows-latest, ubuntu-latest]
+        default: windows-latest
+      tests:
+        description: Arguments for pytest
+        default: tests
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ inputs.system }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        run: |
+          pip install uv
+          uv sync --frozen
+          uv run rfbrowser init chromium
+          New-Item -ItemType Directory -Force .cache/pw-modules | Out-Null
+          Copy-Item skill/robotframework-to-playwright/assets/playwright-template/package.json .cache/pw-modules
+          Set-Location .cache/pw-modules
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Test
+        env:
+          TESTS: ${{ inputs.tests }}
+        run: uv run pytest -q -ra --durations=10 ($env:TESTS -split ' ')

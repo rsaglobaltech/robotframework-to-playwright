@@ -3,7 +3,9 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import sys
+import time
 from pathlib import Path
 
 SKIP_DIRS = {".git", ".hg", ".svn", ".venv", "venv", "env", "node_modules", "__pycache__", ".tox",
@@ -32,6 +34,8 @@ def fail(message):
 
 
 def main_guard(fn):
+    for stream in (sys.stdout, sys.stderr):          # names can hold characters that a Windows console page lacks
+        stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         raise SystemExit(fn() or 0)
     except UsageError as e:
@@ -50,8 +54,25 @@ def sha(data):
 
 
 def file_sha(path):
+    """Hash of a file. Line endings do not count, because Git can change them from one system to another."""
     p = Path(path)
-    return sha(p.read_bytes()) if p.is_file() else None
+    return sha(p.read_bytes().replace(b"\r\n", b"\n")) if p.is_file() else None
+
+
+def portable_path(path, base, os_path=os.path):
+    """`path` seen from `base`, with / on every system; absolute when they are on different Windows drives."""
+    try:
+        found = os_path.relpath(path, base)
+    except ValueError:
+        found = os_path.abspath(path)
+    return found.replace("\\", "/") if os_path.sep == "\\" else found
+
+
+def split_command(text, windows=os.name == "nt"):
+    """A command line as a list. On Windows, \\ separates folders and does not escape."""
+    if not windows:
+        return shlex.split(text)
+    return [x[1:-1] if len(x) > 1 and x[0] == x[-1] and x[0] in "\"'" else x for x in shlex.split(text, posix=False)]
 
 
 def walk_files(root):
@@ -80,7 +101,13 @@ def write_json(path, data):
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_name(p.name + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp, p)
+    for wait in (0.1, 0.3, 1, None):
+        try:
+            return os.replace(tmp, p)
+        except PermissionError:          # on Windows, while another program reads the file
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 def source_path(root, folders, rel):

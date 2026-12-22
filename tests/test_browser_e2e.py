@@ -1,5 +1,4 @@
 """REQ-012, REQ-013, REQ-014, REQ-010: the real scripts, both frameworks, real browsers, a local app."""
-import fcntl
 import json
 import os
 import shutil
@@ -7,6 +6,7 @@ import signal
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 
 import pytest
 from conftest import PROJECT, ROOT, SCRIPTS, SKILL, run_script
@@ -33,6 +33,30 @@ class App:
         self.p.wait()
 
 
+@contextmanager
+def lock(path):
+    """Only one worker at a time; a directory can be created once on every system."""
+    end = time.time() + 600
+    while True:
+        try:
+            path.mkdir()
+            break
+        except (FileExistsError, PermissionError):
+            assert time.time() < end, "another worker did not finish"
+            time.sleep(0.2)
+    try:
+        yield
+    finally:
+        path.rmdir()
+
+
+def kill_tree(p):
+    if sys.platform == "win32":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+    else:
+        os.killpg(p.pid, signal.SIGKILL)
+
+
 def free_port():
     import socket
     with socket.socket() as s:
@@ -51,15 +75,14 @@ def app():
 def prepared(tmp_path_factory, app):
     """Installed target, approved plan and a stored baseline; built once for all workers."""
     shared = tmp_path_factory.getbasetemp()
-    shared = (shared.parent if os.environ.get("PYTEST_XDIST_WORKER") else shared) / "e2e"
+    shared = (shared.parent if os.environ.get("PYTEST_XDIST_WORKER") else shared) / "é2e with spaces"          # REQ-025
     shared.mkdir(exist_ok=True)
     modules = ROOT / ".cache" / "pw-modules"
-    with open(shared / "lock", "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        if not (modules / "node_modules/.bin/playwright").exists():
+    with lock(shared / "lock"):
+        if not (modules / "node_modules/@playwright/test/cli.js").exists():
             modules.mkdir(parents=True, exist_ok=True)
             shutil.copy(SKILL / "assets/playwright-template/package.json", modules)
-            p = subprocess.run(["npm", "install", "--no-audit", "--no-fund"], cwd=modules, capture_output=True, text=True,
+            p = subprocess.run([shutil.which("npm") or "npm", "install", "--no-audit", "--no-fund"], cwd=modules, capture_output=True, text=True,
                                env={**os.environ, "npm_config_cache": str(ROOT / ".cache/npm")})
             if p.returncode:
                 pytest.skip("cannot install Playwright: " + p.stderr[-300:])
@@ -68,7 +91,7 @@ def prepared(tmp_path_factory, app):
             target = shared / "pw"
             shutil.copytree(SKILL / "assets/playwright-template", target)
             shutil.copytree(MIGRATED, target, dirs_exist_ok=True)
-            (target / "node_modules").symlink_to(modules / "node_modules")
+            (target / "node_modules").symlink_to(modules / "node_modules", target_is_directory=True)
             w = shared / "work"
             run_script("discover", shared / "robot", "--out", w, check=True)
             run_script("analyze_dependencies", "--work", w, check=True)
@@ -103,7 +126,7 @@ def case(prepared, app, request):
 
         def edit(self, file, old, new):
             p = t / file
-            s = p.read_text()
+            s = p.read_text(encoding="utf-8")
             assert old in s, f"{old!r} not in {file}"
             p.write_text(s.replace(old, new, 1))
 
@@ -113,7 +136,7 @@ def case(prepared, app, request):
             return self.tests()
 
         def tests(self):
-            return json.loads((w / "manifest.json").read_text())["tests"]
+            return json.loads((w / "manifest.json").read_text(encoding="utf-8"))["tests"]
     return Case()
 
 
@@ -198,7 +221,7 @@ def test_req_010_interrupted_validation_resumes(case, app):
     end = time.time() + 60
     while not done() and time.time() < end and p.poll() is None:
         time.sleep(0.1)
-    os.killpg(p.pid, signal.SIGKILL)
+    kill_tree(p)
     p.wait()
     first = done()
     assert first and len(first) < 4, "the run was not interrupted midway"

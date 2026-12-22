@@ -41,9 +41,9 @@ def test_req_011_baseline_of_chosen_tests_only(tmp_path):
     run_script("discover", root, "--out", w, check=True)
     b = w / "evidence/baseline/a_robot/baseline.json"
     run_script("run_tests", "baseline", "--work", w, "--suite", "a.robot", "--test", "a.robot::One", "--runs", 2, check=True)
-    assert {i: t["outcome"] for i, t in json.loads(b.read_text())["tests"].items()} == {"a.robot::One": "pass"}
+    assert {i: t["outcome"] for i, t in json.loads(b.read_text(encoding="utf-8"))["tests"].items()} == {"a.robot::One": "pass"}
     run_script("run_tests", "baseline", "--work", w, "--suite", "a.robot", "--test", "a.robot::Two", "--runs", 2, check=True)
-    assert {i: t["outcome"] for i, t in json.loads(b.read_text())["tests"].items()} == {"a.robot::One": "pass", "a.robot::Two": "fail"}
+    assert {i: t["outcome"] for i, t in json.loads(b.read_text(encoding="utf-8"))["tests"].items()} == {"a.robot::One": "pass", "a.robot::Two": "fail"}
 
 
 def test_req_008_variable_path_on_a_known_host(make_project):
@@ -72,5 +72,5 @@ def test_req_012_bdd_prefixed_library_assertion_is_recorded(tmp_path):
     (root / "a.robot").write_text("*** Test Cases ***\nOne\n    Given Should Be Equal    1    1\n    and should_be_equal    2    2\n    Should Be Equal    3    3\n")
     run_script("discover", root, "--out", w, check=True)
     run_script("run_tests", "baseline", "--work", w, "--suite", "a.robot", "--runs", 1, check=True)
-    t = json.loads((w / "evidence/baseline/a_robot/baseline.json").read_text())["tests"]["a.robot::One"]
+    t = json.loads((w / "evidence/baseline/a_robot/baseline.json").read_text(encoding="utf-8"))["tests"]["a.robot::One"]
     assert {i[-2:]: e["expected"] for i, e in t["executed"].items()} == {"#1": ["1"], "#2": ["2"], "#3": ["3"]}

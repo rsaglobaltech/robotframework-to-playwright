@@ -1,5 +1,6 @@
 """Turn raw run output into facts, and compare a source test with its migrated test."""
 import json
+import os
 import re
 from collections import Counter
 
@@ -46,18 +47,22 @@ def is_exact(p):
     return norm(p["keyword"]) in EXACT or operator_of(p) in ("==", "equal", "equals", "should be")
 
 
+def relative_source(path, root, packaged, windows=os.name == "nt"):
+    """A source path of the listener as a file of the inventory."""
+    path = (path or "").replace("\\", "/") if windows else path or ""
+    prefix = (str(root).replace("\\", "/") if windows else str(root)).rstrip("/") + "/"
+    same = str.lower if windows else str
+    if same(path).startswith(same(prefix)):
+        return path[len(prefix):]
+    # A package can be installed elsewhere where the tests run, for example in a container.
+    return next((f for f in packaged if path.endswith("/" + f[len(PACKAGE):])), path)
+
+
 def attach(records, points, root):
     """Match listener records with assertion points: {point id: {count, failed, expected}}."""
     index, given = {}, {}
     packaged = sorted({p["file"] for p in points if p["file"].startswith(PACKAGE)}, key=len, reverse=True)
-    prefix = str(root).replace("\\", "/").rstrip("/") + "/"
-
-    def relative(path):
-        path = path and path.replace("\\", "/")
-        if path and path.startswith(prefix):
-            return path[len(prefix):]
-        # A package can be installed elsewhere where the tests run, for example in a container.
-        return next((f for f in packaged if path and path.endswith("/" + f[len(PACKAGE):])), path)
+    relative = lambda path: relative_source(path, root, packaged)
     for p in points:
         if p.get("via"):
             given.setdefault((p["file"], p["line"], norm(p["keyword"])), []).append(p)

@@ -135,8 +135,8 @@ def test_req_018_omitted_assertion_is_named(tmp_path):
     run_script("discover", root, "--out", w, check=True)
     run_script("analyze_dependencies", "--work", w, check=True)
     run_script("run_tests", "baseline", "--work", w, "--suite", "a.robot", "--runs", 1, check=True)
-    base = json.loads((w / "evidence/baseline/a_robot/baseline.json").read_text())["tests"]
-    graph = json.loads((w / "graph.json").read_text())["tests"]
+    base = json.loads((w / "evidence/baseline/a_robot/baseline.json").read_text(encoding="utf-8"))["tests"]
+    graph = json.loads((w / "graph.json").read_text(encoding="utf-8"))["tests"]
     got = {i: (e["count"], e["expected"]) for i, e in base["a.robot::One"]["executed"].items()}
     assert got == {"a.robot/one#via1": (1, ["1"]), "a.robot/one#via2": (1, ["2"]), "a.robot/one#1": (1, ["3"])}
     assert set(base["a.robot::Two"]["executed"]) == {"a.robot/two#via1", "a.robot/two#via2"}

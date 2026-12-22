@@ -32,12 +32,13 @@ def project(tmp_path):
 def test_req_019_unapproved_command_stops_the_baseline(project):
     """REQ-019 SCN-019a"""
     mark = project.root.parent / "ran"
-    base = project(HEAD + f"*** Test Cases ***\nOne\n    [Setup]    Prepare\n    Log    1\n*** Keywords ***\nPrepare\n    Run    touch {mark}\n")
+    command = f'echo x > "{mark.as_posix()}"'          # the same in every shell
+    base = project(HEAD + f"*** Test Cases ***\nOne\n    [Setup]    Prepare\n    Log    1\n*** Keywords ***\nPrepare\n    Run    {command}\n")
     r = base("One")
-    assert r.returncode == 2 and f"touch {mark}" in r.stderr and "a.robot:10" in r.stderr and "approve-commands" in r.stderr
+    assert r.returncode == 2 and command in r.stderr and "a.robot:10" in r.stderr and "approve-commands" in r.stderr
     assert not mark.exists() and not (project.work / "evidence").exists()
     out = run_script("manifest", "approve-commands", "--work", project.work, "--test", "a.robot::One", "--by", "Ana", check=True).stdout
-    assert f"touch {mark}" in out
+    assert command in out
     assert base("One").returncode == 0 and mark.exists()
 
 
@@ -79,7 +80,7 @@ def test_req_019_suite_setup_and_secrets(project):
     r = base("One")
     assert "login" in r.stderr and "Hidden-77" not in r.stderr + r.stdout
     out = run_script("manifest", "approve-commands", "--work", project.work, "--suite", "a.robot", "--by", "Ana", check=True).stdout
-    assert "Hidden-77" not in out + (project.work / "manifest.json").read_text() and base("One").returncode == 0
+    assert "Hidden-77" not in out + (project.work / "manifest.json").read_text(encoding="utf-8") and base("One").returncode == 0
 
 
 def test_req_019_validation_asks_too(project):

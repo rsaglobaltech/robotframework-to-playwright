@@ -1,0 +1,62 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFF.                                                                [100%]
+=================================== FAILURES ===================================
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ImportError: cannot import name 'portable_path' from 'rfmig.common' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/common.py)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:25: ImportError: cannot import name 'portable_path' from 'rfmig.common' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/common.py)
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ImportError: cannot import name 'split_command' from 'rfmig.common' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/common.py)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:20: ImportError: cannot import name 'split_command' from 'rfmig.common' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/common.py)
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ImportError: cannot import name 'split_command' from 'rfmig.common' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/common.py)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:20: ImportError: cannot import name 'split_command' from 'rfmig.common' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/common.py)
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ImportError: cannot import name 'relative_source' from 'rfmig.results' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/results.py)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:69: ImportError: cannot import name 'relative_source' from 'rfmig.results' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/results.py)
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert '5a5c65073df3...b8baaeea90422' == '947868be8724...bf0e42464908f'
+      
+      - 947868be872483d211285e3fe9ec2eff761e0a1d8b167117c62bf0e42464908f
+      + 5a5c65073df3657532dbf4fd06904a74efd10b92fff274dbe48b8baaeea90422
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:38: AssertionError: assert '5a5c65073df3...b8baaeea90422' == '947868be8724...bf0e42464908f'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ImportError: cannot import name 'run' from 'rfmig.execute' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/execute.py)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:83: ImportError: cannot import name 'run' from 'rfmig.execute' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/execute.py)
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: Traceback (most recent call last):
+        File "/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/discover.py", line 34, in <module>
+          main_guard(main)
+          ~~~~~~~~~~^^^^^^
+        File "/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/common.py", line 36, in main_guard
+          raise SystemExit(fn() or 0)
+                           ~~^^
+        File "/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/discover.py", line 29, in main
+          print(f"{len([s for s in inv['suites'].values() if s['tests']])} suites, {len(inv['tests'])} tests, "
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                f"{len(inv['keywords'])} user keywords, {errors} syntax errors -> {out / 'inventory.json'}")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/Users/dev/.local/share/uv/python/cpython-3.13.5-macos-aarch64-none/lib/python3.13/encodings/cp1252.py", line 19, in encode
+          return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+                 ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 201: character maps to <undefined>
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...deEncodeError: \'charmap\' codec can\'t encode character \'\\u2192\' in position 201: character maps to <undefined>\n').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:49: AssertionError: Traceback (most recent call last):
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ImportError: cannot import name 'node_tool' from 'rfmig.execute' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/execute.py)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_portability.py:58: ImportError: cannot import name 'node_tool' from 'rfmig.execute' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/execute.py)
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_portability.py::test_req_025_same_analysis_on_every_system
+FAILED tests/test_portability.py::test_req_025_two_drives_and_one_notation - ...
+FAILED tests/test_portability.py::test_req_025_windows_command_keeps_its_path[C:\\venv\\Scripts\\python.exe -m robot-parts0]
+FAILED tests/test_portability.py::test_req_025_windows_command_keeps_its_path["C:\\my tools\\python.exe" -m robot --name "a b"-parts1]
+FAILED tests/test_portability.py::test_req_025_source_paths_ignore_case_on_windows
+FAILED tests/test_portability.py::test_req_025_line_endings_do_not_change_a_hash
+FAILED tests/test_portability.py::test_req_025_a_run_that_hangs_ends_with_its_children
+FAILED tests/test_portability.py::test_req_025_output_in_a_limited_console - ...
+FAILED tests/test_portability.py::test_req_025_playwright_starts_through_node
+8 failed, 1 passed in 1.19s

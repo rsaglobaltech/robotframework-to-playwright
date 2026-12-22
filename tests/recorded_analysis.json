@@ -1,0 +1,131 @@
+{
+ "Suite/frames_tabs.robot::Text Inside Iframe": {
+  "source_hash": "cf48fe419b5a95a6ae1d9cc9c3d46a71e5fb382418e6351234739a05592066ee",
+  "assertions": [
+   "Suite/frames_tabs.robot/text-inside-iframe#1",
+   "Suite/frames_tabs.robot/text-inside-iframe#2"
+  ]
+ },
+ "Suite/frames_tabs.robot::Link Opens New Tab": {
+  "source_hash": "7c38b19076a66bec7aae39817154133b866b84deb5b6de18c16f8099e81d6e29",
+  "assertions": [
+   "Suite/frames_tabs.robot/link-opens-new-tab#1",
+   "Suite/frames_tabs.robot/link-opens-new-tab#2",
+   "Suite/frames_tabs.robot/link-opens-new-tab#3"
+  ]
+ },
+ "Suite/frames_tabs.robot::Late Content": {
+  "source_hash": "7a74473f722e7a11967c22d3b7568b8423ae20dc2ee8fe97bcc38342f7728256",
+  "assertions": [
+   "Suite/frames_tabs.robot/late-content#1",
+   "Suite/frames_tabs.robot/late-content#2",
+   "Suite/frames_tabs.robot/late-content#3",
+   "Suite/frames_tabs.robot/late-content#4"
+  ]
+ },
+ "Suite/invalid_login.robot::Wrong Password": {
+  "source_hash": "c1bd83f0f51f4fae701f6c2c3c2e5ae3059676ef89f000878eec627361ce8c3c",
+  "assertions": [
+   "Resources/login.resource/login-should-fail-with#1",
+   "Resources/login.resource/login-should-fail-with#2",
+   "Resources/login.resource/login-should-fail-with#3"
+  ]
+ },
+ "Suite/invalid_login.robot::Unknown User": {
+  "source_hash": "8a496e05e5a87c01f46d73535ecb9a749742a488a9e3c60e7fa3cb959fc642f3",
+  "assertions": [
+   "Resources/login.resource/login-should-fail-with#1",
+   "Resources/login.resource/login-should-fail-with#2",
+   "Resources/login.resource/login-should-fail-with#3"
+  ]
+ },
+ "Suite/invalid_login.robot::Missing Fields": {
+  "source_hash": "d05c5c94935b054e75a67c9f4f1879e8d334b752564fb80952d064d43e405c40",
+  "assertions": [
+   "Resources/login.resource/login-should-fail-with#1",
+   "Resources/login.resource/login-should-fail-with#2",
+   "Resources/login.resource/login-should-fail-with#3"
+  ]
+ },
+ "Suite/items.robot::Add Several Items": {
+  "source_hash": "0e6c24aa85f8fba3b17bea9b815faf567084ae8c0792414d047f0db9fe10e3f1",
+  "assertions": [
+   "Suite/items.robot/add-several-items#1",
+   "Suite/items.robot/add-several-items#2",
+   "Resources/items.resource/open-items-as-demo#1",
+   "Resources/items.resource/add-item#1"
+  ]
+ },
+ "Suite/items.robot::Delete Item": {
+  "source_hash": "1fe0739c83c1c93c55793dc454426c3685348467a4a4218802f2f9646e6db459",
+  "assertions": [
+   "Suite/items.robot/delete-item#1",
+   "Resources/items.resource/open-items-as-demo#1",
+   "Resources/items.resource/add-item#1",
+   "Resources/items.resource/delete-item-name#1"
+  ]
+ },
+ "Suite/items.robot::Conditional Filter": {
+  "source_hash": "82b68ec3acfa27d527b40a9bf68a9448d81182c0fa89c1c54315d6c0b3353b98",
+  "assertions": [
+   "Suite/items.robot/conditional-filter#1",
+   "Suite/items.robot/conditional-filter#2",
+   "Suite/items.robot/conditional-filter#3",
+   "Resources/items.resource/open-items-as-demo#1",
+   "Resources/items.resource/add-item#1"
+  ]
+ },
+ "Suite/known_failure.robot::Heading Has Old Text": {
+  "source_hash": "f77d08a0d2a46bb45059a00649db28c09439e324966edd146cb4791ff2152b53",
+  "assertions": [
+   "Suite/known_failure.robot/heading-has-old-text#1",
+   "Suite/known_failure.robot/heading-has-old-text#2",
+   "Suite/known_failure.robot/heading-has-old-text#3"
+  ]
+ },
+ "Suite/login.robot::Valid Login Shows Greeting": {
+  "source_hash": "e41289f4857b2d800eb96e6486fe9c78783d537cafb2e341d42f938961ae6644",
+  "assertions": [
+   "Suite/login.robot/valid-login-shows-greeting#1",
+   "Suite/login.robot/valid-login-shows-greeting#2",
+   "Resources/login.resource/greeting-should-name#1",
+   "Resources/login.resource/greeting-should-name#2"
+  ]
+ },
+ "Suite/login.robot::Admin Sees Admin Link": {
+  "source_hash": "471fee8cb8e9fd049b05aa56a4e532061eb1537d612e1b85fb618d1cc9c262fb",
+  "assertions": [
+   "Suite/login.robot/admin-sees-admin-link#1",
+   "Suite/login.robot/admin-sees-admin-link#2",
+   "Resources/login.resource/greeting-should-name#1",
+   "Resources/login.resource/greeting-should-name#2"
+  ]
+ },
+ "Suite/ordered.robot::Create Shared Item": {
+  "source_hash": "dd98074fa1797b445176bb7baa2ac5f53d50e1f6fbfac226c2dfb12ee9a4c6ea",
+  "assertions": [
+   "Resources/items.resource/add-item#1",
+   "Resources/items.resource/open-items-as-demo#1"
+  ]
+ },
+ "Suite/ordered.robot::Remove Shared Item": {
+  "source_hash": "0c059e3e66a832071d66bdd7b66cec8c5ea66db670b287df0012373a7d99505b",
+  "assertions": [
+   "Suite/ordered.robot/remove-shared-item#1",
+   "Resources/items.resource/delete-item-name#1",
+   "Resources/items.resource/open-items-as-demo#1"
+  ]
+ },
+ "Suite/unsupported.robot::Uses Unknown Keyword": {
+  "source_hash": "83f57315e6c9eca73af91d6bce29bc6c9a4cb6e754fc111680b896fa665b3aa4",
+  "assertions": []
+ },
+ "Suite/unsupported.robot::Uses Image Library": {
+  "source_hash": "48d04369c915162990e249aae0b43a642951f55727a0917c817c90cc3f9029b0",
+  "assertions": []
+ },
+ "Suite/unsupported.robot::Uses Dynamic Keyword Name": {
+  "source_hash": "fbaa1b0a7c7cef3b4bdcf0e4a0b46fc6fa9dc2f3cf679707ed9d5682faf65a73",
+  "assertions": []
+ }
+}

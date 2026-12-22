@@ -2,13 +2,13 @@
 import json
 import os
 import re
-import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 from .commands import check_commands
-from .common import Redactor, UsageError, read_json, sha, write_json
+from .common import Redactor, UsageError, read_json, sha, split_command, write_json
 from .guard import check_hosts
 from .results import attach, classify, merge_runs, merge_typed, playwright_results
 
@@ -18,6 +18,31 @@ REPORTER = Path(__file__).with_name("actions-reporter.mjs")
 
 def suite_slug(sid):
     return re.sub(r"[^A-Za-z0-9]+", "_", sid).strip("_")
+
+
+def run(cmd, timeout, **options):
+    """subprocess.run with captured text. On Windows, a timeout also ends the programs that the command started."""
+    options = {**options, "stdout": subprocess.PIPE, "stderr": subprocess.PIPE, "encoding": "utf-8", "errors": "replace"}
+    if os.name != "nt":
+        return subprocess.run(cmd, timeout=timeout, **options)
+    with subprocess.Popen(cmd, **options) as p:
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except BaseException:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+            raise
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+
+
+def node_tool(root, script):
+    """Command that starts a tool of the target. The files in node_modules/.bin cannot be started from Python on Windows."""
+    path = Path(root) / "node_modules" / script
+    if not path.exists():
+        raise UsageError(f"{'TypeScript' if 'typescript' in script else 'Playwright'} is not installed in {root}; run npm install there")
+    node = shutil.which("node")
+    if not node:
+        raise UsageError("Node.js is not installed or not in PATH")
+    return [node, str(path)]
 
 
 def _env(man, extra=None):
@@ -31,7 +56,7 @@ def baseline(man, inv, graph, sid, runs=3, robot=None, variables=(), timeout=900
     check_commands(man, inv, [sid], only, red or Redactor())
     out = man.work / "evidence" / "baseline" / suite_slug(sid)
     out.mkdir(parents=True, exist_ok=True)
-    cmd = shlex.split(robot) if robot else [sys.executable, "-m", "robot"]
+    cmd = split_command(robot) if robot else [sys.executable, "-m", "robot"]
     inits = [f for f in inv["suites"] if f.endswith("__init__.robot") and sid.startswith(os.path.dirname(f) + "/" if os.path.dirname(f) else "")]
     where = ["--suite", inv["suites"][sid]["name"], str(root)] if inits else [str(root / sid)]
     points = {p["id"]: p for t in graph["suites"][sid]["tests"] for p in graph["tests"][t]["assertions"] + graph["tests"][t]["suite_assertions"]}
@@ -48,7 +73,7 @@ def baseline(man, inv, graph, sid, runs=3, robot=None, variables=(), timeout=900
         for v in variables:
             args += ["--variable", v]
         try:
-            p = subprocess.run([*args, *where], cwd=root, env=_env(man, {"RFMIG_EVIDENCE": str(ev)}), capture_output=True, text=True, timeout=timeout)
+            p = run([*args, *where], timeout, cwd=root, env=_env(man, {"RFMIG_EVIDENCE": str(ev)}))
         except FileNotFoundError:
             raise UsageError(f"cannot start: {cmd[0]}") from None
         except subprocess.TimeoutExpired:
@@ -122,13 +147,10 @@ def playwright(man, files, name, mutate=False, timeout=900):
     report.unlink(missing_ok=True)
     actions = out / "actions.jsonl"
     actions.unlink(missing_ok=True)
-    exe = root / "node_modules" / ".bin" / "playwright"
-    if not exe.exists():
-        raise UsageError(f"Playwright is not installed in {root}; run npm install there")
-    cmd = [str(exe), "test", *files, f"--reporter=json,{REPORTER}", "--retries=0", "--workers=1", f"--output={out / 'artifacts'}"]
+    cmd = [*node_tool(root, "@playwright/test/cli.js"), "test", *files, f"--reporter=json,{REPORTER}", "--retries=0", "--workers=1", f"--output={out / 'artifacts'}"]
     env = _env(man, {"PLAYWRIGHT_JSON_OUTPUT_NAME": str(report), "RFMIG_MUTATE": "1" if mutate else "", "RFMIG_ACTIONS": str(actions)})
     try:
-        p = subprocess.run(cmd, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
+        p = run(cmd, timeout, cwd=root, env=env)
     except subprocess.TimeoutExpired:
         raise UsageError(f"Playwright did not finish in {timeout}s") from None
     if not report.exists():
@@ -138,8 +160,5 @@ def playwright(man, files, name, mutate=False, timeout=900):
 
 
 def typecheck(man):
-    exe = man.target_root / "node_modules" / ".bin" / "tsc"
-    if not exe.exists():
-        raise UsageError(f"TypeScript is not installed in {man.target_root}")
-    p = subprocess.run([str(exe), "--noEmit", "-p", "."], cwd=man.target_root, capture_output=True, text=True, timeout=300)
+    p = run([*node_tool(man.target_root, "typescript/bin/tsc"), "--noEmit", "-p", "."], 300, cwd=man.target_root)
     return [] if p.returncode == 0 else (p.stdout + p.stderr).strip().splitlines()[:40]

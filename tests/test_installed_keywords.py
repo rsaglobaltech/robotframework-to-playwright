@@ -26,7 +26,7 @@ def work(tmp_path):
             if check:
                 assert r.returncode == 0, r.stderr
                 run_script("analyze_dependencies", "--work", self.dir, check=True)
-                return json.loads((self.dir / "graph.json").read_text())
+                return json.loads((self.dir / "graph.json").read_text(encoding="utf-8"))
             return r
 
         def blockers(self, graph, test="a.robot::One"):
@@ -51,7 +51,7 @@ def test_req_022_shared_resource_in_a_package(work):
     g = work.analyse(work.pkg)
     assert not work.blockers(g) and g["import_problems"] == [] and tree_hash(work.pkg) == before
     assert g["tests"]["a.robot::One"]["assertions"][0]["id"] == "pythonpath:acme/ui/shared.resource/page-is-ready#1"
-    inv = json.loads((work.dir / "inventory.json").read_text())
+    inv = json.loads((work.dir / "inventory.json").read_text(encoding="utf-8"))
     assert "pythonpath:acme/ui/unused.resource" not in inv["files"] and str(work.pkg) not in json.dumps(inv)
 
 
@@ -75,7 +75,7 @@ def test_req_022_later_commands_keep_the_folders_and_see_changes(work):
     package(work)
     work.analyse(work.pkg)
     run_script("manifest", "init", "--work", work.dir, "--target", work.dir.parent / "pw", check=True)
-    status = lambda: json.loads((work.dir / "manifest.json").read_text())["tests"]["a.robot::One"]
+    status = lambda: json.loads((work.dir / "manifest.json").read_text(encoding="utf-8"))["tests"]["a.robot::One"]
     assert status()["status"] == "discovered"
     old = status()["current_source_hash"]
     (work.pkg / "acme/ui/inner.resource").write_text("*** Keywords ***\nInner Step\n    Log    2\n")
@@ -103,7 +103,7 @@ def test_req_022_assertions_of_a_package_are_recorded(work):
     run_script("manifest", "init", "--work", work.dir, "--target", work.dir.parent / "pw", check=True)
     r = run_script("run_tests", "baseline", "--work", work.dir, "--suite", "a.robot", "--runs", 1, env={"PYTHONPATH": str(work.pkg)})
     assert r.returncode == 0, r.stderr
-    b = json.loads((work.dir / "evidence/baseline/a_robot/baseline.json").read_text())["tests"]["a.robot::One"]
+    b = json.loads((work.dir / "evidence/baseline/a_robot/baseline.json").read_text(encoding="utf-8"))["tests"]["a.robot::One"]
     assert b["outcome"] == "pass" and b["executed"]["pythonpath:acme/shared.resource/check-it#1"]["count"] == 1
 
 
@@ -146,17 +146,17 @@ def server(work):
 def test_req_024_declared_replacement(work):
     """REQ-024 SCN-024a"""
     assert {k for k, _ in work.blockers(server(work))} == {"server-keyword"}
-    tests = lambda: {t.split("::")[1]: x["status"] for t, x in json.loads((work.dir / "manifest.json").read_text())["tests"].items()}
+    tests = lambda: {t.split("::")[1]: x["status"] for t, x in json.loads((work.dir / "manifest.json").read_text(encoding="utf-8"))["tests"].items()}
     assert tests() == {"One": "blocked", "Two": "blocked"}
     listed = run_script("manifest", "next", "--work", work.dir, check=True).stdout
     assert listed.lower().count("create content") == 1
     run_script("manifest", "declare-keyword", "--work", work.dir, "--keyword", "Create Content", "--to", "support/server.ts#createContent", "--by", "Ana", check=True)
     assert tests() == {"One": "discovered", "Two": "blocked"}
     run_script("generate_report", "--work", work.dir, check=True)
-    report = (work.dir / "report.md").read_text()
+    report = (work.dir / "report.md").read_text(encoding="utf-8")
     assert "Create Content" in report and "support/server.ts#createContent" in report and "Ana" in report
     run_script("analyze_dependencies", "--work", work.dir, check=True)
-    g = json.loads((work.dir / "graph.json").read_text())
+    g = json.loads((work.dir / "graph.json").read_text(encoding="utf-8"))
     assert not work.blockers(g) and {"target": "Remote", "name": "Create Content", "calls": 2} in g["tests"]["a.robot::One"]["library_keywords"]
 
 

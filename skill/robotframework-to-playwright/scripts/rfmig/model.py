@@ -179,12 +179,12 @@ def load_project(root, folders=()):
             arg_files.append(rel)
         if p.suffix in (".robot", ".resource"):
             robot_files.append((p, rel))
-        elif p.suffix in (".tsv", ".rst", ".txt") and re.search(r"^\*{3}\s*(settings|test cases|keywords)", p.read_text(errors="replace"), re.I | re.M):
+        elif p.suffix in (".tsv", ".rst", ".txt") and re.search(r"^\*{3}\s*(settings|test cases|keywords)", p.read_text(encoding="utf-8", errors="replace"), re.I | re.M):
             legacy.append(rel)
     if not robot_files:
         raise UsageError(f"no .robot or .resource files under {root}")
 
-    has_tests = [p for p, _ in robot_files if p.suffix == ".robot" and re.search(r"^\*+\s*(test cases?|tasks?)", p.read_text(errors="replace"), re.I | re.M)]
+    has_tests = [p for p, _ in robot_files if p.suffix == ".robot" and re.search(r"^\*+\s*(test cases?|tasks?)", p.read_text(encoding="utf-8", errors="replace"), re.I | re.M)]
     if has_tests:
         found = list(_suites(TestSuite.from_file_system(str(root))))
         # Robot drops a file whose tests are all commented out, but its keywords and settings are still there.

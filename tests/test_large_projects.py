@@ -13,12 +13,12 @@ def test_req_002_suite_without_active_tests_does_not_stop_discovery(tmp_path):
     (root / "empty.robot").write_text("*** Settings ***\nSuite Setup    Prepare\nTest Tags    x\n*** Test Cases ***\n# Two\n#    Log    2\n"
                                       "*** Keywords ***\nPrepare\n    Log    3\n")
     run_script("discover", root, "--out", w, check=True)
-    inv = json.loads((w / "inventory.json").read_text())
+    inv = json.loads((w / "inventory.json").read_text(encoding="utf-8"))
     assert list(inv["tests"]) == ["a.robot::One"]
     assert inv["files"]["empty.robot"]["kind"] == "suite" and inv["suites"]["empty.robot"]["tests"] == []
     assert "empty.robot::Prepare" in inv["keywords"] and inv["files"]["empty.robot"]["errors"] == []
     run_script("analyze_dependencies", "--work", w, check=True)
-    assert "empty.robot" not in json.loads((w / "graph.json").read_text())["migration_order"]
+    assert "empty.robot" not in json.loads((w / "graph.json").read_text(encoding="utf-8"))["migration_order"]
 
 
 def test_req_005_analysis_time_with_thousands_of_keywords(tmp_path):
@@ -76,7 +76,7 @@ One
 """)
     run_script("discover", root, "--out", w, check=True)
     run_script("analyze_dependencies", "--work", w, check=True)
-    text = (w / "inventory.json").read_text() + (w / "graph.json").read_text()
+    text = (w / "inventory.json").read_text(encoding="utf-8") + (w / "graph.json").read_text(encoding="utf-8")
     assert not [x for x in ("Hidden-77", "Deep-55", "k-998877") if x in text]
     assert "customer" in text and "ana" in text and "${pw}" in text
 
@@ -95,6 +95,6 @@ def test_req_015_many_blocked_tests_are_grouped_by_cause(tmp_path):
     assert "80 tests: unresolved-keyword: Unknown Thing" in out and "9 tests: unresolved-keyword: Other Thing" in out
     assert len(json.loads(run_script("manifest", "next", "--work", w, "--json", check=True).stdout)["next"]) == 81
     run_script("generate_report", "--work", w, check=True)
-    md, r = (w / "report.md").read_text(), json.loads((w / "report.json").read_text())
+    md, r = (w / "report.md").read_text(encoding="utf-8"), json.loads((w / "report.json").read_text(encoding="utf-8"))
     assert "| unresolved-keyword | Unknown Thing | 80 |" in md and len(md.splitlines()) < 60 and "report.json" in md
     assert sum(t["status"] == "blocked" for t in r["tests"]) == 80 and r["blockers"][0]["tests"] == 80

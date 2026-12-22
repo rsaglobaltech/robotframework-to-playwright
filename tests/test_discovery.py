@@ -78,7 +78,7 @@ def test_req_003_source_untouched_and_inside_output_refused(tmp_path):
 
 def test_req_009_secret_values_never_written(analyzed):
     """REQ-009 SCN-009a"""
-    text = "".join(f.read_text() for f in analyzed["dir"].rglob("*") if f.is_file())
+    text = "".join(f.read_text(encoding="utf-8") for f in analyzed["dir"].rglob("*") if f.is_file())
     assert "demo-pass-123" not in text and "admin-pass-456" not in text
     v = {x["name"]: x["value"] for x in analyzed["inventory"]["files"]["Config/env.resource"]["variables"]}
     assert v["${PASSWORD}"] == ["***"]

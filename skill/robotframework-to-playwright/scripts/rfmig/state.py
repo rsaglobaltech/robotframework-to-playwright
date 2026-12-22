@@ -1,10 +1,9 @@
 """The migration manifest: the only place where migration status is stored."""
-import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .common import UsageError, file_sha, norm, read_json, sha, write_json
+from .common import UsageError, file_sha, norm, portable_path, read_json, sha, write_json
 from .model import load_project
 from .analysis import analyze
 
@@ -35,7 +34,7 @@ def target_files(root, rel):
 
 def target_hash(root, rel):
     base = Path(root).resolve()
-    return sha([(os.path.relpath(p, base), file_sha(p)) for p in target_files(root, rel)])
+    return sha([(portable_path(p, base), file_sha(p)) for p in target_files(root, rel)])
 
 
 def missing_replacements(root, rel, g, declared):
@@ -149,7 +148,7 @@ class Manifest:
         p = Path(plan).resolve()
         if not p.is_file():
             raise UsageError(f"{p} does not exist")
-        self.data["plan"] = {"path": os.path.relpath(p, self.work), "sha256": file_sha(p), "approved_by": by, "approved_at": now()}
+        self.data["plan"] = {"path": portable_path(p, self.work), "sha256": file_sha(p), "approved_by": by, "approved_at": now()}
         for tid, t in self.data["tests"].items():
             if t["status"] == "discovered":
                 self.move(tid, "planned")
@@ -165,6 +164,7 @@ class Manifest:
 
     def generated(self, tid, file):
         self.require_approval()
+        file = Path(file).as_posix()
         t = self.test(tid)
         if t["status"] == "blocked":
             raise UsageError(f"{tid} is blocked: {t['reason']}")

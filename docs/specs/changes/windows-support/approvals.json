@@ -1,0 +1,23 @@
+[
+  {
+    "layer": "discover",
+    "by": {
+      "name": "Full Stack Engineer | Oracle Certified Java Programmer",
+      "email": "15002668+rsaglobaltech@users.noreply.github.com"
+    },
+    "role": "product",
+    "hash": "sha256:117eadc9454540c86bf42faab9bf0509675b520d4811fee461d21cc44e6dcafa",
+    "at": "2026-12-22"
+  },
+  {
+    "layer": "requirements",
+    "seals": {
+      "REQ-025": "sha256:18c47b20cdbcadfe9abf573f789cbaed4704a3d4ea476323418d9870e1b2d74f"
+    },
+    "by": {
+      "name": "Full Stack Engineer | Oracle Certified Java Programmer",
+      "email": "15002668+rsaglobaltech@users.noreply.github.com"
+    },
+    "at": "2026-12-22"
+  }
+]
