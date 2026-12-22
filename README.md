@@ -40,4 +40,4 @@ npx specgate check                       # the gate
 - `.tsv`, `.txt` and `.rst` test files are listed but not analyzed.
 - The host guard covers navigation and RequestsLibrary calls, not requests made by pages or Python code.
 - Library keyword lists come from SeleniumLibrary 6.9.0, Browser 21.1.0 and RequestsLibrary 0.9.7. A keyword that exists only in another version appears as unresolved.
-- Tested on macOS, Linux and Windows with Chromium and Chrome. Not tested with other browsers or with a remote grid.
+- Supported browsers: Chrome and Edge. Tested with Chrome and Chromium on macOS, Linux and Windows, and with Edge on Windows. Firefox, WebKit and remote grids are out of scope and not tested.

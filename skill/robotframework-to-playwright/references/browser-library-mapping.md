@@ -65,7 +65,7 @@ Browser Library retries an assertion for 1 second (`Set Retry Assertions For`); 
 
 | Keyword | Playwright |
 |---|---|
-| `New Browser`, `Open Browser` | the project in `playwright.config.ts` |
+| `New Browser`, `Open Browser` | the project in `playwright.config.ts`; `channel=msedge` or `channel=chrome` becomes `channel: 'msedge'` or `channel: 'chrome'` in its `use` |
 | `New Context` | the `context` fixture; its options go in `test.use()` or the project |
 | `New Page` | the `page` fixture plus `goto()` |
 | `New Persistent Context` | `chromium.launchPersistentContext()` in a fixture |

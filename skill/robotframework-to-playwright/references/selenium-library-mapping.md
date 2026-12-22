@@ -87,7 +87,7 @@ SeleniumLibrary uses the first match; Playwright fails when an action matches se
 
 | Keyword | Playwright |
 |---|---|
-| `Open Browser`, `Create Webdriver` | the `page` fixture plus `page.goto()`; options belong in the project settings. `remote_url` needs a decision: `connectOptions`, or a hosted grid that supports Playwright |
+| `Open Browser`, `Create Webdriver` | the `page` fixture plus `page.goto()`; options belong in the project settings. For the installed browser, use `channel: 'chrome'` for `chrome` and `channel: 'msedge'` for `edge`; without a channel Playwright runs its own Chromium. `remote_url` needs a decision: `connectOptions`, or a hosted grid that supports Playwright |
 | `Close Browser`, `Close All Browsers` | nothing: fixtures close their context |
 | `Switch Browser`, `Get Browser Ids`, `Get Browser Aliases` | one `browser.newContext()` per user, kept in named variables |
 | `Go To`, `Go Back`, `Reload Page` | `goto()`, `goBack()`, `reload()` |
