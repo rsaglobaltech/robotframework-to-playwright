@@ -35,6 +35,7 @@ npx specgate check                       # the gate
 - An assertion that is always true can be inverted and still says nothing. Someone has to read it. One example: `Execute Javascript` without `return` always gives an empty value.
 - Of a `Suite Teardown`, clicks, typed texts and requests are compared. Other work only has to run.
 - Data left in the application by one test for another is not detected.
+- Validation runs against a healthy application, so it does not show what happens after a failure. Robot runs the remaining tests; Playwright skips them in serial mode, and otherwise runs `beforeAll` again. Only a run with a known defect shows the difference.
 - A custom Python keyword blocks a test until a person declares its replacement, and an unknown library until someone decides. The scripts do not compare a replacement with the original.
 - A keyword name computed while the test runs blocks the test. A fixed name given to a wrapper is followed.
 - `.tsv`, `.txt` and `.rst` test files are listed but not analyzed.
