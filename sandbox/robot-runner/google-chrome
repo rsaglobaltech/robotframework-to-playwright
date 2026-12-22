@@ -1,0 +1,8 @@
+#!/bin/bash
+# The suites hard-code --headless. When /tmp/show exists the window appears on the virtual screen instead.
+args=()
+for a in "$@"; do
+  [[ -f /tmp/show && "$a" == --headless* ]] && continue
+  args+=("$a")
+done
+exec /usr/bin/chromium "${args[@]}"

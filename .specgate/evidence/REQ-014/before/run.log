@@ -1,0 +1,7 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:175: ModuleNotFoundError: No module named 'rfmig.results'
+=========================== short test summary info ============================
+FAILED tests/test_execution_guards.py::test_req_014_ineffective_assertion_is_reported
+1 failed, 58 deselected in 0.01s

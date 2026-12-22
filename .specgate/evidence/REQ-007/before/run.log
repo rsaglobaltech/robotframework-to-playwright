@@ -1,0 +1,10 @@
+E                                                                        [100%]
+==================================== ERRORS ====================================
+_______ ERROR at setup of test_req_007_generated_needs_current_approval ________
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+=========================== short test summary info ============================
+ERROR tests/test_state.py::test_req_007_generated_needs_current_approval - As...
+58 deselected, 1 error in 0.43s

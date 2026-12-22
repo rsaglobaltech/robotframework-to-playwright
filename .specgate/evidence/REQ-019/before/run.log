@@ -1,0 +1,86 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFFFF.                                                           [100%]
+=================================== FAILURES ===================================
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: usage: manifest.py [-h]
+                         {init,approve,approve-host,generated,set,map-keyword,note,next} ...
+      manifest.py: error: argument cmd: invalid choice: 'approve-commands' (choose from init, approve, approve-host, generated, set, map-keyword, note, next)
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...valid choice: 'approve-commands' (choose from init, approve, approve-host, generated, set, map-keyword, note, next)\n").returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/conftest.py:21: AssertionError: usage: manifest.py [-h]
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: 
+    assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:74: AssertionError:
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:37: AssertionError: assert (0 == 2)
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: 
+    assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:74: AssertionError:
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: 
+    assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:74: AssertionError:
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: 
+    assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:74: AssertionError:
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: 
+    assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:74: AssertionError:
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert ('echo hi' in '')
+     +  where '' = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us..., '1', '--test', 'a.robot::Loud'], returncode=0, stdout='pass     a.robot::Quiet\npass     a.robot::Loud\n', stderr='').stderr
+     +    where CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us..., '1', '--test', 'a.robot::Loud'], returncode=0, stdout='pass     a.robot::Quiet\npass     a.robot::Loud\n', stderr='') = <function project.<locals>.make.<locals>.baseline at 0x1033bcc20>('Loud')
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:47: AssertionError: assert ('echo hi' in '')
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: 
+    assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:74: AssertionError:
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: 
+    assert (0 == 2)
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us... returncode=0, stdout="fail     a.robot::One  (No keyword with name 'SSHLibrary.Execute Command' found.)\n", stderr='').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:74: AssertionError:
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   Failed: DID NOT RAISE UsageError
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:92: Failed: DID NOT RAISE UsageError
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert ('login' in '')
+     +  where '' = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').stderr
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:80: AssertionError: assert ('login' in '')
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert (0 == 0 and 'inner.py:3' in '')
+     +  where 0 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').returncode
+     +  and   '' = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...suite', 'a.robot', '--runs', '1', '--test', 'a.robot::One'], returncode=0, stdout='pass     a.robot::One\n', stderr='').stderr
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_system_commands.py:100: AssertionError: assert (0 == 0 and 'inner.py:3' in '')
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_system_commands.py::test_req_019_nothing_new_without_commands
+FAILED tests/test_system_commands.py::test_req_019_a_changed_command_needs_a_new_approval
+FAILED tests/test_system_commands.py::test_req_019_ways_to_run_a_command[Run And Return Rc And Output    echo x-echo x]
+FAILED tests/test_system_commands.py::test_req_019_unapproved_command_stops_the_baseline
+FAILED tests/test_system_commands.py::test_req_019_ways_to_run_a_command[Evaluate    os.system('echo x')    os-os.system('echo x')]
+FAILED tests/test_system_commands.py::test_req_019_ways_to_run_a_command[Start Process    sleep    0-sleep 0]
+FAILED tests/test_system_commands.py::test_req_019_ways_to_run_a_command[Run Keyword If    True    Run    echo x-echo x]
+FAILED tests/test_system_commands.py::test_req_019_ways_to_run_a_command[Shell    echo given-echo given]
+FAILED tests/test_system_commands.py::test_req_019_only_the_chosen_tests_count
+FAILED tests/test_system_commands.py::test_req_019_ways_to_run_a_command[Try    Run    echo named-echo named]
+FAILED tests/test_system_commands.py::test_req_019_ways_to_run_a_command[SSHLibrary.Execute Command    reboot-reboot]
+FAILED tests/test_system_commands.py::test_req_019_validation_asks_too - Fail...
+FAILED tests/test_system_commands.py::test_req_019_suite_setup_and_secrets - ...
+FAILED tests/test_system_commands.py::test_req_019_python_code_is_only_a_warning
+13 failed, 1 passed in 6.17s

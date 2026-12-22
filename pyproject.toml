@@ -1,0 +1,25 @@
+[project]
+name = "robotframework-to-playwright-dev"
+version = "0.1.0"
+description = "Development harness for the robotframework-to-playwright agent skill"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pyyaml",
+  "robotframework==7.5.1",
+  "robotframework-seleniumlibrary==6.9.0",
+  "robotframework-browser==21.1.0",
+  "pytest-xdist>=3.9.0",
+  "robotframework-requests>=0.9.7",
+  "pyotp>=2.12.5",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-n 4"
+markers = ["browser: needs real browsers and network-free local app"]

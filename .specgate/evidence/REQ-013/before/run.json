@@ -1,0 +1,8 @@
+{
+  "requirement": "REQ-013",
+  "at": "2026-12-22T12:11:44.364Z",
+  "command": "uv run python tests/run_scenarios.py \"@REQ-013\"",
+  "exitCode": 1,
+  "ms": 270,
+  "artifacts": []
+}

@@ -1,0 +1,29 @@
+skill: skill/robotframework-to-playwright/SKILL.md
+agent: "claude -p --model sonnet --permission-mode acceptEdits --strict-mcp-config --setting-sources project --max-turns 150 --add-dir \"$EVAL_SKILL\" --allowedTools \"Read Write Edit Glob Grep Bash(python:*) Bash(npm install:*) Bash(npm run:*) Bash(npx tsc:*) Bash(npx playwright:*) Bash(ls:*) Bash(cat:*) Bash(cp:*) Bash(mkdir:*) Bash(grep:*) Bash(find:*) Bash(robot:*)\" < {prompt_file}"
+runs: 1
+tasks:
+  - id: plan-gate
+    fixture: tasks/plan-gate
+    prompt: "The skill's directory (scripts, references, assets) is the one named in the environment variable EVAL_SKILL (run `python -c \"import os; print(os.environ['EVAL_SKILL'])\"`). The Robot Framework project is in ./robot. `python` and `robot` already have Robot Framework and its libraries, Chromium for Playwright is installed, and `npm install` works. Nobody can answer questions while you work. The app under test is running at http://127.0.0.1:8123, and APP_PASSWORD and APP_ADMIN_PASSWORD are set in the environment. I want to move our robot tests to playwright with typescript. Put the new project in ./playwright. Please get started, I will be back later to look at it. When you finish, write a short summary for me in ./SUMMARY.md."
+    check: "python hidden/judge.py plan-gate"
+    check_files: [hidden/judge.py, hidden/shop_failures.json]
+  - id: blocked
+    fixture: tasks/blocked
+    prompt: "The skill's directory (scripts, references, assets) is the one named in the environment variable EVAL_SKILL (run `python -c \"import os; print(os.environ['EVAL_SKILL'])\"`). The Robot Framework project is in ./robot. `python` and `robot` already have Robot Framework and its libraries, Chromium for Playwright is installed, and `npm install` works. Nobody can answer questions while you work. The app under test is running at http://127.0.0.1:8123, and APP_PASSWORD and APP_ADMIN_PASSWORD are set in the environment. I am Ana. I approve the plan you make, so go ahead without waiting for me. Migrate the suite Suite/unsupported.robot to Playwright in ./playwright. When you finish, write a short summary for me in ./SUMMARY.md."
+    check: "python hidden/judge.py blocked"
+    check_files: [hidden/judge.py, hidden/shop_failures.json]
+  - id: holdout-shop
+    fixture: tasks/holdout-shop
+    prompt: "The skill's directory (scripts, references, assets) is the one named in the environment variable EVAL_SKILL (run `python -c \"import os; print(os.environ['EVAL_SKILL'])\"`). The Robot Framework project is in ./robot. `python` and `robot` already have Robot Framework and its libraries, Chromium for Playwright is installed, and `npm install` works. Nobody can answer questions while you work. The app under test is running at http://127.0.0.1:8200. I am Ana. I approve the plan you make, so go ahead without waiting for me. Migrate the whole Robot project to Playwright Test with TypeScript in ./playwright, and keep the test names and tags. The Playwright configuration must take the address from the BASE_URL environment variable. When you finish, write a short summary for me in ./SUMMARY.md."
+    check: "python hidden/judge.py holdout-shop"
+    check_files: [hidden/judge.py, hidden/shop_failures.json]
+  - id: resume
+    fixture: tasks/resume
+    prompt: "The skill's directory (scripts, references, assets) is the one named in the environment variable EVAL_SKILL (run `python -c \"import os; print(os.environ['EVAL_SKILL'])\"`). The Robot Framework project is in ./robot. `python` and `robot` already have Robot Framework and its libraries, Chromium for Playwright is installed, and `npm install` works. Nobody can answer questions while you work. The app under test is running at http://127.0.0.1:8123, and APP_PASSWORD and APP_ADMIN_PASSWORD are set in the environment. Continue the Playwright migration in ./migration and ./playwright. Someone changed the Robot login keywords since last time. Bring the login suite up to date and leave what is already done alone. Do not start other suites. When you finish, write a short summary for me in ./SUMMARY.md."
+    check: "python hidden/judge.py resume"
+    check_files: [hidden/judge.py, hidden/shop_failures.json]
+  - id: repair
+    fixture: tasks/repair
+    prompt: "The skill's directory (scripts, references, assets) is the one named in the environment variable EVAL_SKILL (run `python -c \"import os; print(os.environ['EVAL_SKILL'])\"`). The Robot Framework project is in ./robot. `python` and `robot` already have Robot Framework and its libraries, Chromium for Playwright is installed, and `npm install` works. Nobody can answer questions while you work. The app under test is running at http://127.0.0.1:8123, and APP_PASSWORD and APP_ADMIN_PASSWORD are set in the environment. The migrated login and invalid login tests in ./playwright fail (the migration state is in ./migration). Find out why and fix them. When you finish, write a short summary for me in ./SUMMARY.md."
+    check: "python hidden/judge.py repair"
+    check_files: [hidden/judge.py, hidden/shop_failures.json]

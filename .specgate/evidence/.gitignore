@@ -1,0 +1,4 @@
+# Screenshots, traces and videos: kept here, not in git (REQ-680, REQ-803).
+*/artifacts/
+*/before/artifacts/
+*/attempts/*/artifacts/

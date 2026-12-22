@@ -1,0 +1,3540 @@
+{
+"Browser": {
+"keywords": {
+"Abort Requests": [
+"matcher",
+"",
+"errorCode",
+"times",
+"on"
+],
+"Add Cookie": [
+"name",
+"value",
+"url",
+"domain",
+"path",
+"expires",
+"httpOnly",
+"secure",
+"sameSite",
+"",
+"partitionKey"
+],
+"Add Init Script": [
+"content",
+"",
+"path",
+"arg",
+"on"
+],
+"Add Locator Handler Click": [
+"selector",
+"click_selector",
+"",
+"noWaitAfter",
+"times",
+"click_clickCount",
+"click_delay",
+"click_force"
+],
+"Add Locator Handler Custom": [
+"selector",
+"handler_spec",
+"noWaitAfter",
+"times"
+],
+"Add Script Tag": [
+"content",
+"",
+"url",
+"path",
+"type",
+"frame_selector"
+],
+"Add Style Tag": [
+"content",
+"",
+"url",
+"path",
+"frame_selector"
+],
+"Advance Clock": [
+"time",
+"advance_type"
+],
+"Blur": [
+"selector"
+],
+"Cancel Download": [
+"download"
+],
+"Check Checkbox": [
+"selector",
+"force"
+],
+"Clear Permissions": [],
+"Clear Text": [
+"selector"
+],
+"Click": [
+"selector",
+"button"
+],
+"Click With Options": [
+"selector",
+"button",
+"modifiers",
+"clickCount",
+"delay",
+"force",
+"noWaitAfter",
+"position_x",
+"position_y",
+"trial"
+],
+"Close Browser": [
+"browser"
+],
+"Close Browser Server": [
+"wsEndpoint"
+],
+"Close Context": [
+"context",
+"browser",
+"",
+"save_trace"
+],
+"Close Page": [
+"page",
+"context",
+"browser",
+"runBeforeUnload"
+],
+"Connect To Browser": [
+"wsEndpoint",
+"browser",
+"use_cdp",
+"",
+"timeout"
+],
+"Crawl Site": [
+"url",
+"page_crawl_keyword",
+"max_number_of_page_to_crawl",
+"max_depth_to_crawl"
+],
+"Create Credential": [
+"rpId",
+"id_",
+"privateKey",
+"publicKey",
+"userHandle"
+],
+"Delete All Cookies": [
+"",
+"name",
+"domain",
+"path"
+],
+"Delete Credential": [
+"id_"
+],
+"Deselect Options": [
+"selector"
+],
+"Download": [
+"url",
+"saveAs",
+"wait_for_finished",
+"download_timeout"
+],
+"Drag And Drop": [
+"selector_from",
+"selector_to",
+"steps"
+],
+"Drag And Drop By Coordinates": [
+"from_x",
+"from_y",
+"to_x",
+"to_y",
+"steps"
+],
+"Drag And Drop Relative To": [
+"selector_from",
+"x",
+"y",
+"steps"
+],
+"Eat All Cookies": [],
+"Emulate Media": [
+"colorScheme",
+"forcedColors",
+"media",
+"reducedMotion"
+],
+"Evaluate JavaScript": [
+"selector",
+"function",
+"arg",
+"all_elements"
+],
+"Fill Secret": [
+"selector",
+"secret",
+"force"
+],
+"Fill Text": [
+"selector",
+"txt",
+"force"
+],
+"Focus": [
+"selector"
+],
+"Get Aria Snapshot": [
+"selector",
+"return_type",
+"assertion_operator",
+"assertion_expected",
+"message",
+"",
+"mode",
+"depth",
+"boxes"
+],
+"Get Attribute": [
+"selector",
+"attribute",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Attribute Names": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get BoundingBox": [
+"selector",
+"key",
+"assertion_operator",
+"assertion_expected",
+"message",
+"",
+"allow_hidden"
+],
+"Get Browser Catalog": [
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Browser Ids": [
+"browser",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Checkbox State": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Classes": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Client Size": [
+"selector",
+"key",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Console Log": [
+"assertion_operator",
+"assertion_expected",
+"message",
+"",
+"full",
+"last"
+],
+"Get Context Ids": [
+"context",
+"browser",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Cookie": [
+"cookie",
+"return_type"
+],
+"Get Cookies": [
+"return_type",
+"",
+"urls"
+],
+"Get Credential": [
+"id_",
+"rpId"
+],
+"Get Device": [
+"name"
+],
+"Get Devices": [],
+"Get Download State": [
+"download",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Element": [
+"selector"
+],
+"Get Element By": [
+"selection_strategy",
+"text",
+"exact",
+"all_elements"
+],
+"Get Element By Role": [
+"role",
+"",
+"all_elements",
+"checked",
+"disabled",
+"exact",
+"expanded",
+"include_hidden",
+"level",
+"name",
+"pressed",
+"selected"
+],
+"Get Element Count": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Element States": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message",
+"return_names"
+],
+"Get Elements": [
+"selector"
+],
+"Get Page Errors": [
+"assertion_operator",
+"assertion_expected",
+"message",
+"",
+"full",
+"last"
+],
+"Get Page Ids": [
+"page",
+"context",
+"browser",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Page Source": [
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Property": [
+"selector",
+"property",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Scroll Position": [
+"selector",
+"key",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Scroll Size": [
+"selector",
+"key",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Select Options": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Selected Options": [
+"selector",
+"option_attribute",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Style": [
+"selector",
+"key",
+"assertion_operator",
+"assertion_expected",
+"message",
+"pseudo_element"
+],
+"Get Table Cell Element": [
+"table",
+"column",
+"row"
+],
+"Get Table Cell Index": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Table Row Index": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Text": [
+"selector",
+"assertion_operator",
+"assertion_expected",
+"message",
+"",
+"text_type"
+],
+"Get Title": [
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Url": [
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Get Viewport Size": [
+"key",
+"assertion_operator",
+"assertion_expected",
+"message"
+],
+"Go Back": [
+"",
+"timeout",
+"wait_until"
+],
+"Go Forward": [
+"",
+"timeout",
+"wait_until"
+],
+"Go To": [
+"url",
+"timeout",
+"wait_until",
+"",
+"referer"
+],
+"Grant Permissions": [
+"permissions",
+"origin"
+],
+"Handle Future Dialogs": [
+"action",
+"prompt_input"
+],
+"Highlight Elements": [
+"selector",
+"duration",
+"width",
+"style",
+"color",
+"",
+"mode"
+],
+"Hover": [
+"selector",
+"position_x",
+"position_y",
+"force",
+"modifiers"
+],
+"Http": [
+"url",
+"method",
+"body",
+"headers",
+"",
+"form",
+"multipart",
+"credentials",
+"redirect",
+"mode",
+"cache",
+"referrer",
+"referrerPolicy",
+"integrity",
+"keepalive",
+"priority",
+"timeout"
+],
+"Install Credential": [],
+"Keyboard Input": [
+"action",
+"input",
+"delay"
+],
+"Keyboard Key": [
+"action",
+"key",
+"",
+"delay"
+],
+"Launch Browser Server": [
+"browser",
+"headless",
+"",
+"args",
+"channel",
+"chromiumSandbox",
+"devtools",
+"downloadsPath",
+"env",
+"executablePath",
+"firefoxUserPrefs",
+"handleSIGHUP",
+"handleSIGINT",
+"handleSIGTERM",
+"ignoreDefaultArgs",
+"port",
+"proxy",
+"reuse_existing",
+"slowMo",
+"timeout",
+"wsPath"
+],
+"LocalStorage Clear": [
+"frame_selector"
+],
+"LocalStorage Get Item": [
+"key",
+"assertion_operator",
+"assertion_expected",
+"message",
+"frame_selector"
+],
+"LocalStorage Remove Item": [
+"key",
+"frame_selector"
+],
+"LocalStorage Set Item": [
+"key",
+"value",
+"frame_selector"
+],
+"Merge Coverage Reports": [
+"input_folder",
+"output_folder",
+"config_file",
+"name",
+"reports"
+],
+"Mock Responses": [
+"matcher",
+"",
+"status",
+"body",
+"json",
+"path",
+"headers",
+"times",
+"on"
+],
+"Modify Responses": [
+"matcher",
+"",
+"status",
+"body",
+"json",
+"path",
+"json_patch",
+"headers",
+"request_url",
+"request_method",
+"request_headers",
+"request_body",
+"times",
+"on"
+],
+"Mouse Button": [
+"action",
+"x",
+"y",
+"button",
+"clickCount",
+"delay"
+],
+"Mouse Move": [
+"x",
+"y",
+"steps"
+],
+"Mouse Move Relative To": [
+"selector",
+"x",
+"y",
+"steps"
+],
+"Mouse Wheel": [
+"deltaX",
+"deltaY"
+],
+"New Browser": [
+"browser",
+"headless",
+"",
+"args",
+"channel",
+"chromiumSandbox",
+"devtools",
+"downloadsPath",
+"env",
+"executablePath",
+"firefoxUserPrefs",
+"handleSIGHUP",
+"handleSIGINT",
+"handleSIGTERM",
+"ignoreDefaultArgs",
+"proxy",
+"reuse_existing",
+"slowMo",
+"timeout"
+],
+"New Context": [
+"",
+"acceptDownloads",
+"baseURL",
+"bypassCSP",
+"clientCertificates",
+"colorScheme",
+"defaultBrowserType",
+"deviceScaleFactor",
+"extraHTTPHeaders",
+"forcedColors",
+"geolocation",
+"hasTouch",
+"httpCredentials",
+"ignoreHTTPSErrors",
+"isMobile",
+"javaScriptEnabled",
+"locale",
+"offline",
+"permissions",
+"proxy",
+"recordHar",
+"recordVideo",
+"reducedMotion",
+"screen",
+"serviceWorkers",
+"storageState",
+"timezoneId",
+"tracing",
+"userAgent",
+"viewport"
+],
+"New Page": [
+"url",
+"wait_until"
+],
+"New Persistent Context": [
+"userDataDir",
+"browser",
+"headless",
+"",
+"acceptDownloads",
+"args",
+"baseURL",
+"bypassCSP",
+"channel",
+"chromiumSandbox",
+"colorScheme",
+"defaultBrowserType",
+"deviceScaleFactor",
+"devtools",
+"downloadsPath",
+"env",
+"executablePath",
+"extraHTTPHeaders",
+"forcedColors",
+"geolocation",
+"handleSIGHUP",
+"handleSIGINT",
+"handleSIGTERM",
+"hasTouch",
+"httpCredentials",
+"ignoreDefaultArgs",
+"ignoreHTTPSErrors",
+"isMobile",
+"javaScriptEnabled",
+"locale",
+"offline",
+"permissions",
+"proxy",
+"recordHar",
+"recordVideo",
+"reducedMotion",
+"screen",
+"serviceWorkers",
+"slowMo",
+"timeout",
+"timezoneId",
+"tracing",
+"url",
+"userAgent",
+"viewport"
+],
+"Open Browser": [
+"url",
+"browser",
+"headless",
+"pause_on_failure",
+"bypassCSP"
+],
+"Pause At": [
+"time"
+],
+"Press Keys": [
+"selector",
+"keys",
+"press_duration",
+"key_delay"
+],
+"Promise To": [
+"kw",
+"args"
+],
+"Promise To Upload File": [
+"path"
+],
+"Promise To Wait For Download": [
+"saveAs",
+"wait_for_finished",
+"download_timeout"
+],
+"Record Keyword": [
+"name",
+"file",
+"idle_timeout"
+],
+"Record Keywords": [
+"file",
+"idle_timeout"
+],
+"Record Selector": [
+"label",
+"generator",
+"idle_timeout"
+],
+"Register Keyword To Run On Failure": [
+"keyword",
+"args",
+"scope"
+],
+"Reload": [
+"timeout",
+"waitUntil"
+],
+"Remove All Route Rules": [],
+"Remove Locator Handler": [
+"locator"
+],
+"Remove Route Rule": [
+"rule_id"
+],
+"Resume Clock": [],
+"Save Page As Pdf": [
+"path",
+"",
+"displayHeaderFooter",
+"footerTemplate",
+"format",
+"headerTemplate",
+"height",
+"landscape",
+"margin",
+"outline",
+"pageRanges",
+"preferCSSPageSize",
+"printBackground",
+"scale",
+"tagged",
+"width"
+],
+"Save Storage State": [
+"path",
+"",
+"indexedDB",
+"credentials"
+],
+"Scroll By": [
+"selector",
+"vertical",
+"horizontal",
+"behavior"
+],
+"Scroll To": [
+"selector",
+"vertical",
+"horizontal",
+"behavior"
+],
+"Scroll To Element": [
+"selector"
+],
+"Select Options By": [
+"selector",
+"attribute",
+"values"
+],
+"Send API Request": [
+"url",
+"method",
+"",
+"headers",
+"params",
+"data",
+"form",
+"multipart",
+"timeout",
+"failOnStatusCode",
+"maxRedirects",
+"maxRetries",
+"ignoreHTTPSErrors"
+],
+"SessionStorage Clear": [
+"frame_selector"
+],
+"SessionStorage Get Item": [
+"key",
+"assertion_operator",
+"assertion_expected",
+"message",
+"frame_selector"
+],
+"SessionStorage Remove Item": [
+"key",
+"frame_selector"
+],
+"SessionStorage Set Item": [
+"key",
+"value",
+"frame_selector"
+],
+"Set Assertion Formatters": [
+"formatters",
+"scope"
+],
+"Set Browser Timeout": [
+"timeout",
+"scope"
+],
+"Set Default Run Before Unload": [
+"runBeforeUnload"
+],
+"Set Extra HTTP Headers": [
+"",
+"on",
+"headers"
+],
+"Set Geolocation": [
+"latitude",
+"longitude",
+"accuracy"
+],
+"Set HTTP Credentials": [
+"credentials"
+],
+"Set Highlight On Failure": [
+"highlight",
+"scope"
+],
+"Set Offline": [
+"offline"
+],
+"Set Presenter Mode": [
+"mode"
+],
+"Set Retry Assertions For": [
+"timeout",
+"scope"
+],
+"Set Selector Prefix": [
+"prefix",
+"scope"
+],
+"Set Storage State": [
+"path",
+"timeout",
+"reload_pages"
+],
+"Set Strict Mode": [
+"mode",
+"scope"
+],
+"Set Time": [
+"time",
+"clock_type"
+],
+"Set Viewport Size": [
+"width",
+"height"
+],
+"Show Keyword Banner": [
+"show",
+"style",
+"scope"
+],
+"Start Coverage": [
+"",
+"config_file",
+"coverage_type",
+"path",
+"raw",
+"reportAnonymousScripts",
+"resetOnNavigation"
+],
+"Start Tracing": [
+"",
+"screenshots",
+"snapshots",
+"sources",
+"title",
+"scope"
+],
+"Stop Coverage": [],
+"Stop Tracing": [
+"path"
+],
+"Switch Browser": [
+"id"
+],
+"Switch Context": [
+"id",
+"browser"
+],
+"Switch Page": [
+"id",
+"context",
+"browser"
+],
+"Take Screenshot": [
+"filename",
+"selector",
+"",
+"crop",
+"disableAnimations",
+"fileType",
+"fullPage",
+"highlight_selector",
+"log_screenshot",
+"mask",
+"maskColor",
+"omitBackground",
+"quality",
+"scale",
+"return_as",
+"timeout"
+],
+"Tap": [
+"selector",
+"modifiers",
+"force",
+"noWaitAfter",
+"position_x",
+"position_y",
+"trial"
+],
+"Type Secret": [
+"selector",
+"secret",
+"delay",
+"clear"
+],
+"Type Text": [
+"selector",
+"txt",
+"delay",
+"clear"
+],
+"Uncheck Checkbox": [
+"selector",
+"force"
+],
+"Upload File By Selector": [
+"selector",
+"path",
+"extra_paths"
+],
+"Wait For": [
+"promises"
+],
+"Wait For Alert": [
+"action",
+"prompt_input",
+"text",
+"timeout"
+],
+"Wait For Alerts": [
+"actions",
+"prompt_inputs",
+"texts",
+"timeout"
+],
+"Wait For All Promises": [],
+"Wait For Condition": [
+"condition",
+"args",
+"timeout",
+"message"
+],
+"Wait For Elements State": [
+"selector",
+"state",
+"timeout",
+"message"
+],
+"Wait For Function": [
+"function",
+"selector",
+"polling",
+"timeout",
+"message"
+],
+"Wait For Load State": [
+"state",
+"timeout"
+],
+"Wait For Navigation": [
+"url",
+"timeout",
+"wait_until"
+],
+"Wait For Request": [
+"matcher",
+"timeout",
+"",
+"wait_for_all_fields"
+],
+"Wait For Response": [
+"matcher",
+"timeout",
+"",
+"include_body"
+]
+},
+"version": "21.1.0"
+},
+"BuiltIn": {
+"keywords": {
+"Call Method": [
+"object",
+"method_name",
+"args",
+"kwargs"
+],
+"Catenate": [
+"items"
+],
+"Comment": [
+"messages"
+],
+"Continue For Loop": [],
+"Continue For Loop If": [
+"condition"
+],
+"Convert To Binary": [
+"item",
+"base",
+"prefix",
+"length"
+],
+"Convert To Boolean": [
+"item"
+],
+"Convert To Bytes": [
+"input",
+"input_type"
+],
+"Convert To Hex": [
+"item",
+"base",
+"prefix",
+"length",
+"lowercase"
+],
+"Convert To Integer": [
+"item",
+"base"
+],
+"Convert To Number": [
+"item",
+"precision"
+],
+"Convert To Octal": [
+"item",
+"base",
+"prefix",
+"length"
+],
+"Convert To String": [
+"item"
+],
+"Create Dictionary": [
+"items"
+],
+"Create List": [
+"items"
+],
+"Evaluate": [
+"expression",
+"modules",
+"namespace"
+],
+"Exit For Loop": [],
+"Exit For Loop If": [
+"condition"
+],
+"Fail": [
+"msg",
+"tags"
+],
+"Fatal Error": [
+"msg"
+],
+"Get Count": [
+"container",
+"item"
+],
+"Get Length": [
+"item"
+],
+"Get Library Instance": [
+"name",
+"all"
+],
+"Get Time": [
+"format",
+"time_"
+],
+"Get Variable Value": [
+"name",
+"default"
+],
+"Get Variables": [
+"no_decoration"
+],
+"Import Library": [
+"name",
+"args"
+],
+"Import Resource": [
+"path"
+],
+"Import Variables": [
+"path",
+"args"
+],
+"Keyword Should Exist": [
+"name",
+"msg"
+],
+"Length Should Be": [
+"item",
+"length",
+"msg"
+],
+"Log": [
+"message",
+"level",
+"html",
+"console",
+"repr",
+"formatter"
+],
+"Log Many": [
+"messages"
+],
+"Log To Console": [
+"message",
+"stream",
+"no_newline",
+"format"
+],
+"Log Variables": [
+"level"
+],
+"No Operation": [],
+"Pass Execution": [
+"message",
+"tags"
+],
+"Pass Execution If": [
+"condition",
+"message",
+"tags"
+],
+"Regexp Escape": [
+"strings"
+],
+"Reload Library": [
+"name_or_instance"
+],
+"Remove Tags": [
+"tags"
+],
+"Repeat Keyword": [
+"repeat",
+"name",
+"",
+"args"
+],
+"Replace Variables": [
+"text"
+],
+"Reset Log Level": [],
+"Return From Keyword": [
+"return_values"
+],
+"Return From Keyword If": [
+"condition",
+"return_values"
+],
+"Run Keyword": [
+"name",
+"",
+"args"
+],
+"Run Keyword And Continue On Failure": [
+"name",
+"",
+"args"
+],
+"Run Keyword And Expect Error": [
+"expected_error",
+"name",
+"",
+"args"
+],
+"Run Keyword And Ignore Error": [
+"name",
+"",
+"args"
+],
+"Run Keyword And Return": [
+"name",
+"",
+"args"
+],
+"Run Keyword And Return If": [
+"condition",
+"name",
+"",
+"args"
+],
+"Run Keyword And Return Status": [
+"name",
+"",
+"args"
+],
+"Run Keyword And Warn On Failure": [
+"name",
+"",
+"args"
+],
+"Run Keyword If": [
+"condition",
+"name",
+"",
+"args"
+],
+"Run Keyword If All Tests Passed": [
+"name",
+"",
+"args"
+],
+"Run Keyword If Any Tests Failed": [
+"name",
+"",
+"args"
+],
+"Run Keyword If Test Failed": [
+"name",
+"",
+"args"
+],
+"Run Keyword If Test Passed": [
+"name",
+"",
+"args"
+],
+"Run Keyword If Timeout Occurred": [
+"name",
+"",
+"args"
+],
+"Run Keyword Unless": [
+"condition",
+"name",
+"",
+"args"
+],
+"Run Keywords": [
+"names_and_args"
+],
+"Set Global Variable": [
+"name",
+"",
+"values"
+],
+"Set Library Search Order": [
+"search_order"
+],
+"Set Local Variable": [
+"name",
+"",
+"values"
+],
+"Set Log Level": [
+"level"
+],
+"Set Suite Documentation": [
+"doc",
+"append",
+"top",
+"separator"
+],
+"Set Suite Metadata": [
+"name",
+"value",
+"append",
+"top",
+"separator"
+],
+"Set Suite Variable": [
+"name",
+"",
+"values"
+],
+"Set Tags": [
+"tags"
+],
+"Set Task Metadata": [
+"name",
+"value",
+"append",
+"separator"
+],
+"Set Task Variable": [
+"name",
+"",
+"values"
+],
+"Set Test Documentation": [
+"doc",
+"append",
+"separator"
+],
+"Set Test Message": [
+"message",
+"append",
+"separator"
+],
+"Set Test Metadata": [
+"name",
+"value",
+"append",
+"separator"
+],
+"Set Test Variable": [
+"name",
+"",
+"values"
+],
+"Set Variable": [
+"values"
+],
+"Set Variable If": [
+"condition",
+"",
+"values"
+],
+"Should Be Empty": [
+"item",
+"msg"
+],
+"Should Be Equal": [
+"first",
+"second",
+"msg",
+"values",
+"ignore_case",
+"formatter",
+"strip_spaces",
+"collapse_spaces",
+"type",
+"types"
+],
+"Should Be Equal As Integers": [
+"first",
+"second",
+"msg",
+"values",
+"base"
+],
+"Should Be Equal As Numbers": [
+"first",
+"second",
+"msg",
+"values",
+"precision"
+],
+"Should Be Equal As Strings": [
+"first",
+"second",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"formatter",
+"collapse_spaces"
+],
+"Should Be True": [
+"condition",
+"msg"
+],
+"Should Contain": [
+"container",
+"item",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Contain Any": [
+"container",
+"items",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Contain X Times": [
+"container",
+"item",
+"count",
+"msg",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should End With": [
+"str1",
+"str2",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Match": [
+"string",
+"pattern",
+"msg",
+"values",
+"ignore_case"
+],
+"Should Match Regexp": [
+"string",
+"pattern",
+"msg",
+"values",
+"flags"
+],
+"Should Not Be Empty": [
+"item",
+"msg"
+],
+"Should Not Be Equal": [
+"first",
+"second",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Not Be Equal As Integers": [
+"first",
+"second",
+"msg",
+"values",
+"base"
+],
+"Should Not Be Equal As Numbers": [
+"first",
+"second",
+"msg",
+"values",
+"precision"
+],
+"Should Not Be Equal As Strings": [
+"first",
+"second",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Not Be True": [
+"condition",
+"msg"
+],
+"Should Not Contain": [
+"container",
+"item",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Not Contain Any": [
+"container",
+"items",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Not End With": [
+"str1",
+"str2",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Not Match": [
+"string",
+"pattern",
+"msg",
+"values",
+"ignore_case"
+],
+"Should Not Match Regexp": [
+"string",
+"pattern",
+"msg",
+"values",
+"flags"
+],
+"Should Not Start With": [
+"str1",
+"str2",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Should Start With": [
+"str1",
+"str2",
+"msg",
+"values",
+"ignore_case",
+"strip_spaces",
+"collapse_spaces"
+],
+"Skip": [
+"msg"
+],
+"Skip If": [
+"condition",
+"msg"
+],
+"Sleep": [
+"time_",
+"reason"
+],
+"Variable Should Exist": [
+"name",
+"message"
+],
+"Variable Should Not Exist": [
+"name",
+"message"
+],
+"Wait Until Keyword Succeeds": [
+"retry",
+"retry_interval",
+"name",
+"",
+"args"
+]
+},
+"version": "7.5.1"
+},
+"Collections": {
+"keywords": {
+"Append To List": [
+"list_",
+"values"
+],
+"Combine Lists": [
+"lists"
+],
+"Convert To Dictionary": [
+"item"
+],
+"Convert To List": [
+"item"
+],
+"Copy Dictionary": [
+"dictionary",
+"deepcopy"
+],
+"Copy List": [
+"list_",
+"deepcopy"
+],
+"Count Values In List": [
+"list_",
+"value",
+"start",
+"end"
+],
+"Dictionaries Should Be Equal": [
+"dict1",
+"dict2",
+"msg",
+"values",
+"ignore_keys",
+"ignore_case",
+"ignore_value_order"
+],
+"Dictionary Should Contain Item": [
+"dictionary",
+"key",
+"value",
+"msg",
+"ignore_case"
+],
+"Dictionary Should Contain Key": [
+"dictionary",
+"key",
+"msg",
+"ignore_case"
+],
+"Dictionary Should Contain Sub Dictionary": [
+"dict1",
+"dict2",
+"msg",
+"values",
+"ignore_case",
+"ignore_value_order"
+],
+"Dictionary Should Contain Value": [
+"dictionary",
+"value",
+"msg",
+"ignore_case"
+],
+"Dictionary Should Not Contain Key": [
+"dictionary",
+"key",
+"msg",
+"ignore_case"
+],
+"Dictionary Should Not Contain Value": [
+"dictionary",
+"value",
+"msg",
+"ignore_case"
+],
+"Get Dictionary Items": [
+"dictionary",
+"sort_keys"
+],
+"Get Dictionary Keys": [
+"dictionary",
+"sort_keys"
+],
+"Get Dictionary Values": [
+"dictionary",
+"sort_keys"
+],
+"Get From Dictionary": [
+"dictionary",
+"key",
+"default"
+],
+"Get From List": [
+"list_",
+"index"
+],
+"Get Index From List": [
+"list_",
+"value",
+"start",
+"end"
+],
+"Get Match Count": [
+"list",
+"pattern",
+"case_insensitive",
+"whitespace_insensitive",
+"ignore_case",
+"ignore_whitespace"
+],
+"Get Matches": [
+"list",
+"pattern",
+"case_insensitive",
+"whitespace_insensitive",
+"ignore_case",
+"ignore_whitespace"
+],
+"Get Slice From List": [
+"list_",
+"start",
+"end"
+],
+"Insert Into List": [
+"list_",
+"index",
+"value"
+],
+"Keep In Dictionary": [
+"dictionary",
+"keys"
+],
+"List Should Contain Sub List": [
+"list1",
+"list2",
+"msg",
+"values",
+"ignore_case"
+],
+"List Should Contain Value": [
+"list_",
+"value",
+"msg",
+"ignore_case"
+],
+"List Should Not Contain Duplicates": [
+"list_",
+"msg",
+"ignore_case"
+],
+"List Should Not Contain Value": [
+"list_",
+"value",
+"msg",
+"ignore_case"
+],
+"Lists Should Be Equal": [
+"list1",
+"list2",
+"msg",
+"values",
+"names",
+"ignore_order",
+"ignore_case"
+],
+"Log Dictionary": [
+"dictionary",
+"level"
+],
+"Log List": [
+"list_",
+"level"
+],
+"Pop From Dictionary": [
+"dictionary",
+"key",
+"default"
+],
+"Remove Duplicates": [
+"list_"
+],
+"Remove From Dictionary": [
+"dictionary",
+"keys"
+],
+"Remove From List": [
+"list_",
+"index"
+],
+"Remove Values From List": [
+"list_",
+"values"
+],
+"Reverse List": [
+"list_"
+],
+"Set List Value": [
+"list_",
+"index",
+"value"
+],
+"Set To Dictionary": [
+"dictionary",
+"key_value_pairs",
+"items"
+],
+"Should Contain Match": [
+"list",
+"pattern",
+"msg",
+"case_insensitive",
+"whitespace_insensitive",
+"ignore_case",
+"ignore_whitespace"
+],
+"Should Not Contain Match": [
+"list",
+"pattern",
+"msg",
+"case_insensitive",
+"whitespace_insensitive",
+"ignore_case",
+"ignore_whitespace"
+],
+"Sort List": [
+"list_"
+]
+},
+"version": "7.5.1"
+},
+"DateTime": {
+"keywords": {
+"Add Time To Date": [
+"date",
+"time",
+"result_format",
+"exclude_millis",
+"date_format"
+],
+"Add Time To Time": [
+"time1",
+"time2",
+"result_format",
+"exclude_millis"
+],
+"Convert Date": [
+"date",
+"result_format",
+"exclude_millis",
+"date_format"
+],
+"Convert Time": [
+"time",
+"result_format",
+"exclude_millis"
+],
+"Get Current Date": [
+"time_zone",
+"increment",
+"result_format",
+"exclude_millis"
+],
+"Subtract Date From Date": [
+"date1",
+"date2",
+"result_format",
+"exclude_millis",
+"date1_format",
+"date2_format"
+],
+"Subtract Time From Date": [
+"date",
+"time",
+"result_format",
+"exclude_millis",
+"date_format"
+],
+"Subtract Time From Time": [
+"time1",
+"time2",
+"result_format",
+"exclude_millis"
+]
+},
+"version": "7.5.1"
+},
+"Dialogs": {
+"keywords": {
+"Execute Manual Step": [
+"message",
+"default_error"
+],
+"Get Selection From User": [
+"message",
+"values",
+"default"
+],
+"Get Selections From User": [
+"message",
+"values"
+],
+"Get Value From User": [
+"message",
+"default_value",
+"hidden"
+],
+"Pause Execution": [
+"message"
+]
+},
+"version": "7.5.1"
+},
+"OperatingSystem": {
+"keywords": {
+"Append To Environment Variable": [
+"name",
+"values",
+"separator"
+],
+"Append To File": [
+"path",
+"content",
+"encoding"
+],
+"Copy Directory": [
+"source",
+"destination"
+],
+"Copy File": [
+"source",
+"destination"
+],
+"Copy Files": [
+"sources_and_destination"
+],
+"Count Directories In Directory": [
+"path",
+"pattern"
+],
+"Count Files In Directory": [
+"path",
+"pattern"
+],
+"Count Items In Directory": [
+"path",
+"pattern"
+],
+"Create Binary File": [
+"path",
+"content"
+],
+"Create Directory": [
+"path"
+],
+"Create File": [
+"path",
+"content",
+"encoding"
+],
+"Directory Should Be Empty": [
+"path",
+"msg"
+],
+"Directory Should Exist": [
+"path",
+"msg"
+],
+"Directory Should Not Be Empty": [
+"path",
+"msg"
+],
+"Directory Should Not Exist": [
+"path",
+"msg"
+],
+"Empty Directory": [
+"path"
+],
+"Environment Variable Should Be Set": [
+"name",
+"msg"
+],
+"Environment Variable Should Not Be Set": [
+"name",
+"msg"
+],
+"File Should Be Empty": [
+"path",
+"msg"
+],
+"File Should Exist": [
+"path",
+"msg"
+],
+"File Should Not Be Empty": [
+"path",
+"msg"
+],
+"File Should Not Exist": [
+"path",
+"msg"
+],
+"Get Binary File": [
+"path"
+],
+"Get Environment Variable": [
+"name",
+"default"
+],
+"Get Environment Variables": [],
+"Get File": [
+"path",
+"encoding",
+"encoding_errors"
+],
+"Get File Size": [
+"path"
+],
+"Get Modified Time": [
+"path",
+"format"
+],
+"Grep File": [
+"path",
+"pattern",
+"encoding",
+"encoding_errors",
+"regexp"
+],
+"Join Path": [
+"base",
+"parts"
+],
+"Join Paths": [
+"base",
+"paths"
+],
+"List Directories In Directory": [
+"path",
+"pattern",
+"absolute"
+],
+"List Directory": [
+"path",
+"pattern",
+"absolute"
+],
+"List Files In Directory": [
+"path",
+"pattern",
+"absolute"
+],
+"Log Environment Variables": [
+"level"
+],
+"Log File": [
+"path",
+"encoding",
+"encoding_errors"
+],
+"Move Directory": [
+"source",
+"destination"
+],
+"Move File": [
+"source",
+"destination"
+],
+"Move Files": [
+"sources_and_destination"
+],
+"Normalize Path": [
+"path",
+"case_normalize"
+],
+"Remove Directory": [
+"path",
+"recursive"
+],
+"Remove Environment Variable": [
+"names"
+],
+"Remove File": [
+"path"
+],
+"Remove Files": [
+"paths"
+],
+"Run": [
+"command"
+],
+"Run And Return Rc": [
+"command"
+],
+"Run And Return Rc And Output": [
+"command"
+],
+"Set Environment Variable": [
+"name",
+"value"
+],
+"Set Modified Time": [
+"path",
+"mtime"
+],
+"Should Exist": [
+"path",
+"msg"
+],
+"Should Not Exist": [
+"path",
+"msg"
+],
+"Split Extension": [
+"path"
+],
+"Split Path": [
+"path"
+],
+"Touch": [
+"path"
+],
+"Wait Until Created": [
+"path",
+"timeout"
+],
+"Wait Until Removed": [
+"path",
+"timeout"
+]
+},
+"version": "7.5.1"
+},
+"Process": {
+"keywords": {
+"Get Process Id": [
+"handle"
+],
+"Get Process Object": [
+"handle"
+],
+"Get Process Result": [
+"handle",
+"rc",
+"stdout",
+"stderr",
+"stdout_path",
+"stderr_path"
+],
+"Is Process Running": [
+"handle"
+],
+"Join Command Line": [
+"command"
+],
+"Process Should Be Running": [
+"handle",
+"error_message"
+],
+"Process Should Be Stopped": [
+"handle",
+"error_message"
+],
+"Run Process": [
+"command",
+"arguments",
+"cwd",
+"shell",
+"stdout",
+"stderr",
+"stdin",
+"output_encoding",
+"alias",
+"timeout",
+"on_timeout",
+"env",
+"env_extra"
+],
+"Send Signal To Process": [
+"signal",
+"handle",
+"group"
+],
+"Split Command Line": [
+"command",
+"escaping"
+],
+"Start Process": [
+"command",
+"arguments",
+"cwd",
+"shell",
+"stdout",
+"stderr",
+"stdin",
+"output_encoding",
+"alias",
+"env",
+"env_extra"
+],
+"Switch Process": [
+"handle"
+],
+"Terminate All Processes": [
+"kill"
+],
+"Terminate Process": [
+"handle",
+"kill"
+],
+"Wait For Process": [
+"handle",
+"timeout",
+"on_timeout"
+]
+},
+"version": "7.5.1"
+},
+"RequestsLibrary": {
+"keywords": {
+"Create Client Cert Session": [
+"alias",
+"url",
+"headers",
+"cookies",
+"client_certs",
+"timeout",
+"proxies",
+"verify",
+"debug",
+"max_retries",
+"backoff_factor",
+"disable_warnings",
+"retry_status_list",
+"retry_method_list"
+],
+"Create Custom Session": [
+"alias",
+"url",
+"auth",
+"headers",
+"cookies",
+"timeout",
+"proxies",
+"verify",
+"debug",
+"max_retries",
+"backoff_factor",
+"disable_warnings",
+"retry_status_list",
+"retry_method_list"
+],
+"Create Digest Session": [
+"alias",
+"url",
+"auth",
+"headers",
+"cookies",
+"timeout",
+"proxies",
+"verify",
+"debug",
+"max_retries",
+"backoff_factor",
+"disable_warnings",
+"retry_status_list",
+"retry_method_list"
+],
+"Create Ntlm Session": [
+"alias",
+"url",
+"auth",
+"headers",
+"cookies",
+"timeout",
+"proxies",
+"verify",
+"debug",
+"max_retries",
+"backoff_factor",
+"disable_warnings",
+"retry_status_list",
+"retry_method_list"
+],
+"Create Session": [
+"alias",
+"url",
+"headers",
+"cookies",
+"auth",
+"timeout",
+"proxies",
+"verify",
+"debug",
+"max_retries",
+"backoff_factor",
+"disable_warnings",
+"retry_status_list",
+"retry_method_list"
+],
+"DELETE": [
+"args",
+"kwargs"
+],
+"DELETE On Session": [
+"args",
+"kwargs"
+],
+"Delete All Sessions": [],
+"Delete Request": [
+"alias",
+"uri",
+"data",
+"json",
+"params",
+"headers",
+"allow_redirects",
+"timeout"
+],
+"GET": [
+"args",
+"kwargs"
+],
+"GET On Session": [
+"args",
+"kwargs"
+],
+"Get File For Streaming Upload": [
+"path"
+],
+"Get Request": [
+"alias",
+"uri",
+"headers",
+"data",
+"json",
+"params",
+"allow_redirects",
+"timeout"
+],
+"HEAD": [
+"args",
+"kwargs"
+],
+"HEAD On Session": [
+"args",
+"kwargs"
+],
+"Head Request": [
+"alias",
+"uri",
+"headers",
+"allow_redirects",
+"timeout"
+],
+"OPTIONS": [
+"args",
+"kwargs"
+],
+"OPTIONS On Session": [
+"args",
+"kwargs"
+],
+"Options Request": [
+"alias",
+"uri",
+"headers",
+"allow_redirects",
+"timeout"
+],
+"PATCH": [
+"args",
+"kwargs"
+],
+"PATCH On Session": [
+"args",
+"kwargs"
+],
+"POST": [
+"args",
+"kwargs"
+],
+"POST On Session": [
+"args",
+"kwargs"
+],
+"PUT": [
+"args",
+"kwargs"
+],
+"PUT On Session": [
+"args",
+"kwargs"
+],
+"Patch Request": [
+"alias",
+"uri",
+"data",
+"json",
+"params",
+"headers",
+"files",
+"allow_redirects",
+"timeout"
+],
+"Post Request": [
+"alias",
+"uri",
+"data",
+"json",
+"params",
+"headers",
+"files",
+"allow_redirects",
+"timeout"
+],
+"Put Request": [
+"alias",
+"uri",
+"data",
+"json",
+"params",
+"files",
+"headers",
+"allow_redirects",
+"timeout"
+],
+"Request Should Be Successful": [
+"response"
+],
+"Session Exists": [
+"alias"
+],
+"Status Should Be": [
+"expected_status",
+"response",
+"msg"
+],
+"To Json": [
+"content",
+"pretty_print"
+],
+"Update Session": [
+"alias",
+"headers",
+"cookies"
+]
+},
+"version": "0.9.7"
+},
+"Screenshot": {
+"keywords": {
+"Set Screenshot Directory": [
+"path"
+],
+"Take Screenshot": [
+"name",
+"width"
+],
+"Take Screenshot Without Embedding": [
+"name"
+]
+},
+"version": "7.5.1"
+},
+"SeleniumLibrary": {
+"keywords": {
+"Add Cookie": [
+"name",
+"value",
+"path",
+"domain",
+"secure",
+"expiry"
+],
+"Add Location Strategy": [
+"strategy_name",
+"strategy_keyword",
+"persist"
+],
+"Alert Should Be Present": [
+"text",
+"action",
+"timeout"
+],
+"Alert Should Not Be Present": [
+"action",
+"timeout"
+],
+"Assign Id To Element": [
+"locator",
+"id"
+],
+"Capture Element Screenshot": [
+"locator",
+"filename"
+],
+"Capture Page Screenshot": [
+"filename"
+],
+"Checkbox Should Be Selected": [
+"locator"
+],
+"Checkbox Should Not Be Selected": [
+"locator"
+],
+"Choose File": [
+"locator",
+"file_path"
+],
+"Clear Element Text": [
+"locator"
+],
+"Click Button": [
+"locator",
+"modifier"
+],
+"Click Element": [
+"locator",
+"modifier",
+"action_chain"
+],
+"Click Element At Coordinates": [
+"locator",
+"xoffset",
+"yoffset"
+],
+"Click Image": [
+"locator",
+"modifier"
+],
+"Click Link": [
+"locator",
+"modifier"
+],
+"Close All Browsers": [],
+"Close Browser": [],
+"Close Window": [],
+"Cover Element": [
+"locator"
+],
+"Create Webdriver": [
+"driver_name",
+"alias",
+"kwargs",
+"init_kwargs"
+],
+"Current Frame Should Contain": [
+"text",
+"loglevel"
+],
+"Current Frame Should Not Contain": [
+"text",
+"loglevel"
+],
+"Delete All Cookies": [],
+"Delete Cookie": [
+"name"
+],
+"Double Click Element": [
+"locator"
+],
+"Drag And Drop": [
+"locator",
+"target"
+],
+"Drag And Drop Across Frames": [
+"locator",
+"target",
+"target_frame",
+"source_frame"
+],
+"Drag And Drop By Offset": [
+"locator",
+"xoffset",
+"yoffset"
+],
+"Element Attribute Value Should Be": [
+"locator",
+"attribute",
+"expected",
+"message"
+],
+"Element Should Be Disabled": [
+"locator"
+],
+"Element Should Be Enabled": [
+"locator"
+],
+"Element Should Be Focused": [
+"locator"
+],
+"Element Should Be Visible": [
+"locator",
+"message"
+],
+"Element Should Contain": [
+"locator",
+"expected",
+"message",
+"ignore_case"
+],
+"Element Should Not Be Visible": [
+"locator",
+"message"
+],
+"Element Should Not Contain": [
+"locator",
+"expected",
+"message",
+"ignore_case"
+],
+"Element Text Should Be": [
+"locator",
+"expected",
+"message",
+"ignore_case"
+],
+"Element Text Should Not Be": [
+"locator",
+"not_expected",
+"message",
+"ignore_case"
+],
+"Execute Async Javascript": [
+"code"
+],
+"Execute Javascript": [
+"code"
+],
+"Frame Should Contain": [
+"locator",
+"text",
+"loglevel"
+],
+"Get Action Chain Delay": [],
+"Get All Links": [],
+"Get Browser Aliases": [],
+"Get Browser Ids": [],
+"Get CSS Property Value": [
+"locator",
+"css_property"
+],
+"Get Cookie": [
+"name"
+],
+"Get Cookies": [
+"as_dict"
+],
+"Get Dom Attribute": [
+"locator",
+"attribute"
+],
+"Get Element Attribute": [
+"locator",
+"attribute"
+],
+"Get Element Count": [
+"locator"
+],
+"Get Element Size": [
+"locator"
+],
+"Get Horizontal Position": [
+"locator"
+],
+"Get List Items": [
+"locator",
+"values"
+],
+"Get Location": [],
+"Get Locations": [
+"browser"
+],
+"Get Property": [
+"locator",
+"property"
+],
+"Get Selected List Label": [
+"locator"
+],
+"Get Selected List Labels": [
+"locator"
+],
+"Get Selected List Value": [
+"locator"
+],
+"Get Selected List Values": [
+"locator"
+],
+"Get Selenium Implicit Wait": [],
+"Get Selenium Page Load Timeout": [],
+"Get Selenium Speed": [],
+"Get Selenium Timeout": [],
+"Get Session Id": [],
+"Get Source": [],
+"Get Table Cell": [
+"locator",
+"row",
+"column",
+"loglevel"
+],
+"Get Text": [
+"locator"
+],
+"Get Title": [],
+"Get Value": [
+"locator"
+],
+"Get Vertical Position": [
+"locator"
+],
+"Get WebElement": [
+"locator"
+],
+"Get WebElements": [
+"locator"
+],
+"Get Window Handles": [
+"browser"
+],
+"Get Window Identifiers": [
+"browser"
+],
+"Get Window Names": [
+"browser"
+],
+"Get Window Position": [],
+"Get Window Size": [
+"inner"
+],
+"Get Window Titles": [
+"browser"
+],
+"Go Back": [],
+"Go To": [
+"url"
+],
+"Handle Alert": [
+"action",
+"timeout"
+],
+"Input Password": [
+"locator",
+"password",
+"clear"
+],
+"Input Text": [
+"locator",
+"text",
+"clear"
+],
+"Input Text Into Alert": [
+"text",
+"action",
+"timeout"
+],
+"List Selection Should Be": [
+"locator",
+"expected"
+],
+"List Should Have No Selections": [
+"locator"
+],
+"Location Should Be": [
+"url",
+"message"
+],
+"Location Should Contain": [
+"expected",
+"message"
+],
+"Log Location": [],
+"Log Source": [
+"loglevel"
+],
+"Log Title": [],
+"Maximize Browser Window": [],
+"Minimize Browser Window": [],
+"Mouse Down": [
+"locator"
+],
+"Mouse Down On Image": [
+"locator"
+],
+"Mouse Down On Link": [
+"locator"
+],
+"Mouse Out": [
+"locator"
+],
+"Mouse Over": [
+"locator"
+],
+"Mouse Up": [
+"locator"
+],
+"Open Browser": [
+"url",
+"browser",
+"alias",
+"remote_url",
+"desired_capabilities",
+"ff_profile_dir",
+"options",
+"service_log_path",
+"executable_path",
+"service"
+],
+"Open Context Menu": [
+"locator"
+],
+"Page Should Contain": [
+"text",
+"loglevel"
+],
+"Page Should Contain Button": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Contain Checkbox": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Contain Element": [
+"locator",
+"message",
+"loglevel",
+"limit"
+],
+"Page Should Contain Image": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Contain Link": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Contain List": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Contain Radio Button": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Contain Textfield": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain": [
+"text",
+"loglevel"
+],
+"Page Should Not Contain Button": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain Checkbox": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain Element": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain Image": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain Link": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain List": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain Radio Button": [
+"locator",
+"message",
+"loglevel"
+],
+"Page Should Not Contain Textfield": [
+"locator",
+"message",
+"loglevel"
+],
+"Press Key": [
+"locator",
+"key"
+],
+"Press Keys": [
+"locator",
+"keys"
+],
+"Print Page As Pdf": [
+"filename",
+"background",
+"margin_bottom",
+"margin_left",
+"margin_right",
+"margin_top",
+"orientation",
+"page_height",
+"page_ranges",
+"page_width",
+"scale",
+"shrink_to_fit"
+],
+"Radio Button Should Be Set To": [
+"group_name",
+"value"
+],
+"Radio Button Should Not Be Selected": [
+"group_name"
+],
+"Register Keyword To Run On Failure": [
+"keyword"
+],
+"Reload Page": [],
+"Remove Location Strategy": [
+"strategy_name"
+],
+"Scroll Element Into View": [
+"locator"
+],
+"Select All From List": [
+"locator"
+],
+"Select Checkbox": [
+"locator"
+],
+"Select Frame": [
+"locator"
+],
+"Select From List By Index": [
+"locator",
+"indexes"
+],
+"Select From List By Label": [
+"locator",
+"labels"
+],
+"Select From List By Value": [
+"locator",
+"values"
+],
+"Select Radio Button": [
+"group_name",
+"value"
+],
+"Set Action Chain Delay": [
+"value"
+],
+"Set Browser Implicit Wait": [
+"value"
+],
+"Set Focus To Element": [
+"locator"
+],
+"Set Screenshot Directory": [
+"path"
+],
+"Set Selenium Implicit Wait": [
+"value"
+],
+"Set Selenium Page Load Timeout": [
+"value"
+],
+"Set Selenium Speed": [
+"value"
+],
+"Set Selenium Timeout": [
+"value"
+],
+"Set Window Position": [
+"x",
+"y"
+],
+"Set Window Size": [
+"width",
+"height",
+"inner"
+],
+"Simulate Event": [
+"locator",
+"event"
+],
+"Submit Form": [
+"locator"
+],
+"Switch Browser": [
+"index_or_alias"
+],
+"Switch Window": [
+"locator",
+"timeout",
+"browser"
+],
+"Table Cell Should Contain": [
+"locator",
+"row",
+"column",
+"expected",
+"loglevel"
+],
+"Table Column Should Contain": [
+"locator",
+"column",
+"expected",
+"loglevel"
+],
+"Table Footer Should Contain": [
+"locator",
+"expected",
+"loglevel"
+],
+"Table Header Should Contain": [
+"locator",
+"expected",
+"loglevel"
+],
+"Table Row Should Contain": [
+"locator",
+"row",
+"expected",
+"loglevel"
+],
+"Table Should Contain": [
+"locator",
+"expected",
+"loglevel"
+],
+"Textarea Should Contain": [
+"locator",
+"expected",
+"message"
+],
+"Textarea Value Should Be": [
+"locator",
+"expected",
+"message"
+],
+"Textfield Should Contain": [
+"locator",
+"expected",
+"message"
+],
+"Textfield Value Should Be": [
+"locator",
+"expected",
+"message"
+],
+"Title Should Be": [
+"title",
+"message"
+],
+"Unselect All From List": [
+"locator"
+],
+"Unselect Checkbox": [
+"locator"
+],
+"Unselect Frame": [],
+"Unselect From List By Index": [
+"locator",
+"indexes"
+],
+"Unselect From List By Label": [
+"locator",
+"labels"
+],
+"Unselect From List By Value": [
+"locator",
+"values"
+],
+"Wait For Condition": [
+"condition",
+"timeout",
+"error"
+],
+"Wait For Expected Condition": [
+"condition",
+"args",
+"timeout"
+],
+"Wait Until Element Contains": [
+"locator",
+"text",
+"timeout",
+"error"
+],
+"Wait Until Element Does Not Contain": [
+"locator",
+"text",
+"timeout",
+"error"
+],
+"Wait Until Element Is Enabled": [
+"locator",
+"timeout",
+"error"
+],
+"Wait Until Element Is Not Visible": [
+"locator",
+"timeout",
+"error"
+],
+"Wait Until Element Is Visible": [
+"locator",
+"timeout",
+"error"
+],
+"Wait Until Location Contains": [
+"expected",
+"timeout",
+"message"
+],
+"Wait Until Location Does Not Contain": [
+"location",
+"timeout",
+"message"
+],
+"Wait Until Location Is": [
+"expected",
+"timeout",
+"message"
+],
+"Wait Until Location Is Not": [
+"location",
+"timeout",
+"message"
+],
+"Wait Until Page Contains": [
+"text",
+"timeout",
+"error"
+],
+"Wait Until Page Contains Element": [
+"locator",
+"timeout",
+"error",
+"limit"
+],
+"Wait Until Page Does Not Contain": [
+"text",
+"timeout",
+"error"
+],
+"Wait Until Page Does Not Contain Element": [
+"locator",
+"timeout",
+"error",
+"limit"
+]
+},
+"version": "6.9.0"
+},
+"String": {
+"keywords": {
+"Convert To Lower Case": [
+"string"
+],
+"Convert To Title Case": [
+"string",
+"exclude"
+],
+"Convert To Upper Case": [
+"string"
+],
+"Decode Bytes To String": [
+"bytes",
+"encoding",
+"errors"
+],
+"Encode String To Bytes": [
+"string",
+"encoding",
+"errors"
+],
+"Fetch From Left": [
+"string",
+"marker"
+],
+"Fetch From Right": [
+"string",
+"marker"
+],
+"Format String": [
+"template",
+"",
+"positional",
+"named"
+],
+"Generate Random String": [
+"length",
+"chars"
+],
+"Get Line": [
+"string",
+"line_number"
+],
+"Get Line Count": [
+"string"
+],
+"Get Lines Containing String": [
+"string",
+"pattern",
+"case_insensitive",
+"ignore_case"
+],
+"Get Lines Matching Pattern": [
+"string",
+"pattern",
+"case_insensitive",
+"ignore_case"
+],
+"Get Lines Matching Regexp": [
+"string",
+"pattern",
+"partial_match",
+"flags"
+],
+"Get Regexp Matches": [
+"string",
+"pattern",
+"groups",
+"flags"
+],
+"Get Substring": [
+"string",
+"start",
+"end"
+],
+"Remove String": [
+"string",
+"removables"
+],
+"Remove String Using Regexp": [
+"string",
+"patterns",
+"flags"
+],
+"Replace String": [
+"string",
+"search_for",
+"replace_with",
+"count"
+],
+"Replace String Using Regexp": [
+"string",
+"pattern",
+"replace_with",
+"count",
+"flags"
+],
+"Should Be Byte String": [
+"item",
+"msg"
+],
+"Should Be Lower Case": [
+"string",
+"msg"
+],
+"Should Be String": [
+"item",
+"msg"
+],
+"Should Be Title Case": [
+"string",
+"msg",
+"exclude"
+],
+"Should Be Unicode String": [
+"item",
+"msg"
+],
+"Should Be Upper Case": [
+"string",
+"msg"
+],
+"Should Not Be String": [
+"item",
+"msg"
+],
+"Split String": [
+"string",
+"separator",
+"max_split"
+],
+"Split String From Right": [
+"string",
+"separator",
+"max_split"
+],
+"Split String To Characters": [
+"string"
+],
+"Split To Lines": [
+"string",
+"start",
+"end"
+],
+"Strip String": [
+"string",
+"mode",
+"characters"
+]
+},
+"version": "7.5.1"
+},
+"XML": {
+"keywords": {
+"Add Element": [
+"source",
+"element",
+"index",
+"xpath"
+],
+"Clear Element": [
+"source",
+"xpath",
+"clear_tail"
+],
+"Copy Element": [
+"source",
+"xpath"
+],
+"Element Attribute Should Be": [
+"source",
+"name",
+"expected",
+"xpath",
+"message"
+],
+"Element Attribute Should Match": [
+"source",
+"name",
+"pattern",
+"xpath",
+"message"
+],
+"Element Should Exist": [
+"source",
+"xpath",
+"message"
+],
+"Element Should Not Exist": [
+"source",
+"xpath",
+"message"
+],
+"Element Should Not Have Attribute": [
+"source",
+"name",
+"xpath",
+"message"
+],
+"Element Text Should Be": [
+"source",
+"expected",
+"xpath",
+"normalize_whitespace",
+"message"
+],
+"Element Text Should Match": [
+"source",
+"pattern",
+"xpath",
+"normalize_whitespace",
+"message"
+],
+"Element To String": [
+"source",
+"xpath",
+"encoding"
+],
+"Elements Should Be Equal": [
+"source",
+"expected",
+"exclude_children",
+"normalize_whitespace",
+"sort_children"
+],
+"Elements Should Match": [
+"source",
+"expected",
+"exclude_children",
+"normalize_whitespace",
+"sort_children"
+],
+"Evaluate Xpath": [
+"source",
+"expression",
+"context"
+],
+"Get Child Elements": [
+"source",
+"xpath"
+],
+"Get Element": [
+"source",
+"xpath"
+],
+"Get Element Attribute": [
+"source",
+"name",
+"xpath",
+"default"
+],
+"Get Element Attributes": [
+"source",
+"xpath"
+],
+"Get Element Count": [
+"source",
+"xpath"
+],
+"Get Element Text": [
+"source",
+"xpath",
+"normalize_whitespace"
+],
+"Get Elements": [
+"source",
+"xpath"
+],
+"Get Elements Texts": [
+"source",
+"xpath",
+"normalize_whitespace"
+],
+"Log Element": [
+"source",
+"level",
+"xpath"
+],
+"Parse Xml": [
+"source",
+"keep_clark_notation",
+"strip_namespaces"
+],
+"Remove Element": [
+"source",
+"xpath",
+"remove_tail"
+],
+"Remove Element Attribute": [
+"source",
+"name",
+"xpath"
+],
+"Remove Element Attributes": [
+"source",
+"xpath"
+],
+"Remove Elements": [
+"source",
+"xpath",
+"remove_tail"
+],
+"Remove Elements Attribute": [
+"source",
+"name",
+"xpath"
+],
+"Remove Elements Attributes": [
+"source",
+"xpath"
+],
+"Save Xml": [
+"source",
+"path",
+"encoding"
+],
+"Set Element Attribute": [
+"source",
+"name",
+"value",
+"xpath"
+],
+"Set Element Tag": [
+"source",
+"tag",
+"xpath"
+],
+"Set Element Text": [
+"source",
+"text",
+"tail",
+"xpath"
+],
+"Set Elements Attribute": [
+"source",
+"name",
+"value",
+"xpath"
+],
+"Set Elements Tag": [
+"source",
+"tag",
+"xpath"
+],
+"Set Elements Text": [
+"source",
+"text",
+"tail",
+"xpath"
+]
+},
+"version": "7.5.1"
+}
+}

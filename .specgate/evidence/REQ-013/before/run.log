@@ -1,0 +1,49 @@
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:152: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:160: ModuleNotFoundError: No module named 'rfmig.static'
+E   ModuleNotFoundError: No module named 'rfmig.static'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:167: ModuleNotFoundError: No module named 'rfmig.static'
+=========================== short test summary info ============================
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[skipped-test-test.skip('x', async () => {});]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[skipped-test-test.fixme();]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[focused-test-test.only('x', async () => {});]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[expected-failure-test.fail();]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[added-retries-test.describe.configure({ retries: 2 });]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[arbitrary-sleep-await page.waitForTimeout(500);]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[arbitrary-sleep-await new Promise(r => setTimeout(r, 500));]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[swallowed-error-await page.click('#a').catch(() => {});]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[swallowed-error-try { await x(); } catch (e) { }]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[soft-assertion-await expect.soft(page).toHaveTitle('x');]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[constant-assertion-expect(true).toBe(true);]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[type-check-disabled-// @ts-ignore]
+FAILED tests/test_execution_guards.py::test_req_013_weakening_is_rejected_with_line[untraceable-selector-await page.locator('#invented-thing').click();]
+FAILED tests/test_execution_guards.py::test_req_013_clean_file_strings_and_comments_pass
+FAILED tests/test_execution_guards.py::test_req_013_declared_selector_is_a_warning
+15 failed, 44 deselected in 0.04s

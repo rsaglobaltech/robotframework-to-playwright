@@ -1,0 +1,26 @@
+bringing up nodes...
+bringing up nodes...
+
+F....F                                                                   [100%]
+=================================== FAILURES ===================================
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [('dynamic-ke...resource', 5)] == [('dynamic-ke...'a.robot', 6)]
+      
+      At index 0 diff: ('dynamic-keyword-name', '${keyword}', 'w.resource', 5) != ('dynamic-keyword-name', '${k}', 'a.robot', 6)
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:80: AssertionError: assert [('dynamic-ke...resource', 5)] == [('dynamic-ke...'a.robot', 6)]
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [('dynamic-ke...resource', 5)] == [('unresolved...'a.robot', 5)]
+      
+      At index 0 diff: ('dynamic-keyword-name', '${keyword}', 'w.resource', 5) != ('unresolved-keyword', 'Not There', 'a.robot', 5)
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:96: AssertionError: assert [('dynamic-ke...resource', 5)] == [('unresolved...'a.robot', 5)]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_keyword_arguments.py::test_req_017_names_that_are_not_fixed[One\n    Strict    @{ALL}\n-*** Variables ***\n@{ALL}    Say    x\n]
+PASSED tests/test_keyword_arguments.py::test_req_017_names_that_are_not_fixed[One\n    Strict    ${NAME}    x\n    Set Suite Variable    ${NAME}    Log\n-*** Variables ***\n${NAME}    Say\n]
+PASSED tests/test_keyword_arguments.py::test_req_017_names_that_are_not_fixed[One\n    Strict    %{WHICH_KEYWORD=Say}    x\n-]
+PASSED tests/test_keyword_arguments.py::test_req_017_names_that_are_not_fixed[body3-]
+FAILED tests/test_keyword_arguments.py::test_req_017_computed_name_blocks_where_it_is_given
+FAILED tests/test_keyword_arguments.py::test_req_017_unknown_fixed_name_is_reported_at_the_caller
+2 failed, 4 passed in 3.19s

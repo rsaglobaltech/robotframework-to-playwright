@@ -1,0 +1,37 @@
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+E   ModuleNotFoundError: No module named 'rfmig.results'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:85: ModuleNotFoundError: No module named 'rfmig.results'
+=========================== short test summary info ============================
+FAILED tests/test_execution_guards.py::test_req_012_complete_evidence_is_equivalent
+FAILED tests/test_execution_guards.py::test_req_012_differences_are_named[evidence0-missing-assertion]
+FAILED tests/test_execution_guards.py::test_req_012_differences_are_named[evidence1-missing-wait]
+FAILED tests/test_execution_guards.py::test_req_012_differences_are_named[evidence2-fewer-executions]
+FAILED tests/test_execution_guards.py::test_req_012_differences_are_named[evidence3-weaker-matcher]
+FAILED tests/test_execution_guards.py::test_req_012_differences_are_named[evidence4-different-expected-value]
+FAILED tests/test_execution_guards.py::test_req_012_differences_are_named[evidence5-empty-check]
+FAILED tests/test_execution_guards.py::test_req_012_differences_are_named[evidence6-unknown-assertion-id]
+FAILED tests/test_execution_guards.py::test_req_012_wait_may_be_absorbed_only_by_an_evidenced_assertion
+FAILED tests/test_execution_guards.py::test_req_012_outcome_tags_and_teardown
+FAILED tests/test_execution_guards.py::test_req_012_same_failure_is_equivalent_failing_never_equivalent
+11 failed, 48 deselected in 0.02s

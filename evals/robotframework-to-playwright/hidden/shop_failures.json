@@ -1,0 +1,18 @@
+{
+  "healthy": [],
+  "remove": [
+    "Total Follows The Cart"
+  ],
+  "total": [
+    "Checkout Empties The Cart",
+    "Total Follows The Cart",
+    "Unknown Coupon",
+    "Valid Coupon"
+  ],
+  "stock": [
+    "Sold Out Product Cannot Be Added"
+  ],
+  "coupon": [
+    "Unknown Coupon"
+  ]
+}

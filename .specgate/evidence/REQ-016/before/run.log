@@ -1,0 +1,74 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 5, ...}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:54: AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [{'kind': 'dy...ne': 16, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 16, ...}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:54: AssertionError: assert [{'kind': 'dy...ne': 16, ...}] == []
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 5, ...}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:54: AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 5, ...}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:54: AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 5, ...}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:54: AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert ([{'kind': 'dy...ne': 13, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${name}', 'file': 'w.resource', 'line': 13, ...}
+      Use -v to get more diff)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:60: AssertionError: assert ([{'kind': 'dy...ne': 13, ...}] == []
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 5, ...}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:54: AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 5, ...}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:54: AssertionError: assert [{'kind': 'dy...ine': 5, ...}] == []
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert 'w.resource::Say' in ['a.robot::Loop']
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:72: AssertionError: assert 'w.resource::Say' in ['a.robot::Loop']
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert ([{'kind': 'dy...ine': 5, ...}] == []
+      
+      Left contains one more item: {'kind': 'dynamic-keyword-name', 'name': '${keyword}', 'file': 'w.resource', 'line': 5, ...}
+      Use -v to get more diff)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:66: AssertionError: assert ([{'kind': 'dy...ine': 5, ...}] == []
+=========================== short test summary info ============================
+FAILED tests/test_keyword_arguments.py::test_req_016_fixed_name_is_followed[Outer    value=2    what=Say-Say]
+FAILED tests/test_keyword_arguments.py::test_req_016_fixed_name_is_followed[Strict    ${NAME}    hello-Say]
+FAILED tests/test_keyword_arguments.py::test_req_016_fixed_name_is_followed[Retry    3    Say    hello-Say]
+FAILED tests/test_keyword_arguments.py::test_req_016_fixed_name_is_followed[Retry    3    Read 3 Pages-Read ${n} Pages]
+FAILED tests/test_keyword_arguments.py::test_req_016_fixed_name_is_followed[Outer    Say-Say]
+FAILED tests/test_keyword_arguments.py::test_req_016_default_name_is_followed
+FAILED tests/test_keyword_arguments.py::test_req_016_fixed_name_is_followed[Run Keyword If    True    Retry    3    Say    hello    ELSE    No Operation-Say]
+FAILED tests/test_keyword_arguments.py::test_req_016_fixed_name_is_followed[Retry    3    Strict    Say    hello-Say]
+FAILED tests/test_keyword_arguments.py::test_req_016_wrapper_that_calls_itself_ends
+FAILED tests/test_keyword_arguments.py::test_req_016_wrapper_is_not_part_of_a_cycle
+10 failed in 3.45s

@@ -1,0 +1,28 @@
+EEEE                                                                     [100%]
+==================================== ERRORS ====================================
+________ ERROR at setup of test_req_006_init_marks_blocked_with_reasons ________
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+________ ERROR at setup of test_req_006_validated_cannot_be_set_by_hand ________
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+__________ ERROR at setup of test_req_006_reason_and_transition_rules __________
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+____________ ERROR at setup of test_req_006_init_twice_keeps_state _____________
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+=========================== short test summary info ============================
+ERROR tests/test_state.py::test_req_006_init_marks_blocked_with_reasons - Ass...
+ERROR tests/test_state.py::test_req_006_validated_cannot_be_set_by_hand - Ass...
+ERROR tests/test_state.py::test_req_006_reason_and_transition_rules - Asserti...
+ERROR tests/test_state.py::test_req_006_init_twice_keeps_state - AssertionErr...
+55 deselected, 4 errors in 1.88s

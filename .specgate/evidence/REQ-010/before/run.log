@@ -1,0 +1,28 @@
+EEEE                                                                     [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_req_010_shared_keyword_change_makes_only_dependents_stale _
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+_ ERROR at setup of test_req_010_moved_lines_are_not_stale_but_target_edit_is __
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+__ ERROR at setup of test_req_010_interrupted_write_keeps_last_good_manifest ___
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+_____________ ERROR at setup of test_req_010_new_and_removed_tests _____________
+E   AssertionError: /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...ramework-to-playwright/skill/robotframework-to-playwright/scripts/manifest.py': [Errno 2] No such file or directory\n").returncode
+=========================== short test summary info ============================
+ERROR tests/test_state.py::test_req_010_shared_keyword_change_makes_only_dependents_stale
+ERROR tests/test_state.py::test_req_010_moved_lines_are_not_stale_but_target_edit_is
+ERROR tests/test_state.py::test_req_010_interrupted_write_keeps_last_good_manifest
+ERROR tests/test_state.py::test_req_010_new_and_removed_tests - AssertionErro...
+55 deselected, 4 errors in 1.63s

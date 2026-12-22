@@ -1,0 +1,29 @@
+bringing up nodes...
+bringing up nodes...
+
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert [('a.robot/on...ld Be Equal')] == [('a.robot/on...ld Be Equal')]
+      
+      Right contains 2 more items, first extra item: ('a.robot/one#via1', 'Should Be Equal')
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:121: AssertionError: assert [('a.robot/on...ld Be Equal')] == [('a.robot/on...ld Be Equal')]
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: Regex pattern did not match.
+      Expected regex: 'cannot determine'
+      Actual message: 'not approved to run against: far.example.com. Ask the user, then record it with manifest.py approve-host'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:162: AssertionError: Regex pattern did not match.
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert {'a.robot/one#1': (1, ['3'])} == {'a.robot/one...': (1, ['3'])}
+      
+      Omitting 1 identical items, use -vv to show
+      Right contains 2 more items:
+      {'a.robot/one#via1': (1, ['1']), 'a.robot/one#via2': (1, ['2'])}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_keyword_arguments.py:141: AssertionError: assert {'a.robot/one#1': (1, ['3'])} == {'a.robot/one...': (1, ['3'])}
+=========================== short test summary info ============================
+FAILED tests/test_keyword_arguments.py::test_req_018_assertions_are_identified_by_caller
+FAILED tests/test_keyword_arguments.py::test_req_018_host_given_to_a_wrapper_is_still_checked
+FAILED tests/test_keyword_arguments.py::test_req_018_omitted_assertion_is_named
+3 failed in 3.71s

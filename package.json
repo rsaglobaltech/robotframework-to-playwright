@@ -1,0 +1,12 @@
+{
+  "name": "robotframework-to-playwright-dev",
+  "private": true,
+  "description": "Development tooling only; the skill itself lives in skill/",
+  "scripts": {
+    "test": "uv run pytest -q",
+    "check": "specgate check"
+  },
+  "devDependencies": {
+    "@rsaglobaltech/specgate": "1.11.0"
+  }
+}

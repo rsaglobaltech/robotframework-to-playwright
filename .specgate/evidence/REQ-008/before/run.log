@@ -1,0 +1,19 @@
+EEFF                                                                     [100%]
+==================================== ERRORS ====================================
+______________ ERROR at setup of test_req_008_loopback_is_allowed ______________
+E   ModuleNotFoundError: No module named 'rfmig.guard'
+_______ ERROR at setup of test_req_008_remote_host_is_refused_and_named ________
+E   ModuleNotFoundError: No module named 'rfmig.guard'
+=================================== FAILURES ===================================
+E   ModuleNotFoundError: No module named 'rfmig.guard'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:34: ModuleNotFoundError: No module named 'rfmig.guard'
+E   assert (2 != 0 and 'qa.example.com' in "/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev...ramework-to-playwright/skill/robotframework-to-playwright/scripts/run_tests.py': [Errno 2] No such file or directory\n")
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...amework-to-playwright/skill/robotframework-to-playwright/scripts/run_tests.py': [Errno 2] No such file or directory\n").returncode
+     +  and   "/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev...ramework-to-playwright/skill/robotframework-to-playwright/scripts/run_tests.py': [Errno 2] No such file or directory\n" = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...amework-to-playwright/skill/robotframework-to-playwright/scripts/run_tests.py': [Errno 2] No such file or directory\n").stderr
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_execution_guards.py:45: assert (2 != 0 and 'qa.example.com' in "/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3: can't open file '/Users/dev...ramework-to-playwright/skill/robotframework-to-playwright/scripts/run_tests.py': [Errno 2] No such file or directory\n")
+=========================== short test summary info ============================
+ERROR tests/test_execution_guards.py::test_req_008_loopback_is_allowed - Modu...
+ERROR tests/test_execution_guards.py::test_req_008_remote_host_is_refused_and_named
+FAILED tests/test_execution_guards.py::test_req_008_unknown_host_is_refused
+FAILED tests/test_execution_guards.py::test_req_008_nothing_executed_when_refused
+2 failed, 55 deselected, 2 errors in 0.48s

@@ -1,0 +1,9 @@
+name: ui
+on: [push]
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt
+      - run: robot --include smoke ./Suite/
