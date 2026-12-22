@@ -24,7 +24,7 @@
 
 Blockers: `unresolved-keyword`, `ambiguous-keyword`, `dynamic-keyword-name`, `custom-python-keyword`, `server-keyword`.
 
-`server-keyword`: the suite uses the `Remote` library, so the server under test decides which keywords exist. It can also be a misspelled name: look for its definition in the server's code. When you know what it does, propose a replacement to the user and record their answer: `manifest.py declare-keyword --work W --keyword "Create Content" --to support/server.ts#createContent --by "NAME"`. The keyword then appears in `library_keywords` with target `Remote`, validation requires that the migrated test uses the replacement, and the report lists it as declared by a person.
+`server-keyword`: the suite uses the `Remote` library, so the server under test decides which keywords exist. It can also be a misspelled name: look for its definition in the server's code. When you know what it does, propose a replacement to the user and record their answer: `manifest.py declare-keyword --work W --keyword "Create Content" --to support/server.ts#createContent --by "NAME"`. The keyword then appears in `library_keywords` with target `Remote`, validation requires that the migrated test uses the replacement, and the report lists it as declared by a person. A `custom-python-keyword` is declared in the same way, and its target is `python:LIBRARY`.
 
 Import problems: `dynamic`, `missing`, `outside-project`, `unknown-library`, `custom-python-library`, `server-library`, `variable-file`. When a suite imports an unknown library, one of its keywords may have the same name as one that was resolved; check them.
 

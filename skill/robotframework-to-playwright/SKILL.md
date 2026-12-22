@@ -58,7 +58,7 @@ An edited plan needs a new approval. Never record an approval the user did not g
 3. Migrate the shared keywords it needs first and record each: `manifest.py map-keyword --work W --keyword ID --to FILE#NAME`. Reuse the ones already mapped.
 4. Translate with `references/selenium-library-mapping.md` or `references/browser-library-mapping.md`, whichever library the suite imports (`references/requests-library-mapping.md` for API calls). The first two share keyword names; `library_keywords` in the graph says which one applies.
 5. Link the test to its source with `rf(id, tags)`, and wrap every assertion and wait listed for the test in `graph.json` (`assertions`, `suite_assertions`) in `check(id, ...)`. Read the header of `support/evidence.ts` for the form.
-6. Put the counterpart of a test teardown in `afterEach` inside `cleanup(...)` when the graph says `teardown_required`.
+6. Put the counterpart of a test teardown in `afterEach` inside `cleanup(...)` when the graph says `teardown_required`; for a suite, in `afterAll` inside `suiteCleanup(...)`.
 7. Record it: `manifest.py generated --work W --test "ID" --file tests/x.spec.ts`.
 8. Validate before you start the next suite.
 

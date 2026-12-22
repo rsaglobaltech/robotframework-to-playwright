@@ -1,0 +1,35 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:201: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:201: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:201: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   KeyError: 'teardown_required'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:189: KeyError: 'teardown_required'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:201: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   KeyError: 'teardown_required'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:189: KeyError: 'teardown_required'
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:201: ModuleNotFoundError: No module named 'rfmig.actions'
+=========================== short test summary info ============================
+FAILED tests/test_fewer_limits.py::test_req_031_missing_work_is_reported[True-before1-after1-1]
+FAILED tests/test_fewer_limits.py::test_req_031_missing_work_is_reported[True-before0-None-1]
+FAILED tests/test_fewer_limits.py::test_req_031_missing_work_is_reported[False-before4-None-0]
+FAILED tests/test_fewer_limits.py::test_req_031_work_of_the_original[Close All-False-done1]
+FAILED tests/test_fewer_limits.py::test_req_031_missing_work_is_reported[True-before3-after3-0]
+FAILED tests/test_fewer_limits.py::test_req_031_work_of_the_original[Remove Data-True-done0]
+FAILED tests/test_fewer_limits.py::test_req_031_missing_work_is_reported[True-before2-after2-0]
+7 failed in 1.79s

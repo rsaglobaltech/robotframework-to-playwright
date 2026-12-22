@@ -38,10 +38,10 @@ def target_hash(root, rel):
 
 
 def missing_replacements(root, rel, g, declared):
-    """Server keywords of a test whose declared replacement its migrated code does not use."""
+    """Server and Python keywords of a test whose declared replacement its migrated code does not use."""
     base, files, out = Path(root).resolve(), target_files(root, rel), []
     for k in g["library_keywords"]:
-        d = declared.get(norm(k["name"])) if k["target"] == "Remote" else None
+        d = declared.get(norm(k["name"])) if k["target"] == "Remote" or k["target"].startswith("python:") else None
         if not d:
             continue
         file, _, symbol = d["to"].partition("#")
@@ -130,12 +130,13 @@ class Manifest:
         return stale, graph, inv, red
 
     def declare_keyword(self, name, to, by):
-        """Record where a person says that the replacement of a server keyword is."""
+        """Record where a person says that the replacement of a server or Python keyword is."""
         _, graph, _, _ = self.sync()
-        used = {norm(b["name"]) for g in graph["tests"].values() for b in g["blockers"] if b["kind"] == "server-keyword"}
+        used = {norm(b["name"] if b["kind"] == "server-keyword" else b["name"].split(".")[-1])
+                for g in graph["tests"].values() for b in g["blockers"] if b["kind"] in ("server-keyword", "custom-python-keyword")}
         declared = self.data.setdefault("server_keywords", {})
         if norm(name) not in used | set(declared):
-            raise UsageError(f"no test is blocked by a server keyword named {name}")
+            raise UsageError(f"no test is blocked by a server or Python keyword named {name}")
         file, _, symbol = to.partition("#")
         if not file or not symbol or Path(file).is_absolute() or ".." in Path(file).parts:
             raise UsageError("give --to as a path inside the target and a name, such as support/server.ts#createContent")

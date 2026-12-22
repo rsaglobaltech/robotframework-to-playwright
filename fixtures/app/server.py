@@ -57,7 +57,7 @@ def frames():
     return "Frames", """<h1>Frames</h1><iframe id="inner" name="inner" src="/frame-content"></iframe>
 <a id="new-tab" href="/tab" target="_blank">Open tab</a>
 <p id="late" hidden>Loaded late</p>
-<script>setTimeout(() => document.getElementById('late').hidden = false, 700)</script>"""
+<script>setTimeout(() => document.getElementById('late').hidden = false, 1800)</script>"""
 
 
 def frame_content():

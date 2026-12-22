@@ -5,6 +5,7 @@ import re
 from collections import Counter
 
 from .analysis import DATA
+from .actions import action_findings, suite_teardown_findings
 from .common import PACKAGE, norm
 
 EXPECTED_ARG = {"elementtextshouldbe": 1, "titleshouldbe": 0, "locationshouldbe": 0, "textfieldvalueshouldbe": 1,
@@ -148,7 +149,7 @@ def compare(src, tgt, notes):
         need = 1 if p["guarded"] == "retry" or p["kind"] == "wait" else e["count"]
         if len(got) < need:
             add("fewer-executions", f"original ran it {e['count']} times, migrated {len(got)}", i)
-        elif len(got) > e["count"]:
+        elif len(got) > e["count"] and p["guarded"] != "retry":
             add("more-executions", f"original ran it {e['count']} times, migrated {len(got)}", i, "warning")
         expects = [x for g in got for x in g["expects"]]
         if not all(g["expects"] for g in got):
@@ -183,6 +184,9 @@ def compare(src, tgt, notes):
         lost = Counter(x for x in src.get("typed", []) if x) - Counter(tgt.get("typed", []))
         for value, n in lost.items():
             add("missing-input", f"the original types {value!r}{f' {n} more times' if n > 1 else ''}, the migrated test does not")
+        findings += action_findings(src["actions"], tgt.get("actions")) if "actions" in src else []
+    if ran:
+        findings += suite_teardown_findings(src.get("suite_teardown_required"), src.get("suite_teardown", []), tgt.get("suite_teardown"))
     have = {_tag(t) for t in tgt["tags"]}
     for t in src["tags"]:
         if _tag(t) not in have:

@@ -584,7 +584,7 @@ def points(proj, suite, containers):
 
 
 PASSIVE_TEARDOWN = {"closebrowser", "closeallbrowsers", "closecontext", "closepage", "unselectframe", "switchwindow",
-                    "capturepagescreenshot", "takescreenshot", "logsource", "nooperation"}
+                    "capturepagescreenshot", "takescreenshot", "logsource", "nooperation", "log", "logtoconsole", "logmany", "logvariables", "comment", "deleteallsessions"}
 
 
 def teardown_needed(proj, suite, t):
@@ -619,7 +619,7 @@ def scc(edges):
 
 
 def analyze(inv, root, declared=None):
-    """`declared` are the server keywords whose replacement a person gave, by normalised name."""
+    """`declared` are the server and Python keywords whose replacement a person gave, by normalised name."""
     declared = declared or {}
     proj = Project(inv, root)
     tests, suites, kw_edges, usage = {}, {}, {}, {}
@@ -659,6 +659,11 @@ def analyze(inv, root, declared=None):
                     key = ("Remote", declared[norm(call["target"])]["name"])
                     libs[key] = libs.get(key, 0) + 1
                 else:
+                    name = call["name"].split(".")[-1]
+                    if call["kind"] == "python" and norm(name) in declared:
+                        key = (f"python:{call['target'][0]}", name)
+                        libs[key] = libs.get(key, 0) + 1
+                        continue
                     kind = "custom-python-keyword" if call["kind"] == "python" else call["kind"]
                     detail = call["target"] if isinstance(call["target"], list) else None
                     blocker = {"kind": kind, "name": call["target"] if kind == "server-keyword" else call["name"], "file": call["file"], "line": call["line"], "candidates": detail}
@@ -703,7 +708,8 @@ def analyze(inv, root, declared=None):
             for v in sorted(x["uses"]):
                 if v in written and written[v] != tid:
                     evidence.append({"variable": labels.get(v, v), "set_by": written[v], "used_by": tid})
-        suites[sid] = {"tests": s["tests"], "order_dependent": bool(evidence), "order_evidence": evidence,
+        suites[sid] = {"tests": s["tests"], "teardown_required": any(teardown_needed(proj, i, {"name": "suite", "file": i, "teardown": inv["suites"][i]["teardown"]})
+                                                                    for i in (sid, *parent_inits)), "order_dependent": bool(evidence), "order_evidence": evidence,
                        "shared_browser": opens and not own_open and bool(s["tests"]),
                        "blocked_tests": [t for t in s["tests"] if tests[t]["blockers"]],
                        "score": sum(tests[t]["score"] for t in s["tests"]),

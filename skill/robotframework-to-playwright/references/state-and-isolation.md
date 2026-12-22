@@ -20,7 +20,7 @@ In serial mode Playwright does not run the tests after a failed one. Robot runs 
 
 `check` works in `beforeAll`: its evidence is added to every test of the file that records evidence of its own. A suite assertion that runs in `beforeEach` is recorded normally.
 
-`afterAll` leaves no evidence. If `Suite Teardown` does more than close the browser, name it in the report as unverified cleanup.
+`check` in `afterAll` leaves no evidence. When the graph says `teardown_required` for the suite, put its work in `suiteCleanup(...)`, from `afterAll`. The validation compares its clicks, typed texts and requests with the original; other work, such as a database query, only has to run without an error.
 
 ## Waiting
 

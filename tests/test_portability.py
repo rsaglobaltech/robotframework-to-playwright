@@ -3,6 +3,7 @@ import json
 import ntpath
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -60,7 +61,7 @@ def test_req_025_playwright_starts_through_node(tmp_path):
     cli.parent.mkdir(parents=True)
     cli.write_text("")
     cmd = node_tool(tmp_path, "@playwright/test/cli.js")
-    assert cmd[0].lower().split(".")[0].endswith("node") and cmd[1] == str(cli)
+    assert Path(cmd[0]).stem.lower() == "node" and cmd[1] == str(cli)
     with pytest.raises(UsageError, match="npm install"):
         node_tool(tmp_path, "typescript/bin/tsc")
 
@@ -69,6 +70,21 @@ def test_req_025_source_paths_ignore_case_on_windows():
     from rfmig.results import relative_source
     assert relative_source(r"c:\Work\Suite\a.robot", r"C:\work", [], windows=True) == "Suite/a.robot"
     assert relative_source("/Work/a.robot", "/work", [], windows=False) == "/Work/a.robot"
+
+
+def test_req_025_reading_waits_for_a_file_that_is_being_replaced(tmp_path, monkeypatch):
+    """Found on Windows: reading the manifest failed while a validation was saving it."""
+    from rfmig.common import read_json
+    (tmp_path / "a.json").write_text("{}")
+    real, left = Path.read_text, [2]
+
+    def busy(self, *args, **kwargs):
+        if left[0]:
+            left[0] -= 1
+            raise PermissionError(13, "in use")
+        return real(self, *args, **kwargs)
+    monkeypatch.setattr(Path, "read_text", busy)
+    assert read_json(tmp_path / "a.json") == {}
 
 
 @pytest.mark.skipif(not VERSION.startswith("7"), reason="the recorded values come from Robot Framework 7")

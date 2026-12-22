@@ -1,0 +1,22 @@
+bringing up nodes...
+bringing up nodes...
+
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:161: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert {'a.robot/che...ne#1': (1, 0)} == {'a.robot/che...ne#1': (1, 0)}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'a.robot/checks#1': (3, 0)} != {'a.robot/checks#1': (1, 0)}
+      Left contains 1 more item:
+      {'a.robot/try-it#1': (2, 2)}
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:157: AssertionError: assert {'a.robot/che...ne#1': (1, 0)} == {'a.robot/che...ne#1': (1, 0)}
+=========================== short test summary info ============================
+FAILED tests/test_fewer_limits.py::test_req_030_nested_wrappers_and_a_quiet_last_attempt
+FAILED tests/test_fewer_limits.py::test_req_030_only_the_last_attempt_counts
+2 failed in 1.40s

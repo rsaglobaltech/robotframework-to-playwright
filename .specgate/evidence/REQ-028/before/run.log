@@ -1,0 +1,126 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFFFFFF..FFFFFF.FF                                               [100%]
+=================================== FAILURES ===================================
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:43: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:38: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:48: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert set() == {'missing-action'}
+      
+      Extra items in the right set:
+      'missing-action'
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:77: AssertionError: assert set() == {'missing-action'}
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert set() == {'missing-action'}
+      
+      Extra items in the right set:
+      'missing-action'
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:77: AssertionError: assert set() == {'missing-action'}
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert set() == {'actions-not-recorded'}
+      
+      Extra items in the right set:
+      'actions-not-recorded'
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:77: AssertionError: assert set() == {'actions-not-recorded'}
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert set() == {'missing-action'}
+      
+      Extra items in the right set:
+      'missing-action'
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:77: AssertionError: assert set() == {'missing-action'}
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert ([] == [('fewer-actions', 'warning')]
+      
+      Right contains one more item: ('fewer-actions', 'warning')
+      Use -v to get more diff)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:83: AssertionError: assert ([] == [('fewer-actions', 'warning')]
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert set() == {'missing-action'}
+      
+      Extra items in the right set:
+      'missing-action'
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:77: AssertionError: assert set() == {'missing-action'}
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ModuleNotFoundError: No module named 'rfmig.actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:87: ModuleNotFoundError: No module named 'rfmig.actions'
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   KeyError: 'actions'
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:100: KeyError: 'actions'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before0-after0-found0]
+PASSED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before4-after4-found4]
+PASSED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before7-None-found7]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record6-values6]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record4-values4]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record2-values2]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record0-values0]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record5-values5]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record3-values3]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record7-values7]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record1-values1]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record9-values9]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record11-values11]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record8-values8]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record10-values10]
+FAILED tests/test_fewer_limits.py::test_req_028_text_sent_as_keys_is_typed_text
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_original[record12-values12]
+FAILED tests/test_fewer_limits.py::test_req_028_values_of_the_migrated_test
+FAILED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before2-after2-found2]
+FAILED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before3-after3-found3]
+FAILED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before6-None-found6]
+FAILED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before1-after1-found1]
+FAILED tests/test_fewer_limits.py::test_req_028_fewer_clicks_are_a_warning - ...
+FAILED tests/test_fewer_limits.py::test_req_028_a_different_value_is_an_error[before5-after5-found5]
+FAILED tests/test_fewer_limits.py::test_req_028_generated_values_are_not_compared
+FAILED tests/test_fewer_limits.py::test_req_028_the_listener_keeps_the_structure_of_a_body
+23 failed, 3 passed in 1.61s

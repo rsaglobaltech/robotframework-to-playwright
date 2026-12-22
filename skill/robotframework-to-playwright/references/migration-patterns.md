@@ -21,6 +21,7 @@
 | `[Tags]`, `Test Tags` | `rf(id, ['smoke', 'ID-101'])`; run with `--grep @smoke` |
 | `[Documentation]` | a comment, or a second annotation |
 | `Test Setup`, `Test Teardown` | `beforeEach`, `afterEach`. A test's own `[Setup]` replaces the suite's one |
+| `Suite Teardown` that does more than close the browser | `afterAll` with `suiteCleanup()` |
 | `[Teardown]` | `afterEach` with `cleanup()`. It runs after failures too, so a last line in the test is not the same |
 | `Test Template` | a loop over typed rows that creates one `test` per Robot test. A Robot test with several rows stays one test. In Robot all its rows run even after one fails |
 | `[Timeout]` | `test.setTimeout()` |
@@ -58,7 +59,7 @@ One `check` holds one source assertion. Its body contains only `expect` calls an
 
 ## Unsupported things
 
-Custom Python keywords: read the code, describe what it does, and propose a TypeScript version. Once the user agrees, `manifest.py set --status planned --reason "..."` unblocks the test. Image, desktop, SSH and database libraries: blocked until the user chooses an approach.
+Custom Python keywords: read the code, describe what it does, and propose a TypeScript version. Once the user agrees, `manifest.py declare-keyword --keyword "NAME" --to support/file.ts#function --by "NAME"` releases every test that only this keyword blocks, and the report names the declaration. Image, desktop, SSH and database libraries: blocked until the user chooses an approach.
 
 ## Keyword names given as arguments
 

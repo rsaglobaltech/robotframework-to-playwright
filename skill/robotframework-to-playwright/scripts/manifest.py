@@ -44,7 +44,7 @@ def main():
     p = cmd("map-keyword", "record where a shared keyword now lives")
     p.add_argument("--keyword", required=True)
     p.add_argument("--to", required=True, help="for example pages/login.page.ts#LoginPage.logIn")
-    p = cmd("declare-keyword", "record where the user says that the replacement of a server keyword is")
+    p = cmd("declare-keyword", "record where the user says that the replacement of a server or Python keyword is")
     p.add_argument("--keyword", required=True)
     p.add_argument("--to", required=True, help="for example support/server.ts#createContent")
     p.add_argument("--by", required=True)

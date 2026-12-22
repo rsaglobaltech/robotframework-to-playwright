@@ -117,3 +117,8 @@ export async function cleanup(body: () => Promise<void>): Promise<void> {
   await test.step('[teardown]', body);
   record('rf-teardown', 'test-teardown');
 }
+
+/** Run the counterpart of a Robot suite teardown, from afterAll. The validation compares what it does. */
+export async function suiteCleanup(body: () => Promise<void>): Promise<void> {
+  await test.step('[suite-teardown]', body);
+}

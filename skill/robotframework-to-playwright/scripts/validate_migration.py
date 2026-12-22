@@ -94,7 +94,8 @@ def main():
             else:
                 g, b = graph["tests"][t], base["tests"][t]
                 src = {"outcome": b["outcome"], "tags": inv["tests"][t]["tags"], "teardown_required": g["teardown_required"],
-                       "points": g["assertions"] + g["suite_assertions"], "executed": b["executed"], "typed": b["typed"]}
+                       "points": g["assertions"] + g["suite_assertions"], "executed": b["executed"], "typed": b["typed"],
+                       "actions": b["actions"], "suite_teardown": b["suite_teardown"], "suite_teardown_required": graph["suites"][sid].get("teardown_required")}
                 got = runs.get(t, [])
                 if not got:
                     findings.append({"code": "test-not-found", "severity": "error", "id": None, "detail": "no Playwright test declares this rf-id"})

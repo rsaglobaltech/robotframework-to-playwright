@@ -25,19 +25,19 @@ npx specgate check                       # the gate
 | `fixtures/app`, `robot_project`, `playwright_target` | demo application, original suites, reference migration |
 | `fixtures/holdout` | a different project, never used to develop the skill |
 | `evals/` | exam for agents: `python evals/build.py`, `python evals/make_exams.py`, `evals/run.sh NAME` (billed model runs) |
+| `sandbox/linux/test.sh`, `.github/workflows/systems.yml` | the test suite on Linux in Docker, and on Windows or Linux in GitHub Actions (started by hand) |
 | `sandbox/` | isolated analysis of third-party projects |
 | `docs/evaluation.md` | results |
 
 ## Known limits
 
-- Of the actions, only typed text is compared. A lost click, another list option or a changed API body shows only if a later assertion depends on it.
+- A click on another element shows only if a later assertion depends on it; fewer clicks give a warning. The content of uploaded files and multipart requests are not compared.
 - An assertion that is always true can be inverted and still says nothing. Someone has to read it.
-- `Suite Teardown` work leaves no evidence; it is reported as unverified.
+- Of a `Suite Teardown`, clicks, typed texts and requests are compared. Other work only has to run.
 - Data left in the application by one test for another is not detected.
-- Custom Python keywords and unknown libraries block a test until someone decides.
+- A custom Python keyword blocks a test until a person declares its replacement, and an unknown library until someone decides. The scripts do not compare a replacement with the original.
 - A keyword name computed while the test runs blocks the test. A fixed name given to a wrapper is followed.
-- In a wrapper that retries, the number of attempts counts as the number of checks, so a slow original can be reported as `fewer-executions`.
 - `.tsv`, `.txt` and `.rst` test files are listed but not analyzed.
 - The host guard covers navigation and RequestsLibrary calls, not requests made by pages or Python code.
 - Library keyword lists come from SeleniumLibrary 6.9.0, Browser 21.1.0 and RequestsLibrary 0.9.7. A keyword that exists only in another version appears as unresolved.
-- Tested on macOS and Linux with Chromium and Chrome. Not tested on Windows, with other browsers or with a remote grid.
+- Tested on macOS, Linux and Windows with Chromium and Chrome. Not tested with other browsers or with a remote grid.

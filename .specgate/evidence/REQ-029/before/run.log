@@ -1,0 +1,13 @@
+bringing up nodes...
+bringing up nodes...
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...r', '--by', 'Ana'], returncode=2, stdout='', stderr='error: no test is blocked by a server keyword named make_order\n').returncode
+     +    where CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...r', '--by', 'Ana'], returncode=2, stdout='', stderr='error: no test is blocked by a server keyword named make_order\n') = <function test_req_029_declared_python_keyword.<locals>.<lambda> at 0x105cb2f20>('make_order')
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_fewer_limits.py:121: AssertionError: assert 2 == 0
+=========================== short test summary info ============================
+FAILED tests/test_fewer_limits.py::test_req_029_declared_python_keyword - Ass...
+1 failed in 1.52s

@@ -52,8 +52,8 @@ def markdown(r):
         o += ["", "## Not validated", "", "| Test | Status | Reason | Next step |", "|---|---|---|---|"]
         o += [f"| {cell(x['id'])} | {x['status']} | {cell(x['reason'])} | {cell(x['next'])} |" for x in open_]
     if r["declared_replacements"]:
-        o += ["", "## Server keywords with a declared replacement", "",
-              "The server under test offers these keywords. A person declared their replacements; the scripts cannot compare them with the originals.", "",
+        o += ["", "## Keywords with a declared replacement", "",
+              "The server under test or Python code of the project offers these keywords. A person declared their replacements; the scripts cannot compare them with the originals.", "",
               "| Keyword | Replacement | Declared by |", "|---|---|---|"]
         o += [f"| {cell(d['name'])} | {cell(d['to'])} | {cell(d['by'])} |" for d in r["declared_replacements"]]
     if r["coverage_gaps"]:

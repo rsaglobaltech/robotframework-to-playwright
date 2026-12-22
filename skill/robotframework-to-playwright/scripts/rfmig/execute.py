@@ -10,6 +10,7 @@ from pathlib import Path
 from .commands import check_commands
 from .common import Redactor, UsageError, read_json, sha, split_command, write_json
 from .guard import check_hosts
+from .actions import last_attempts, merge_actions, original_actions, suite_teardown_work, trace_actions, typed_values
 from .results import attach, classify, merge_runs, merge_typed, playwright_results
 
 LISTENER = Path(__file__).with_name("listener.py")
@@ -95,6 +96,7 @@ def baseline(man, inv, graph, sid, runs=3, robot=None, variables=(), timeout=900
         merged = merge_runs([r["executed"] for r in rs])
         tests[tid] = {"outcome": classify([r["status"] for r in rs]), "statuses": [r["status"] for r in rs],
                       "message": next((r["message"] for r in rs if r["message"]), ""), "executed": merged, "typed": merge_typed([r["typed"] for r in rs]),
+                      "actions": merge_actions([r["actions"] for r in rs]), "suite_teardown": merge_typed([r["suite_teardown"] for r in rs]),
                       "source_hash": graph["tests"][tid]["source_hash"], "variables_hash": settings, "seconds": round(sum(r["seconds"] for r in rs) / max(len(rs), 1), 2)}
     data = {"suite": sid, "hosts": hosts, "tests": tests}
     write_json(out / "baseline.json", data)
@@ -111,7 +113,9 @@ def _read_run(xml, records, inv, graph, sid, points, root):
         for c in s.suites:
             walk(c)
     walk(ExecutionResult(str(xml)).suite)
+    records = last_attempts(records)
     suite_level = [r for r in records if r["test"] is None]
+    ending = suite_teardown_work([r for r in suite_level if r.get("ending")])
     out = {}
     for tid in graph["suites"][sid]["tests"]:
         t = found.get(inv["tests"][tid]["name"])
@@ -121,7 +125,8 @@ def _read_run(xml, records, inv, graph, sid, points, root):
         mine = [r for r in records if r["test"] == t.name]
         executed = attach(mine, g["assertions"], root)
         executed.update(attach(suite_level, g["suite_assertions"], root))
-        out[tid] = {"status": t.status, "message": t.message, "executed": executed, "typed": [r["typed"] for r in mine if r.get("typed") is not None],
+        out[tid] = {"status": t.status, "message": t.message, "executed": executed, "typed": typed_values(mine),
+                    "actions": original_actions(mine), "suite_teardown": ending,
                     "seconds": t.elapsedtime / 1000}
     return out
 
@@ -134,7 +139,7 @@ def stored_baseline(man, graph, sid, runs, variables, wanted):
 
     def usable(t):
         x = b["tests"].get(t)
-        return x and x["source_hash"] == graph["tests"][t]["source_hash"] and x["variables_hash"] == settings and len(x["statuses"]) >= runs and "typed" in x
+        return x and x["source_hash"] == graph["tests"][t]["source_hash"] and x["variables_hash"] == settings and len(x["statuses"]) >= runs and "actions" in x
     return b if wanted and all(usable(t) for t in wanted) else None
 
 
@@ -148,6 +153,8 @@ def playwright(man, files, name, mutate=False, timeout=900):
     actions = out / "actions.jsonl"
     actions.unlink(missing_ok=True)
     cmd = [*node_tool(root, "@playwright/test/cli.js"), "test", *files, f"--reporter=json,{REPORTER}", "--retries=0", "--workers=1", f"--output={out / 'artifacts'}"]
+    if not mutate:
+        cmd.append("--trace=on")          # the only record of options, files and request bodies
     env = _env(man, {"PLAYWRIGHT_JSON_OUTPUT_NAME": str(report), "RFMIG_MUTATE": "1" if mutate else "", "RFMIG_ACTIONS": str(actions)})
     try:
         p = run(cmd, timeout, cwd=root, env=env)
@@ -156,7 +163,20 @@ def playwright(man, files, name, mutate=False, timeout=900):
     if not report.exists():
         raise UsageError(f"Playwright produced no report: {(p.stderr or p.stdout).strip()[-800:]}")
     lines = [json.loads(x) for x in actions.read_text(encoding="utf-8").splitlines()] if actions.exists() else []
-    return playwright_results(read_json(report), {(x["id"], x["project"]): x["typed"] for x in lines})
+    results, errors = playwright_results(read_json(report), {(x["id"], x["project"]): x["typed"] for x in lines if "id" in x})
+    endings = {}
+    for x in lines:
+        if "suite_teardown" in x:
+            endings.setdefault(x["project"], []).extend(x["suite_teardown"])
+    for r in [r for rs in results.values() for r in rs]:
+        r["suite_teardown"] = endings.get(r["project"])
+        traces = [a for a in r["attachments"] if a.endswith("trace.zip")]
+        r["actions"] = trace_actions(traces[0]) if traces else None
+        if r["status"] == "passed":             # a trace holds everything the test saw; keep it only to read a failure
+            for t in traces:
+                Path(t).unlink(missing_ok=True)
+            r["attachments"] = [a for a in r["attachments"] if a not in traces]
+    return results, errors
 
 
 def typecheck(man):

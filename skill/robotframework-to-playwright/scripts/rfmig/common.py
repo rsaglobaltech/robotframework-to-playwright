@@ -59,6 +59,16 @@ def file_sha(path):
     return sha(p.read_bytes().replace(b"\r\n", b"\n")) if p.is_file() else None
 
 
+def patient(action):
+    """Try again while another program uses the file, which Windows does not allow."""
+    for wait in (0.1, 0.3, 1):
+        try:
+            return action()
+        except PermissionError:
+            time.sleep(wait)
+    return action()
+
+
 def portable_path(path, base, os_path=os.path):
     """`path` seen from `base`, with / on every system; absolute when they are on different Windows drives."""
     try:
@@ -92,7 +102,7 @@ def read_json(path, default=None):
         if default is not None:
             return default
         raise UsageError(f"{p} does not exist; run the previous step first")
-    return json.loads(p.read_text(encoding="utf-8"))
+    return json.loads(patient(lambda: p.read_text(encoding="utf-8")))
 
 
 def write_json(path, data):
@@ -101,13 +111,7 @@ def write_json(path, data):
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_name(p.name + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    for wait in (0.1, 0.3, 1, None):
-        try:
-            return os.replace(tmp, p)
-        except PermissionError:          # on Windows, while another program reads the file
-            if wait is None:
-                raise
-            time.sleep(wait)
+    patient(lambda: os.replace(tmp, p))
 
 
 def source_path(root, folders, rel):

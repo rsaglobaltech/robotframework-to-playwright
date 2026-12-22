@@ -136,7 +136,8 @@ def case(prepared, app, request):
             return self.tests()
 
         def tests(self):
-            return json.loads((w / "manifest.json").read_text(encoding="utf-8"))["tests"]
+            from rfmig.common import read_json
+            return read_json(w / "manifest.json")["tests"]
     return Case()
 
 
@@ -249,3 +250,65 @@ T
     run_script("discover", root, "--out", w, check=True)
     p = run_script("run_tests", "baseline", "--work", w, "--suite", "a.robot", "--runs", 1)
     assert p.returncode != 0 and "remote.invalid" in p.stderr
+
+
+def test_req_028_other_action_with_passing_assertions_is_caught(case):
+    """REQ-028 SCN-028a: every assertion passes, because the page state is forced; only the actions reveal it."""
+    case.edit("tests/items.spec.ts", "await page.locator('#filter').selectOption({ value: 'open' });",
+              "await page.locator('#filter').selectOption({ index: 0 });\n  await page.locator('#filter').evaluate((e) => { (e as HTMLSelectElement).value = 'open'; });")
+    tid = "Suite/items.robot::Conditional Filter"
+    t = case.validate("--test", tid)[tid]
+    assert t["playwright"][0]["status"] == "passed", case.out
+    assert t["status"] == "failed" and codes(t) == {"missing-action"} and "option value: open" in case.out, case.out
+    assert not list((case.work / "evidence/playwright").rglob("trace.zip")), "the trace of a passed test can hold secrets"
+
+
+API_SUITE = """*** Settings ***
+Library           RequestsLibrary
+Suite Teardown    POST    %{BASE_URL}/items/delete    data=name=a    expected_status=any
+*** Test Cases ***
+Send Item
+    ${item}=    Create Dictionary    name=a    size=${2}
+    ${r}=    POST    %{BASE_URL}/items    json=${item}    expected_status=any
+    Should Be True    ${r.status_code} > 0
+"""
+API_SPEC = """import { test } from '@playwright/test';
+import { check, rf, suiteCleanup } from '../support/evidence';
+test('Send Item', rf('api.robot::Send Item'), async ({ request }) => {
+  const r = await request.post('/items', { data: { name: 'a', size: 2 } });
+  await check('api.robot/send-item#1', (expect) => expect(r.status()).toBeGreaterThan(0));
+});
+test.afterAll(async ({ request }) => {
+  await suiteCleanup(async () => {
+    await request.post('/items/delete', { form: { name: 'a' } });
+  });
+});
+"""
+
+
+@pytest.mark.parametrize("old,new,code", [
+    ("", "", None),
+    ("size: 2", "size: 3", "missing-action"),
+    ("  await suiteCleanup(async () => {\n    await request.post('/items/delete', { form: { name: 'a' } });\n  });\n", "  void suiteCleanup;\n  void request;\n", "missing-suite-teardown"),
+    ("    await request.post('/items/delete', { form: { name: 'a' } });\n", "    void request;\n", "missing-suite-teardown"),
+])
+def test_req_028_req_031_requests_and_suite_teardown(prepared, app, tmp_path, old, new, code):
+    """REQ-028, REQ-031 SCN-031a: with the real frameworks."""
+    root, w, target = tmp_path / "robot", tmp_path / "w", tmp_path / "pw"
+    root.mkdir()
+    (root / "api.robot").write_text(API_SUITE, encoding="utf-8")
+    shutil.copytree(SKILL / "assets/playwright-template", target)
+    (target / "node_modules").symlink_to(ROOT / ".cache/pw-modules/node_modules", target_is_directory=True)
+    (target / "tests").mkdir(exist_ok=True)
+    (target / "tests/api.spec.ts").write_text(API_SPEC.replace(old, new) if old else API_SPEC, encoding="utf-8")
+    run_script("discover", root, "--out", w, check=True)
+    run_script("analyze_dependencies", "--work", w, check=True)
+    run_script("manifest", "init", "--work", w, "--target", target, check=True)
+    (w / "plan.md").write_text("# plan\n", encoding="utf-8")
+    run_script("manifest", "approve", "--work", w, "--plan", w / "plan.md", "--by", "test", check=True)
+    tid = "api.robot::Send Item"
+    run_script("manifest", "generated", "--work", w, "--test", tid, "--file", "tests/api.spec.ts", check=True)
+    p = run_script("validate_migration", "--work", w, "--runs", 2, "--all", env=app.env)
+    t = json.loads((w / "manifest.json").read_text(encoding="utf-8"))["tests"][tid]
+    assert codes(t) == ({code} if code else set()), p.stdout + p.stderr
+    assert t["status"] == ("failed" if code else "validated"), p.stdout + p.stderr
