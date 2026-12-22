@@ -1,4 +1,3 @@
-@change:installed-keywords
 Feature: Recognise libraries loaded while a test runs
 
   @REQ-023

@@ -1,4 +1,3 @@
-@change:installed-keywords
 Feature: Declare the replacement of server keywords
 
   @REQ-024

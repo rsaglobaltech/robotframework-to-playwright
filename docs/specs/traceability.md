@@ -6,6 +6,9 @@ Map requirements to scenarios, domain model elements, implementation artifacts, 
 | Requirement | Scenario ID | Feature file | Use Case | Command/Query | Aggregate | Event | Technical artifact | Test artifact | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | REQ-001 | SCN-001 | `features/adoption/baseline.feature` | UC-001 Preserve existing behaviour | - | - | - | - | TBD | Draft |
+| REQ-022 | - | `features/installed-keywords/REQ-022.feature` | UC-001 | - | - | - | - | tests/test_installed_keywords.py | Implemented |
+| REQ-023 | - | `features/installed-keywords/REQ-023.feature` | UC-001 | - | - | - | - | tests/test_installed_keywords.py | Implemented |
+| REQ-024 | - | `features/installed-keywords/REQ-024.feature` | UC-001 | - | - | - | - | tests/test_installed_keywords.py | Implemented |
 | REQ-016 | - | `features/keyword-arguments/REQ-016.feature` | UC-001 | - | - | - | - | tests/test_keyword_arguments.py | Implemented |
 | REQ-017 | - | `features/keyword-arguments/REQ-017.feature` | UC-001 | - | - | - | - | tests/test_keyword_arguments.py | Implemented |
 | REQ-018 | - | `features/keyword-arguments/REQ-018.feature` | UC-001 | - | - | - | - | tests/test_keyword_arguments.py | Implemented |

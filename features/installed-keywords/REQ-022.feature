@@ -1,4 +1,3 @@
-@change:installed-keywords
 Feature: Read keywords from installed packages
 
   @REQ-022
