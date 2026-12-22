@@ -1,4 +1,3 @@
-@change:fewer-limits
 Feature: Compare the work at the end of a suite
 
   @REQ-031

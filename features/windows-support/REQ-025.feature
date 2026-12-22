@@ -1,4 +1,3 @@
-@change:windows-support
 Feature: Work on Windows and Linux
 
   @REQ-025

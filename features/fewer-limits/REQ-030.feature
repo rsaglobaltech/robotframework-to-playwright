@@ -1,4 +1,3 @@
-@change:fewer-limits
 Feature: Do not count retries as checks
 
   @REQ-030

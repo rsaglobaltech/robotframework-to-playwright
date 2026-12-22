@@ -1,4 +1,3 @@
-@change:fewer-limits
 Feature: Compare the values used in actions
 
   @REQ-028

@@ -6,6 +6,10 @@ Map requirements to scenarios, domain model elements, implementation artifacts, 
 | Requirement | Scenario ID | Feature file | Use Case | Command/Query | Aggregate | Event | Technical artifact | Test artifact | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | REQ-001 | SCN-001 | `features/adoption/baseline.feature` | UC-001 Preserve existing behaviour | - | - | - | - | TBD | Draft |
+| REQ-028 | - | `features/fewer-limits/REQ-028.feature` | UC-001 | - | - | - | - | tests/test_browser_e2e.py, tests/test_fewer_limits.py | Implemented |
+| REQ-029 | - | `features/fewer-limits/REQ-029.feature` | UC-001 | - | - | - | - | tests/test_fewer_limits.py | Implemented |
+| REQ-030 | - | `features/fewer-limits/REQ-030.feature` | UC-001 | - | - | - | - | tests/test_fewer_limits.py | Implemented |
+| REQ-031 | - | `features/fewer-limits/REQ-031.feature` | UC-001 | - | - | - | - | tests/test_browser_e2e.py, tests/test_fewer_limits.py | Implemented |
 | REQ-022 | - | `features/installed-keywords/REQ-022.feature` | UC-001 | - | - | - | - | tests/test_installed_keywords.py | Implemented |
 | REQ-023 | - | `features/installed-keywords/REQ-023.feature` | UC-001 | - | - | - | - | tests/test_installed_keywords.py | Implemented |
 | REQ-024 | - | `features/installed-keywords/REQ-024.feature` | UC-001 | - | - | - | - | tests/test_installed_keywords.py | Implemented |
@@ -27,3 +31,4 @@ Map requirements to scenarios, domain model elements, implementation artifacts, 
 | REQ-014 | - | `features/migration-skill/REQ-014.feature` | UC-001 | - | - | - | - | tests/test_browser_e2e.py, tests/test_execution_guards.py | Implemented |
 | REQ-015 | - | `features/migration-skill/REQ-015.feature` | UC-001 | - | - | - | - | tests/test_state.py | Implemented |
 | REQ-019 | - | `features/system-commands/REQ-019.feature` | UC-001 | - | - | - | - | tests/test_system_commands.py | Implemented |
+| REQ-025 | - | `features/windows-support/REQ-025.feature` | UC-001 | - | - | - | - | tests/test_browser_e2e.py, tests/test_portability.py | Implemented |

@@ -1,4 +1,3 @@
-@change:fewer-limits
 Feature: Declare the replacement of Python keywords
 
   @REQ-029
