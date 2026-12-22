@@ -16,6 +16,7 @@
 |---|---|---|
 | `missing-assertion`, `missing-wait` | the original ran it, the migrated test did not | add the `check`; a wait may be declared absorbed |
 | `missing-input` | a value that the original types was not typed, so the test may pass for the wrong reason | type the same value |
+| `missing-replacement` | the migrated code does not use the declared replacement of a server keyword | call it, or correct the declaration with `declare-keyword` |
 | `fewer-executions` | a loop or a template row was lost | restore it |
 | `weaker-matcher` | exact became partial, visible became present | use the exact matcher |
 | `different-expected-value` | the expected text or number changed | restore it; use `--dynamic` only for generated data |

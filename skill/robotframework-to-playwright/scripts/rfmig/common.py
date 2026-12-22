@@ -19,6 +19,9 @@ JSON_FIELD = re.compile(r'\\*"([\w.-]+)\\*"\s*:\s*\\*"([^"\\]+)')       # "name"
 MASK = "***"
 
 
+PACKAGE = "pythonpath:"       # starts the name of a file that is in a package folder, not in the project
+
+
 class UsageError(Exception):
     """A problem the user can fix; printed without a traceback."""
 
@@ -78,6 +81,14 @@ def write_json(path, data):
     tmp = p.with_name(p.name + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     os.replace(tmp, p)
+
+
+def source_path(root, folders, rel):
+    """Where a file of the inventory is on disk."""
+    if not rel.startswith(PACKAGE):
+        return Path(root) / rel
+    found = [Path(f) / rel[len(PACKAGE):] for f in folders]
+    return next((p for p in found if p.is_file()), found[0] if found else Path(rel))
 
 
 def ensure_outside(source, target):

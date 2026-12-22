@@ -29,6 +29,8 @@ python S/discover.py ROBOT_PROJECT --out W
 python S/analyze_dependencies.py --work W
 ```
 
+When resources or libraries come from an installed package (`missing` or `unknown-library` in `import_problems`), ask for its folder and run `discover.py` again with `--pythonpath DIR` (repeatable). The scripts read those files and never run them.
+
 Read `W/graph.json` selectively: `import_problems`, `import_cycles`, `duplicate_keywords`, `suites`, `migration_order`, `pilot_suite`, and the `blockers` of each test. Report the counts, the libraries, what could not be resolved and why it matters. Do not guess what an unresolved keyword does.
 
 ### plan

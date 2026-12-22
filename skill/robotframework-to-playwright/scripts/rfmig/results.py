@@ -4,7 +4,7 @@ import re
 from collections import Counter
 
 from .analysis import DATA
-from .common import norm
+from .common import PACKAGE, norm
 
 EXPECTED_ARG = {"elementtextshouldbe": 1, "titleshouldbe": 0, "locationshouldbe": 0, "textfieldvalueshouldbe": 1,
                 "textareavalueshouldbe": 1, "elementattributevalueshouldbe": 2, "elementshouldcontain": 1, "pageshouldcontain": 0,
@@ -49,11 +49,15 @@ def is_exact(p):
 def attach(records, points, root):
     """Match listener records with assertion points: {point id: {count, failed, expected}}."""
     index, given = {}, {}
+    packaged = sorted({p["file"] for p in points if p["file"].startswith(PACKAGE)}, key=len, reverse=True)
     prefix = str(root).replace("\\", "/").rstrip("/") + "/"
 
     def relative(path):
         path = path and path.replace("\\", "/")
-        return path[len(prefix):] if path and path.startswith(prefix) else path
+        if path and path.startswith(prefix):
+            return path[len(prefix):]
+        # A package can be installed elsewhere where the tests run, for example in a container.
+        return next((f for f in packaged if path and path.endswith("/" + f[len(PACKAGE):])), path)
     for p in points:
         if p.get("via"):
             given.setdefault((p["file"], p["line"], norm(p["keyword"])), []).append(p)

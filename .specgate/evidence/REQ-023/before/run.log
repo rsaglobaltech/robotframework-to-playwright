@@ -1,0 +1,41 @@
+bringing up nodes...
+bringing up nodes...
+
+FFF.F                                                                    [100%]
+=================================== FAILURES ===================================
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert not [('unresolved-keyword', 'Files.File Should Exist')]
+     +  where [('unresolved-keyword', 'Files.File Should Exist')] = blockers({'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': '1d7c9b2dfaa5d77da5bc6b4cd907ea13dd0e459cb...bot::One'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...})
+     +    where blockers = <test_installed_keywords.work.<locals>.Work object at 0x10568c440>.blockers
+     +    and   {'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': '1d7c9b2dfaa5d77da5bc6b4cd907ea13dd0e459cb...bot::One'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...} = analyse()
+     +      where analyse = <test_installed_keywords.work.<locals>.Work object at 0x10568c440>.analyse
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:121: AssertionError: assert not [('unresolved-keyword', 'Files.File Should Exist')]
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert not [('unresolved-keyword', 'Remove String')]
+     +  where [('unresolved-keyword', 'Remove String')] = blockers({'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': 'e17aa5982e7430e59335ac31c4c2c4dac37d88d39...bot::One'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...})
+     +    where blockers = <test_installed_keywords.work.<locals>.Work object at 0x1053fc440>.blockers
+     +    and   {'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': 'e17aa5982e7430e59335ac31c4c2c4dac37d88d39...bot::One'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...} = analyse()
+     +      where analyse = <test_installed_keywords.work.<locals>.Work object at 0x1053fc440>.analyse
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:121: AssertionError: assert not [('unresolved-keyword', 'Remove String')]
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert not [('unresolved-keyword', 'Remove String')]
+     +  where [('unresolved-keyword', 'Remove String')] = blockers({'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': '0cd094712b2b2c0717ce9c4b8cd49ee13b08c5d6b...bot::One'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...})
+     +    where blockers = <test_installed_keywords.work.<locals>.Work object at 0x10714c440>.blockers
+     +    and   {'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': '0cd094712b2b2c0717ce9c4b8cd49ee13b08c5d6b...bot::One'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...} = analyse()
+     +      where analyse = <test_installed_keywords.work.<locals>.Work object at 0x10714c440>.analyse
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:121: AssertionError: assert not [('unresolved-keyword', 'Remove String')]
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert ([('unresolved-keyword', 'Remove String')] and not [('unresolved-keyword', 'Remove String')])
+     +  where [('unresolved-keyword', 'Remove String')] = blockers({'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': '58482d33fcb24e1c57a427f952356a33eb7d75e96...bot::Two'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...})
+     +    where blockers = <test_installed_keywords.work.<locals>.Work object at 0x107256cf0>.blockers
+     +  and   [('unresolved-keyword', 'Remove String')] = blockers({'schema': 1, 'tests': {'a.robot::One': {'suite': 'a.robot', 'source_hash': '58482d33fcb24e1c57a427f952356a33eb7d75e96...bot::Two'], 'order_dependent': False, 'order_evidence': [], 'shared_browser': False, ...}}, 'import_problems': [], ...}, 'b.robot::Two')
+     +    where blockers = <test_installed_keywords.work.<locals>.Work object at 0x107256cf0>.blockers
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:132: AssertionError: assert ([('unresolved-keyword', 'Remove String')] and not [('unresolved-keyword', 'Remove String')])
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_installed_keywords.py::test_req_023_only_literal_names_count
+FAILED tests/test_installed_keywords.py::test_req_023_library_loaded_while_a_test_runs[Import Library    OperatingSystem    AS    Files-Files.File Should Exist    x]
+FAILED tests/test_installed_keywords.py::test_req_023_library_loaded_while_a_test_runs[Run Keyword If    True    Import Library    String-Remove String    abc    b]
+FAILED tests/test_installed_keywords.py::test_req_023_library_loaded_while_a_test_runs[Import Library    String-Remove String    abc    b]
+FAILED tests/test_installed_keywords.py::test_req_023_another_suite_does_not_get_the_library
+4 failed, 1 passed in 3.48s

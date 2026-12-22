@@ -6,15 +6,15 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from rfmig.common import UsageError, main_guard
+from rfmig.common import UsageError, main_guard, source_path
 from rfmig.execute import baseline, playwright, stored_baseline, suite_slug, typecheck
 from rfmig.results import compare, mutation_findings
-from rfmig.state import HAS_CODE, Manifest, target_files
+from rfmig.state import HAS_CODE, Manifest, missing_replacements, target_files
 from rfmig.static import scan
 
 
 def source_text(man, inv):
-    return "\n".join((man.source_root / f).read_text(encoding="utf-8", errors="replace") for f in inv["files"])
+    return "\n".join(source_path(man.source_root, inv["project"]["pythonpath"], f).read_text(encoding="utf-8", errors="replace") for f in inv["files"])
 
 
 def main():
@@ -84,6 +84,8 @@ def main():
                    [p for p in man.target_root.glob("playwright.config.*")]
             for f in scan(code, text, man.data["selector_notes"]):
                 findings.append({**f, "file": str(Path(f["file"]).relative_to(man.target_root)), "id": None})
+            findings += [{"code": "missing-replacement", "severity": "error", "id": None, "detail": d}
+                         for d in missing_replacements(man.target_root, tests[t]["target_file"], graph["tests"][t], man.data.get("server_keywords", {}))]
             findings += [{"code": "type-error", "severity": "error", "id": None, "detail": e} for e in type_errors]
             if blocker:
                 bad = [f for f in findings if f["severity"] == "error"]

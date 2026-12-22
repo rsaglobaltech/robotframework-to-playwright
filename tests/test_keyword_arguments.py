@@ -177,3 +177,15 @@ def test_req_018_failure_inside_a_wrapper_matches_on_both_sides():
     assert compare(src, tgt(ev("other#1", True), ev("x#via1", False), ev("wrap#1", False)), {})["verdict"] == "equivalent-failing"
     codes = {f["code"] for f in compare(src, tgt(ev("other#1", False), ev("x#via1", False), ev("wrap#1", True)), {})["findings"]}
     assert "fails-elsewhere" in codes
+
+
+@pytest.mark.parametrize("body,extra,blocked", [
+    ("Run Keyword If Test Failed    ${ON_FAILURE}", "", False),                                    # Plone's teardown
+    ("Helper    Unknown Thing", "Helper\n    [Arguments]    ${on failure}\n    Run Keyword    ${ON_FAILURE}\n", True),
+    ("Set Test Variable    ${ON_FAILURE}    Other\n    Run Keyword    ${ON_FAILURE}", "", True),
+])
+def test_req_016_name_in_a_variable_with_one_value(make_project, body, extra, blocked):
+    _, _, g = make_project(a_robot="*** Variables ***\n${ON_FAILURE}    Log Many\n*** Test Cases ***\nOne\n    " + body + "\n*** Keywords ***\nOther Keyword\n    Log    1\n" + extra)
+    t = g["tests"]["a.robot::One"]
+    assert bool(t["blockers"]) == blocked, t["blockers"]
+    assert blocked or {"target": "BuiltIn", "name": "Log Many", "calls": 1} in t["library_keywords"]

@@ -11,9 +11,11 @@ from rfmig.model import load_project
 def load_analysis(work):
     """Fresh analysis of the source as it is now: (inventory, graph, redactor, root)."""
     work = Path(work).resolve()
-    root = (work / read_json(work / "inventory.json")["project"]["root"]).resolve()
-    inv, red = load_project(root)
-    return inv, analyze(inv, root), red, root
+    project = read_json(work / "inventory.json")["project"]
+    root = (work / project["root"]).resolve()
+    inv, red = load_project(root, [work / f for f in project.get("pythonpath", [])])
+    declared = read_json(work / "manifest.json", default={"none": 1}).get("server_keywords", {})
+    return inv, analyze(inv, root, declared), red, root
 
 
 def main():

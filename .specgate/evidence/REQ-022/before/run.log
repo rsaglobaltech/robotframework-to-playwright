@@ -1,0 +1,55 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+[gw2] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: usage: discover.py [-h] --out OUT project
+      discover.py: error: unrecognized arguments: --pythonpath /private/var/folders/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw2/test_req_022_folder_order_and_0/other --pythonpath /private/var/folders/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw2/test_req_022_folder_order_and_0/lib
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...rs/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw2/test_req_022_folder_order_and_0/lib\n').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:27: AssertionError: usage: discover.py [-h] --out OUT project
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: usage: discover.py [-h] --out OUT project
+      discover.py: error: unrecognized arguments: --pythonpath /private/var/folders/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw1/test_req_022_a_file_next_to_th0/lib
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...rs/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw1/test_req_022_a_file_next_to_th0/lib\n').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:27: AssertionError: usage: discover.py [-h] --out OUT project
+[gw3] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: usage: discover.py [-h] --out OUT project
+      discover.py: error: unrecognized arguments: --pythonpath /private/var/folders/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw3/test_req_022_later_commands_ke0/lib
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...rs/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw3/test_req_022_later_commands_ke0/lib\n').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:27: AssertionError: usage: discover.py [-h] --out OUT project
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: usage: discover.py [-h] --out OUT project
+      discover.py: error: unrecognized arguments: --pythonpath /private/var/folders/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw1/test_req_022_assertions_of_a_p0/lib
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...rs/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw1/test_req_022_assertions_of_a_p0/lib\n').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:27: AssertionError: usage: discover.py [-h] --out OUT project
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: usage: discover.py [-h] --out OUT project
+      discover.py: error: unrecognized arguments: --pythonpath /private/var/folders/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw0/test_req_022_shared_resource_i0/lib
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...rs/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw0/test_req_022_shared_resource_i0/lib\n').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:27: AssertionError: usage: discover.py [-h] --out OUT project
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: usage: discover.py [-h] --out OUT project
+      discover.py: error: unrecognized arguments: --pythonpath /private/var/folders/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw0/test_req_022_libraries_and_var0/lib
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3', '/Us...rs/8n/8ycpz37n4yz1qzpmq6p7kyc40000gn/T/pytest-of-dev/pytest-175/popen-gw0/test_req_022_libraries_and_var0/lib\n').returncode
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:27: AssertionError: usage: discover.py [-h] --out OUT project
+=========================== short test summary info ============================
+FAILED tests/test_installed_keywords.py::test_req_022_folder_order_and_missing_folder
+FAILED tests/test_installed_keywords.py::test_req_022_a_file_next_to_the_suite_wins
+FAILED tests/test_installed_keywords.py::test_req_022_later_commands_keep_the_folders_and_see_changes
+FAILED tests/test_installed_keywords.py::test_req_022_assertions_of_a_package_are_recorded
+FAILED tests/test_installed_keywords.py::test_req_022_shared_resource_in_a_package
+FAILED tests/test_installed_keywords.py::test_req_022_libraries_and_variable_files
+6 failed in 3.34s

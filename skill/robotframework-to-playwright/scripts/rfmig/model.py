@@ -8,7 +8,7 @@ from robot.api import TestSuite, get_init_model, get_model, get_resource_model
 from robot.running import ResourceFile
 from robot.version import VERSION as RF_VERSION
 
-from .common import SECRET_FIELD, SECRET_KEYWORDS, SECRET_NAME, TYPING_KEYWORDS, MASK, Redactor, UsageError, file_sha, norm, walk_files
+from .common import PACKAGE, SECRET_FIELD, SECRET_KEYWORDS, SECRET_NAME, TYPING_KEYWORDS, MASK, Redactor, UsageError, file_sha, norm, source_path, walk_files
 
 UI_LIBRARIES = {"SeleniumLibrary", "Browser"}
 CI_PATTERNS = [r"^\.github/workflows/.+\.ya?ml$", r"^\.gitlab-ci\.yml$", r"^(.*/)?Jenkinsfile[^/]*$", r"^azure-pipelines[^/]*\.yml$",
@@ -95,8 +95,8 @@ def _suites(suite):
         yield from _suites(s)
 
 
-def python_keywords(path):
-    """Keyword names of a Python library file, read with ast so the file is never executed."""
+def python_keywords(path, only=None):
+    """Keyword names of a Python library file, or of one class in it, read with ast so the file is never executed."""
     try:
         tree = ast.parse(Path(path).read_text(encoding="utf-8"))
     except (OSError, SyntaxError, UnicodeDecodeError):
@@ -115,8 +115,24 @@ def python_keywords(path):
                         custom = a.value if isinstance(a, ast.Constant) else None
                 if custom or not n.name.startswith("_"):
                     names.append(custom or n.name.replace("_", " ").title())
-    scan(tree.body)
+    if only:
+        cls = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == only), None)
+        if cls is None:
+            return None
+        parents = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name in {getattr(b, "id", "") for b in cls.bases}]
+        scan([cls, *parents])
+    else:
+        scan(tree.body)
     return names
+
+
+def imported_from(path, name):
+    """The module that a Python file imports a name from, as (dots, module), or None."""
+    try:
+        tree = ast.parse(Path(path).read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, UnicodeDecodeError):
+        return None
+    return next(((n.level, n.module or "") for n in tree.body if isinstance(n, ast.ImportFrom) for a in n.names if (a.asname or a.name) == name), None)
 
 
 def declared_versions(root):
@@ -139,11 +155,15 @@ def installed_versions():
     return out
 
 
-def load_project(root):
-    """Return (inventory, redactor). The inventory is NOT redacted; use redacted() before writing it."""
+def load_project(root, folders=()):
+    """Return (inventory, redactor). `folders` are package folders; only the files that the project imports are read from them. The inventory is NOT redacted; use redacted() before writing it."""
     root = Path(root).resolve()
     if not root.is_dir():
         raise UsageError(f"{root} is not a directory")
+    folders = [Path(f).resolve() for f in folders]
+    for f in folders:
+        if not f.is_dir():
+            raise UsageError(f"{f} is not a directory")
     files, suites, tests, keywords = {}, {}, {}, {}
     ci, deps, pw, arg_files, legacy = [], [], [], [], []
     robot_files = []
@@ -191,11 +211,24 @@ def load_project(root):
                 tests[tid] = {"name": t.name, "file": rel, "line": t.lineno, "doc": t.doc, "tags": [str(x) for x in t.tags],
                               "template": t.template, "timeout": t.timeout and str(t.timeout), "setup": _fixture(t, "setup"),
                               "teardown": _fixture(t, "teardown"), "body": [step(b) for b in t.body]}
+    def resource(p, rel):
+        imports, variables, kws = _resource_data(ResourceFile.from_file_system(str(p)), rel)
+        files[rel] = {"kind": "resource", "imports": imports, "variables": variables}
+        keywords.update(kws)
+
     for p, rel in robot_files:
         if rel not in files:
-            imports, variables, kws = _resource_data(ResourceFile.from_file_system(str(p)), rel)
-            files[rel] = {"kind": "resource", "imports": imports, "variables": variables}
-            keywords.update(kws)
+            resource(p, rel)
+    while folders:
+        from .analysis import Project
+        found = Project({"files": files, "keywords": keywords, "tests": tests, "suites": suites, "project": {"pythonpath": folders}}, root).not_read
+        if not found:
+            break
+        for rel in sorted(found):
+            p = source_path(root, folders, rel)
+            resource(p, rel)
+            robot_files.append((p, rel))
+    for p, rel in robot_files:
         files[rel]["sha256"] = file_sha(p)
         files[rel]["errors"] = _errors(p, files[rel]["kind"])
 
@@ -228,7 +261,7 @@ def load_project(root):
     libs = sorted({i["name"] for f in files.values() for i in f["imports"] if i["type"] == "LIBRARY"})
     inventory = {
         "schema": 1,
-        "project": {"name": root.name, "rf_version_used_to_parse": RF_VERSION, "declared_versions": declared_versions(root),
+        "project": {"name": root.name, "pythonpath": folders, "rf_version_used_to_parse": RF_VERSION, "declared_versions": declared_versions(root),
                     "installed_versions": installed_versions(), "libraries": libs, "ui_libraries": [x for x in libs if x in UI_LIBRARIES],
                     "ci_files": ci, "dependency_files": deps, "playwright_configs": pw, "argument_files": arg_files,
                     "legacy_format_files": legacy},
@@ -238,6 +271,7 @@ def load_project(root):
 
 def redacted(inventory, red):
     out = red.scrub(inventory)
+    out["project"]["pythonpath"] = [str(f) for f in out["project"]["pythonpath"]]
     for f in out["files"].values():
         for v in f["variables"]:
             if v.pop("secret", False):

@@ -19,7 +19,7 @@ def is_command(call):
     if call["kind"] == "library":
         lib, kw = call["target"]
         return (lib, norm(kw)) in COMMANDS or (lib == "BuiltIn" and norm(kw) == "evaluate" and bool(IN_PYTHON.search(" ".join(call["bound"]))))
-    return call["kind"] == "unresolved-keyword" and norm(call["name"]).split(".")[-1] in REMOTE
+    return call["kind"] in ("unresolved-keyword", "server-keyword") and norm(call["name"]).split(".")[-1] in REMOTE
 
 
 def runs_command(name, args):
@@ -75,11 +75,12 @@ def python_warnings(inv, root, sids):
             if i["type"] != "RESOURCE":
                 name = proj.expand(i["name"], f)
                 if name:
-                    stack.append(((root / f).parent, name if name.endswith(".py") else name.replace(".", "/") + ".py"))
+                    stack.append((proj.path(f).parent, name if name.endswith(".py") else name.replace(".", "/") + ".py"))
     while stack:
         base, name = stack.pop()
-        path = next((p.resolve() for p in (base / name, root / name) if p.is_file()), None)
-        if path is None or path in seen or root not in path.parents:
+        path = next((p.resolve() for p in (base / name, root / name, *[f / name for f in proj.folders]) if p.is_file()), None)
+        home = next((d for d in (root, *proj.folders) if path and d in path.parents), None)
+        if home is None or path in seen:
             continue
         seen.add(path)
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -88,11 +89,13 @@ def python_warnings(inv, root, sids):
         except SyntaxError:
             continue
         for node in ast.walk(tree):
-            if isinstance(node, (ast.Import, ast.ImportFrom)):
+            if isinstance(node, (ast.Import, ast.ImportFrom)) and home != root:
+                continue                # what an installed package imports is not the project's code
+            elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or "", *[f"{node.module}.{a.name}" if node.module else a.name for a in node.names]]
                 stack += [(path.parent, n.replace(".", "/") + ".py") for n in names if n]
             elif isinstance(node, ast.Call):
                 called = ast.unparse(node.func)
                 if IN_PYTHON.search(called) or re.fullmatch(r"(pip|pip\._internal)(\.\w+)*\.?main", called):
-                    out.append(f"{path.relative_to(root).as_posix()}:{node.lineno}: {called}")
+                    out.append(f"{path.relative_to(home).as_posix()}:{node.lineno}: {called}")
     return sorted(set(out))

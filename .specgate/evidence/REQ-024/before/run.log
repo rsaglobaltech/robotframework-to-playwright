@@ -1,0 +1,26 @@
+bringing up nodes...
+bringing up nodes...
+
+F...F.                                                                   [100%]
+=================================== FAILURES ===================================
+[gw0] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   AssertionError: assert {'unresolved-keyword'} == {'server-keyword'}
+      
+      Extra items in the left set:
+      'unresolved-keyword'
+      Extra items in the right set:
+      'server-keyword'
+      Use -v to get more diff
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:149: AssertionError: assert {'unresolved-keyword'} == {'server-keyword'}
+[gw1] darwin -- Python 3.13.5 /Users/dev/WebstormProjects/skills/robotframework-to-playwright/.venv/bin/python3
+E   ImportError: cannot import name 'missing_replacements' from 'rfmig.state' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/state.py)
+/Users/dev/WebstormProjects/skills/robotframework-to-playwright/tests/test_installed_keywords.py:177: ImportError: cannot import name 'missing_replacements' from 'rfmig.state' (/Users/dev/WebstormProjects/skills/robotframework-to-playwright/skill/robotframework-to-playwright/scripts/rfmig/state.py)
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_installed_keywords.py::test_req_024_wrong_declarations_are_refused[Create Content-../server.ts#x]
+PASSED tests/test_installed_keywords.py::test_req_024_wrong_declarations_are_refused[Creat Content-support/server.ts#x]
+PASSED tests/test_installed_keywords.py::test_req_024_wrong_declarations_are_refused[Create Content-support/server.ts]
+PASSED tests/test_installed_keywords.py::test_req_024_without_a_server_library_nothing_changes
+FAILED tests/test_installed_keywords.py::test_req_024_declared_replacement - ...
+FAILED tests/test_installed_keywords.py::test_req_024_the_migrated_test_must_use_the_replacement
+2 failed, 4 passed in 3.68s

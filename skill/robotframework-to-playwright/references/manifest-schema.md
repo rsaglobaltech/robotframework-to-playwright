@@ -13,6 +13,7 @@
 
 - Test: `Suite/login.robot::Valid Login`
 - Keyword: `Resources/login.resource::Log In`
+- A file from a package folder starts with `pythonpath:`, for example `pythonpath:acme/ui/shared.resource::Log In`.
 - Assertion: `Resources/login.resource/log-in#2`, the second assertion or wait written in that keyword. It does not change when lines move. It does change when an assertion is added before it, and the test then becomes `stale`.
 
 ## graph.json, per test
@@ -21,9 +22,11 @@
 
 `guarded` is `true` when a failure is caught (`Run Keyword And Return Status`, `TRY`), and `retry` inside `Wait Until Keyword Succeeds`.
 
-Blockers: `unresolved-keyword`, `ambiguous-keyword`, `dynamic-keyword-name`, `custom-python-keyword`.
+Blockers: `unresolved-keyword`, `ambiguous-keyword`, `dynamic-keyword-name`, `custom-python-keyword`, `server-keyword`.
 
-Import problems: `dynamic`, `missing`, `outside-project`, `unknown-library`, `custom-python-library`, `variable-file`. When a suite imports an unknown library, one of its keywords may have the same name as one that was resolved; check them.
+`server-keyword`: the suite uses the `Remote` library, so the server under test decides which keywords exist. It can also be a misspelled name: look for its definition in the server's code. When you know what it does, propose a replacement to the user and record their answer: `manifest.py declare-keyword --work W --keyword "Create Content" --to support/server.ts#createContent --by "NAME"`. The keyword then appears in `library_keywords` with target `Remote`, validation requires that the migrated test uses the replacement, and the report lists it as declared by a person.
+
+Import problems: `dynamic`, `missing`, `outside-project`, `unknown-library`, `custom-python-library`, `server-library`, `variable-file`. When a suite imports an unknown library, one of its keywords may have the same name as one that was resolved; check them.
 
 ## manifest.json, per test
 
@@ -38,4 +41,4 @@ Import problems: `dynamic`, `missing`, `outside-project`, `unknown-library`, `cu
 | `blocked` | analysis, or `set` with a reason |
 | `stale` | synchronisation, when the source or validated code changed |
 
-Top level: `plan` (path, hash, who approved), `approved_hosts`, `keywords` (where each shared keyword now lives), `assertion_notes`, `selector_notes`.
+Top level: `plan` (path, hash, who approved), `approved_hosts`, `keywords` (where each shared keyword now lives), `assertion_notes`, `selector_notes`, `approved_commands`, `server_keywords` (replacement, who declared it).

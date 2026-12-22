@@ -24,6 +24,7 @@ def build(man, graph, red):
                    "findings": (t.get("validation") or {}).get("findings", []), "next": next_action(i, t)} for i, t in sorted(tests.items())],
         "blockers": blocked_by(man, graph, red), "coverage_gaps": gaps, "import_problems": graph["import_problems"],
         "removed_from_source": sorted(i for i, t in man.data["tests"].items() if t.get("removed_from_source")),
+        "declared_replacements": sorted(man.data.get("server_keywords", {}).values(), key=lambda d: d["name"]),
         "shared_keywords": {"total": len(graph["keyword_usage"]), "mapped": len(man.data["keywords"])}}
 
 
@@ -50,6 +51,11 @@ def markdown(r):
     if open_:
         o += ["", "## Not validated", "", "| Test | Status | Reason | Next step |", "|---|---|---|---|"]
         o += [f"| {cell(x['id'])} | {x['status']} | {cell(x['reason'])} | {cell(x['next'])} |" for x in open_]
+    if r["declared_replacements"]:
+        o += ["", "## Server keywords with a declared replacement", "",
+              "The server under test offers these keywords. A person declared their replacements; the scripts cannot compare them with the originals.", "",
+              "| Keyword | Replacement | Declared by |", "|---|---|---|"]
+        o += [f"| {cell(d['name'])} | {cell(d['to'])} | {cell(d['by'])} |" for d in r["declared_replacements"]]
     if r["coverage_gaps"]:
         o += ["", "## Possible coverage gaps", ""] + [f"- {g['test']}: {g['code']}: {g['detail']}" for g in r["coverage_gaps"]]
     if r["import_problems"]:

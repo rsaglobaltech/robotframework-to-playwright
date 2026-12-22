@@ -21,3 +21,15 @@ docker compose -p harbor-sandbox -f harbor-app/harbor/docker-compose.yml start  
 docker build -t rf-robot-runner robot-runner && robot-runner/up.sh                  # watch at http://localhost:6080/vnc.html
 docker compose -p harbor-sandbox -f harbor-app/harbor/docker-compose.yml stop; docker stop rf-robot
 ```
+
+## Plone pilot
+
+`plone-runner/` runs Plone 6.2.4 and its Robot suites in a container. `plone-run/` holds the migration of two suites and is not versioned.
+
+```bash
+docker build -t rf-plone-runner plone-runner
+git clone --depth 1 --branch 6.2.4 https://github.com/plone/Products.CMFPlone projects/cmfplone
+mkdir -p plone-run/migration/evidence && plone-runner/up.sh      # http://localhost:55001/plone
+```
+
+Name the installed package in the analysis: copy `plone/app/robotframework` out of the container and pass its parent folder with `--pythonpath`. Run the originals with `--robot "$PWD/plone-runner/robot.sh"`.

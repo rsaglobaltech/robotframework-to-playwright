@@ -6,8 +6,8 @@ from functools import lru_cache
 from itertools import count
 from pathlib import Path
 
-from .common import norm, sha
-from .model import UI_LIBRARIES, container_steps, python_keywords, walk_steps
+from .common import PACKAGE, norm, sha, source_path
+from .model import UI_LIBRARIES, container_steps, imported_from, python_keywords, walk_steps
 
 DATA = json.loads((Path(__file__).parent / "data" / "library_keywords.json").read_text(encoding="utf-8"))
 STANDARD = {"BuiltIn", "Collections", "String", "DateTime", "OperatingSystem", "Process", "XML", "Dialogs", "Screenshot", "Telnet", "Remote", "Easter"}
@@ -99,7 +99,8 @@ class Project:
                 self.embedded.setdefault(k["file"], []).append((pattern, kid))
         self._resolved, self._vars = {}, {}
         self._constants = self._receivers = None
-        self.problems = []
+        self.folders = [Path(f) for f in inv.get("project", {}).get("pythonpath", [])]
+        self.problems, self.not_read, self._late = [], set(), {}
         self.targets = {f: self._imports(f) for f in self.files}
         self._scope = {}
 
@@ -118,7 +119,7 @@ class Project:
 
     def expand(self, text, rel, depth=0, partial=False):
         """Replace variables whose value is literal. When one is unknown: None, or with `partial` the rest expanded."""
-        here = {"curdir": str((self.root / rel).parent), "/": os.sep, "execdir": str(self.root), "space": " ", "empty": ""}
+        here = {"curdir": str(self.path(rel).parent), "/": os.sep, "execdir": str(self.root), "space": " ", "empty": ""}
         variables, unknown = self._variables(rel), []
 
         def sub(m):
@@ -137,6 +138,92 @@ class Project:
         out = VAR.sub(sub, text)
         return None if unknown and not partial else out
 
+    def path(self, rel):
+        return source_path(self.root, self.folders, rel)
+
+    def _find_file(self, rel, name):
+        """An imported file, searched as Robot Framework does: next to the importing file, then in the package folders."""
+        return next((p for base in [self.path(rel).parent, *self.folders] if (p := (base / name).resolve()).is_file()), None)
+
+    def _key(self, path):
+        """Name of a file in the inventory, or None when it is neither in the project nor in a package folder."""
+        for base, prefix in [(self.root, ""), *[(f, PACKAGE) for f in self.folders]]:
+            try:
+                key = prefix + path.relative_to(base).as_posix()
+            except ValueError:
+                continue
+            if prefix or key in self.files:
+                return key
+        return None
+
+    def _python_library(self, rel, name, hops=2):
+        """Keywords of a Python library given as a file, a module or a class in a module; None when it is not found."""
+        if name.endswith(".py"):
+            path = self._find_file(rel, name)
+            return python_keywords(path) if path else None
+        if not re.fullmatch(r"[\w.]+", name):
+            return None
+
+        def module(dotted, bases):
+            parts = dotted.replace(".", "/")
+            return next((p for b in bases for p in (b / f"{parts}.py", b / parts / "__init__.py") if p.is_file()), None)
+        bases = [self.root, self.path(rel).parent, *self.folders]
+        if path := module(name, bases):
+            own = python_keywords(path, name.rpartition(".")[2])        # a class named like its module is the library
+            return python_keywords(path) if own is None else own
+        owner, _, cls = name.rpartition(".")
+        path = module(owner, bases) if owner else None
+        while path and hops:
+            if (found := python_keywords(path, cls)) is not None:
+                return found
+            source = imported_from(path, cls)
+            if not source:
+                return None
+            dots, dotted = source
+            if dots:
+                base = path.parent
+                for _ in range(dots - 1):
+                    base = base.parent
+                path = module(dotted, [base]) if dotted else base / "__init__.py"
+            else:
+                path = module(dotted, bases)
+            hops -= 1
+        return None
+
+    def _library(self, rel, name, alias):
+        """((alias, kind, data) or None, import problem or None) of a library import."""
+        alias = alias or (Path(name).stem if name.endswith(".py") else name)
+        if name in LIB_INDEX:
+            return (alias, "known", name), None
+        if name == "Remote":
+            return (alias, "server", {}), "server-library"
+        kws = self._python_library(rel, name)
+        if kws is not None:
+            return (alias, "python", {norm(k): k for k in kws}), "custom-python-library"
+        return None, "missing" if name.endswith(".py") else "unknown-library"
+
+    def _loaded_later(self, suite):
+        """Libraries that the tests and keywords visible to a suite load with Import Library and a literal name."""
+        if suite not in self._late:
+            visible, found = set(self.scope(suite)[0]), []
+            s = self.inv["suites"].get(suite, {})
+            containers = [(suite, {"setup": s.get("setup"), "teardown": s.get("teardown"), "body": []})]
+            containers += [(suite, self.inv["tests"][t]) for t in s.get("tests", [])] + [(k["file"], k) for k in self.keywords.values() if k["file"] in visible]
+            for file, c in containers:
+                stack = [(x["name"], x["args"]) for x in walk_steps(container_steps(c)) if x.get("name") and "args" in x]
+                while stack:
+                    name, args = stack.pop()
+                    stack += nested_calls(name, args)
+                    plain = norm(re.sub(r"^(given|when|then|and|but)\s+(?=\S)", "", name, flags=re.I))
+                    if plain not in ("importlibrary", "builtin.importlibrary") or not args or VAR.search(args[0]):
+                        continue
+                    alias = args[-1] if len(args) > 2 and args[-2] in ("AS", "WITH NAME") else None
+                    lib, _ = self._library(file, args[0], alias)
+                    if lib and lib[0] not in [x[0] for x in found]:
+                        found.append(lib)
+            self._late[suite] = found
+        return self._late[suite]
+
     def _imports(self, rel):
         res, libs = [], []
         for i in self.files[rel]["imports"]:
@@ -145,32 +232,21 @@ class Project:
             if name is None:
                 self.problems.append({**where, "status": "dynamic"})
                 continue
-            path = ((self.root / rel).parent / name).resolve()
+            path = self._find_file(rel, name)
             if i["type"] == "RESOURCE":
-                try:
-                    target = path.relative_to(self.root).as_posix()
-                except ValueError:
-                    target = None
+                target = self._key(path) if path else None
                 if target in self.files:
                     res.append(target)
                 else:
-                    self.problems.append({**where, "status": "outside-project" if path.exists() else "missing"})
+                    if target:
+                        self.not_read.add(target)
+                    self.problems.append({**where, "status": "outside-project" if path else "missing"})
             elif i["type"] == "LIBRARY":
-                alias = i["alias"] or (Path(name).stem if name.endswith(".py") else name)
-                if name in LIB_INDEX:
-                    libs.append((alias, "known", name))
-                else:
-                    py = path if name.endswith(".py") else None
-                    if py is None and re.fullmatch(r"[\w.]+", name):
-                        cands = [self.root / (name.replace(".", "/") + ".py"), (self.root / rel).parent / (name.replace(".", "/") + ".py")]
-                        py = next((c for c in cands if c.exists()), None)
-                    kws = python_keywords(py) if py and py.exists() else None
-                    if kws is not None:
-                        libs.append((alias, "python", {norm(k): k for k in kws}))
-                        self.problems.append({**where, "status": "custom-python-library"})
-                    else:
-                        self.problems.append({**where, "status": "missing" if name.endswith(".py") else "unknown-library"})
-            elif not path.exists():
+                lib, problem = self._library(rel, name, i["alias"])
+                libs += [lib] if lib else []
+                if problem:
+                    self.problems.append({**where, "status": problem})
+            elif not path:
                 self.problems.append({**where, "status": "missing"})
             else:
                 self.problems.append({**where, "status": "variable-file"})
@@ -214,7 +290,9 @@ class Project:
             m = re.match(r"^(given|when|then|and|but)\s+(.+)$", name, re.I)
             if m:
                 kind, target = self._find(suite, caller_file, m.group(2))
-                return (kind, name) if kind == "dynamic-keyword-name" else (kind, target)
+                found = (kind, name) if kind == "dynamic-keyword-name" else (kind, target)
+        if found[0] == "unresolved-keyword" and any(k == "server" for _, k, _ in self.scope(suite)[1]):
+            return "server-keyword", found[1]           # the server decides which keywords exist
         return found
 
     def _find(self, suite, caller_file, name):
@@ -234,12 +312,16 @@ class Project:
             return "ambiguous-keyword", sorted(hits)
         if embedded_static != name and re.fullmatch(r"\s*[$]\{[^}]+\}\s*", name):
             return "dynamic-keyword-name", name
-        lib_hits = []
-        for alias, kind, data in libs:
-            table = LIB_INDEX[data] if kind == "known" else data
-            for key in (n, n[len(norm(alias)) + 1:] if n.startswith(norm(alias) + ".") else None):
-                if key and key in table:
-                    lib_hits.append((alias, kind, data if kind == "known" else alias, table[key]))
+
+        def search(libs):
+            out = []
+            for alias, kind, data in libs:
+                table = LIB_INDEX[data] if kind == "known" else data
+                for key in (n, n[len(norm(alias)) + 1:] if n.startswith(norm(alias) + ".") else None):
+                    if key and key in table:
+                        out.append((alias, kind, data if kind == "known" else alias, table[key]))
+            return out
+        lib_hits = search(libs) or search(self._loaded_later(suite))
         if "." in name and not lib_hits:
             owner, _, rest = name.rpartition(".")
             for f in order:
@@ -364,6 +446,9 @@ class Project:
         wanted = str(name)
         if via and not name.unknown and VAR.search(wanted):
             wanted = VAR.sub(lambda m: v if m.group(0)[0] == "$" and (v := self._fixed(m.group(1))) is not None else m.group(0), wanted)
+        elif not isinstance(name, Given) and (m := re.fullmatch(r"\$\{([^{}]+)\}", wanted)):
+            own = {n for _, n, _ in parameters(self.keywords.get(cid, {}))}          # an argument hides the variable
+            wanted = self._fixed(m.group(1)) or wanted if norm(m.group(1)) not in own else wanted
         kind, target = self.resolve(suite, caller_file, wanted)
         site = (cid, caller_file, line, next(order))
         call = {"name": str(name), "args": args, "bound": bound, "line": line, "file": caller_file, "kind": kind, "target": target,
@@ -533,7 +618,9 @@ def scc(edges):
     return [list(g) for g in sorted(groups)]
 
 
-def analyze(inv, root):
+def analyze(inv, root, declared=None):
+    """`declared` are the server keywords whose replacement a person gave, by normalised name."""
+    declared = declared or {}
     proj = Project(inv, root)
     tests, suites, kw_edges, usage = {}, {}, {}, {}
     var_names, labels = {}, {}
@@ -568,10 +655,13 @@ def analyze(inv, root):
                         raw = call["bound"][0].strip("$@&{}\\")
                         sets.add(norm(raw))
                         labels.setdefault(norm(raw), raw)
+                elif call["kind"] == "server-keyword" and norm(call["target"]) in declared:
+                    key = ("Remote", declared[norm(call["target"])]["name"])
+                    libs[key] = libs.get(key, 0) + 1
                 else:
                     kind = "custom-python-keyword" if call["kind"] == "python" else call["kind"]
                     detail = call["target"] if isinstance(call["target"], list) else None
-                    blocker = {"kind": kind, "name": call["name"], "file": call["file"], "line": call["line"], "candidates": detail}
+                    blocker = {"kind": kind, "name": call["target"] if kind == "server-keyword" else call["name"], "file": call["file"], "line": call["line"], "candidates": detail}
                     if not (call["via"] and blocker in blockers):
                         blockers.append(blocker)
         return {"blockers": blockers, "libs": libs, "used": used, "uses": uses, "sets": sets, "control": control, "count": size}

@@ -6,7 +6,7 @@ Environment: macOS, Python 3.13, Robot Framework 7.5.1 and 6.1, SeleniumLibrary 
 
 | Check | Result |
 |---|---|
-| Tests without a browser, Robot Framework 7.5.1 and 6.1 | 116 passed on each |
+| Tests without a browser, Robot Framework 7.5.1 and 6.1 | 136 passed on each |
 | Tests with a browser, Robot Framework 7.5.1 | 24 passed |
 | Seeded defects | 12 of 12 caught: 11 in the login migration, plus a wrong password with the same visible result |
 | Bugs injected in the application | 4 of 4 make the original and the migrated test fail |
@@ -74,6 +74,21 @@ To check that the migrated test still finds faults, Harbor was broken in two way
 
 It is one test, not a suite. The first migrated version failed: Harbor's search reacts to key events, which `fill()` does not send. That is now in the keyword mapping.
 
+### Two complete suites migrated for real
+
+`test_actionmenu.robot` (7 tests) and `test_select_widget.robot` (5 tests) of Products.CMFPlone 6.2.4, with Browser Library, against Plone's own test server in a container. All 125 Robot tests of that project pass in their original form.
+
+| | Result |
+|---|---|
+| Validation, original three times | 12 of 12 `validated`, no findings |
+| Plone says "state changed" without changing it | the same test fails in both versions, at the same check |
+| Plone shows a wrong value in a list | the same test fails in both versions, at the same check |
+| The other 10 tests with those faults | still pass in both versions |
+
+Two server keywords have a declared replacement, which calls the same keyword on the server. The other 113 tests were analysed, not migrated.
+
+The first analysis blocked all 125 tests. That led to REQ-022 to REQ-024; now 118 are blocked, by 8 server keywords, and 29 after two declarations. The first migrated version used `127.0.0.1` where the original uses `localhost`, and three tests failed because Plone's styles did not load correctly.
+
 Defects of the skill found here, all fixed:
 
 - Discovery stopped at a file whose tests were all commented out.
@@ -84,6 +99,7 @@ Defects of the skill found here, all fixed:
 - With `--test`, the host guard also required approval for the hosts of tests that would not run.
 - Nothing warned about system commands in the original tests. Now REQ-019: a baseline stops and lists them.
 - When both versions failed inside the same retry wrapper, the validator reported a different failure point, because it ignored the guarded wait on one side only.
+- A keyword name held in a variable with one value was not followed when written directly in `Run Keyword`.
 - `manifest.py next` and the report repeated the same cause for each blocked test, five and nine megabytes in Spryker.
 
 ## Defects found by the exam and the official examples, all fixed

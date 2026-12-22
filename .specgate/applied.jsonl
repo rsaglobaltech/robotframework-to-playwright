@@ -16,3 +16,6 @@
 {"req":"REQ-017","capability":"keyword-arguments","at":"2026-12-22T14:38:50.317Z"}
 {"req":"REQ-018","capability":"keyword-arguments","at":"2026-12-22T14:38:50.338Z"}
 {"req":"REQ-019","capability":"system-commands","at":"2026-12-22T15:30:25.822Z"}
+{"req":"REQ-022","capability":"installed-keywords","at":"2026-12-22T16:06:25.210Z"}
+{"req":"REQ-023","capability":"installed-keywords","at":"2026-12-22T16:06:25.258Z"}
+{"req":"REQ-024","capability":"installed-keywords","at":"2026-12-22T16:06:25.302Z"}

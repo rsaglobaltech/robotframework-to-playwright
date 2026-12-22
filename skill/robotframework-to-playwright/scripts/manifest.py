@@ -45,6 +45,10 @@ def main():
     p = cmd("map-keyword", "record where a shared keyword now lives")
     p.add_argument("--keyword", required=True)
     p.add_argument("--to", required=True, help="for example pages/login.page.ts#LoginPage.logIn")
+    p = cmd("declare-keyword", "record where the user says that the replacement of a server keyword is")
+    p.add_argument("--keyword", required=True)
+    p.add_argument("--to", required=True, help="for example support/server.ts#createContent")
+    p.add_argument("--by", required=True)
     p = cmd("note", "declare an absorbed wait, a dynamic value or a renamed selector")
     p.add_argument("--assertion")
     p.add_argument("--absorbed-by")
@@ -101,6 +105,9 @@ def main():
             raise UsageError(f"unknown keyword id: {a.keyword}")
         man.data["keywords"][a.keyword] = {"target": a.to}
         print(f"{a.keyword} -> {a.to}")
+    elif a.cmd == "declare-keyword":
+        man.declare_keyword(a.keyword, a.to, a.by)
+        print(f"{a.keyword} -> {a.to}, declared by {a.by}")
     elif a.cmd == "note":
         if a.selector:
             man.data["selector_notes"][a.selector] = a.reason

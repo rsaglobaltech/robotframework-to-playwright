@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .common import UsageError, file_sha, read_json, sha, write_json
+from .common import UsageError, file_sha, norm, read_json, sha, write_json
 from .model import load_project
 from .analysis import analyze
 
@@ -38,14 +38,30 @@ def target_hash(root, rel):
     return sha([(os.path.relpath(p, base), file_sha(p)) for p in target_files(root, rel)])
 
 
+def missing_replacements(root, rel, g, declared):
+    """Server keywords of a test whose declared replacement its migrated code does not use."""
+    base, files, out = Path(root).resolve(), target_files(root, rel), []
+    for k in g["library_keywords"]:
+        d = declared.get(norm(k["name"])) if k["target"] == "Remote" else None
+        if not d:
+            continue
+        file, _, symbol = d["to"].partition("#")
+        path, word = (base / file).resolve(), re.compile(rf"\b{re.escape(symbol.split('.')[-1])}\b")
+        if path not in files or not word.search(path.read_text(encoding="utf-8")):
+            out.append(f"{k['name']}: {d['to']} is not in the code of this test")
+        elif not any(word.search(p.read_text(encoding="utf-8")) for p in files if p != path) and path != (base / rel).resolve():
+            out.append(f"{k['name']}: nothing in the code of this test uses {d['to']}")
+    return out
+
+
 def blocked_by(man, graph, red):
     """What blocks tests, with the number of tests that each cause blocks; one decision can release many."""
     causes = {}
     for tid, g in graph["tests"].items():
         if man.data["tests"][tid]["status"] == "blocked":
             for b in g["blockers"]:
-                causes.setdefault((b["kind"], red.text(b["name"])), {"where": f"{b['file']}:{b['line']}", "tests": set()})["tests"].add(tid)
-    rows = [{"kind": k, "name": n, "tests": len(c["tests"]), "first_use": c["where"]} for (k, n), c in causes.items()]
+                causes.setdefault((b["kind"], norm(b["name"]) if b["kind"] == "server-keyword" else red.text(b["name"])), {"name": red.text(b["name"]), "where": f"{b['file']}:{b['line']}", "tests": set()})["tests"].add(tid)
+    rows = [{"kind": k, "name": c["name"], "tests": len(c["tests"]), "first_use": c["where"]} for (k, _), c in causes.items()]
     return sorted(rows, key=lambda r: (-r["tests"], r["name"]))
 
 
@@ -87,8 +103,9 @@ class Manifest:
 
     def sync(self):
         """Compare with the source and target as they are now. Returns (stale ids, graph, inventory, redactor)."""
-        inv, red = load_project(self.source_root)
-        graph = analyze(inv, self.source_root)
+        folders = read_json(self.work / "inventory.json", default={"project": {}})["project"].get("pythonpath", [])
+        inv, red = load_project(self.source_root, [self.work / f for f in folders])
+        graph = analyze(inv, self.source_root, self.data.get("server_keywords", {}))
         tests, stale = self.data["tests"], []
         for tid, g in graph["tests"].items():
             info = inv["tests"][tid]
@@ -112,6 +129,19 @@ class Manifest:
         for tid in set(tests) - set(graph["tests"]):
             tests[tid]["removed_from_source"] = True
         return stale, graph, inv, red
+
+    def declare_keyword(self, name, to, by):
+        """Record where a person says that the replacement of a server keyword is."""
+        _, graph, _, _ = self.sync()
+        used = {norm(b["name"]) for g in graph["tests"].values() for b in g["blockers"] if b["kind"] == "server-keyword"}
+        declared = self.data.setdefault("server_keywords", {})
+        if norm(name) not in used | set(declared):
+            raise UsageError(f"no test is blocked by a server keyword named {name}")
+        file, _, symbol = to.partition("#")
+        if not file or not symbol or Path(file).is_absolute() or ".." in Path(file).parts:
+            raise UsageError("give --to as a path inside the target and a name, such as support/server.ts#createContent")
+        declared[norm(name)] = {"name": name, "to": to, "by": by, "at": now()}
+        self.sync()
 
     # -- plan approval ------------------------------------------------------------------------------------
 
