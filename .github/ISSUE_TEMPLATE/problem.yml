@@ -1,0 +1,39 @@
+name: "🐞 Something failed"
+description: A wrong result, an error or a test that was validated and should not be
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "🔐 Remove passwords, tokens and private addresses. Do not attach the `evidence` folder."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options:
+        - A test is validated but does not check the same
+        - A correct migration is rejected
+        - A script stops with an error
+        - The analysis misses or misreads something
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: robot
+    attributes:
+      label: The smallest .robot file that shows it
+      render: robotframework
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command and complete message
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: Output of preflight.py, and your agent
+    validations:
+      required: true

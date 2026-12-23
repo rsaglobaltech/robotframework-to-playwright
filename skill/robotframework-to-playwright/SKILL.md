@@ -7,7 +7,14 @@ compatibility: Python 3.11+ with robotframework 6.1+, Node.js 22, 24 or 26 with 
 
 # Robot Framework to Playwright
 
-Scripts establish facts: what exists, what ran, what matched. You make the translation decisions. A test counts as migrated only when `validate_migration.py` says `validated`, because a passing Playwright test may have lost an assertion without anyone noticing.
+Migrate Robot Framework tests to Playwright + TypeScript, and prove that they still test the same things. A migrated test can pass after losing an assertion, and nobody notices. So this skill runs both versions and compares them.
+
+- **Analyze and plan** without running the project. No code is written before the user approves the plan.
+- **Migrate** one test, one suite or everything: SeleniumLibrary, Browser and RequestsLibrary. The original tests are never changed.
+- **Validate** assertions, typed texts, clicks and requests against the original, and invert the assertions to see that they can fail.
+- **Repair, resume and report** from a manifest that keeps the state of every test.
+
+Scripts establish facts: what exists, what ran, what matched. You make the translation decisions. A test counts as migrated only when `validate_migration.py` says `validated`.
 
 ## Setup
 
@@ -80,10 +87,11 @@ If tests cannot run here, set `unverified` with the reason. Do not describe such
 
 ### repair
 
-1. Read the findings, then the error, screenshot and trace listed under `playwright` in the manifest.
-2. Decide which side is wrong: the migration, the application, the data or the original test. Compare with the baseline evidence.
-3. Fix only the migration. Do not change an expectation, skip, add retries or add sleeps to get a pass; validation rejects them, and they hide the defect that you were asked to find.
-4. Validate again. After three different attempts at the same failure, stop and tell the user what you know.
+1. Read the findings and the error under `playwright` in the manifest, where known secrets are masked. That is usually enough.
+2. Screenshots and traces in `W/evidence/` are not masked, and a trace records typed values, passwords included. Do not open them yourself when the test types a real credential: tell the user which file to look at and what to look for. Never repeat a credential in a reply, the code or the report.
+3. Decide which side is wrong: the migration, the application, the data or the original test. Compare with the baseline evidence.
+4. Fix only the migration. Do not change an expectation, skip, add retries or add sleeps to get a pass; validation rejects them, and they hide the defect that you were asked to find.
+5. Validate again. After three different attempts at the same failure, stop and tell the user what you know.
 
 ### resume
 

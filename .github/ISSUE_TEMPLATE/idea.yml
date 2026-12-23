@@ -1,0 +1,10 @@
+name: "💡 Idea or result"
+description: Something the skill should do, or how it worked with your project
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Tell us
+      description: For a result, say how many tests were validated and what blocked the rest. Do not name a private project.
+    validations:
+      required: true

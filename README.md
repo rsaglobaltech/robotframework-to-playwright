@@ -154,7 +154,13 @@ Continue the migration and give me the report
 
 ## 🤝 Contribute
 
-Did it fail with your project? [Open an issue](https://github.com/rsaglobaltech/robotframework-to-playwright/issues) with a small `.robot` file that shows it. Remove passwords and private addresses first.
+Help is welcome, and you do not need to write code:
+
+- 🐞 **It failed with your project?** [Open an issue](https://github.com/rsaglobaltech/robotframework-to-playwright/issues/new/choose) with a small `.robot` file that shows it.
+- 📊 **You migrated a project?** Tell us how many tests were validated and what blocked the rest.
+- 🧩 **A keyword is missing or wrong?** The tables in `references/` are the easiest first change.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Never send passwords, private addresses or evidence folders.
 
 ## 🛠️ Develop
 

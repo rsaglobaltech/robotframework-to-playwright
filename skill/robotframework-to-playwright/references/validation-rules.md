@@ -27,7 +27,7 @@
 | `empty-check`, `unknown-assertion-id` | the evidence proves nothing | correct the `check` |
 | `ineffective-assertion` | it passes even when inverted | usually a missing `await`, or an `expect` that is not the one `check` provides |
 | `mutation-not-run` | no proof that it can fail | repair the inverted run |
-| `outcome-differs`, `not-run`, `test-not-found` | the results do not match, or there is none | read the error and the trace |
+| `outcome-differs`, `not-run`, `test-not-found` | the results do not match, or there is none | read the error; for the trace, see `repair` in `SKILL.md` |
 | `flaky-baseline`, `no-baseline` | the original cannot be a reference | stabilise its data or environment first; do not migrate a coin toss |
 | `fails-elsewhere`, `fails-outside-assertion` | both fail, but not provably for the same reason | compare the two errors |
 | `missing-tag`, `missing-teardown` | lost metadata or cleanup | restore it |

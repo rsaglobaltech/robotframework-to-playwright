@@ -1,4 +1,11 @@
 {
   "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
-  "paths": ["./skill"]
+  "paths": ["./skill"],
+  "groupings": [
+    {
+      "title": "Test migration",
+      "description": "Move Robot Framework suites to Playwright + TypeScript, and prove that every migrated test still checks the same things: both versions run and are compared.",
+      "skills": ["robotframework-to-playwright"]
+    }
+  ]
 }
