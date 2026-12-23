@@ -7,6 +7,7 @@
 **An agent skill that migrates Robot Framework to Playwright + TypeScript, and proves it by running both versions.**
 
 [![Agent Skill](https://img.shields.io/badge/Agent-Skill-8A2BE2)](https://agentskills.io)
+[![skills.sh](https://skills.sh/b/rsaglobaltech/robotframework-to-playwright)](https://skills.sh/rsaglobaltech/robotframework-to-playwright)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-tested-D97757)
 ![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33)
@@ -82,6 +83,16 @@ failed             appointments_list.robot::Staff Appointments Are Displayed Chr
 
 ## 📦 Install
 
+### ⚡ One line, for any agent
+
+```bash
+npx skills add rsaglobaltech/robotframework-to-playwright
+```
+
+The [skills](https://github.com/vercel-labs/skills) installer asks which agents to install it for. It sends anonymous usage data; that is how [skills.sh](https://www.skills.sh) counts installs.
+
+### 📂 By hand
+
 Get the code first:
 
 ```bash
@@ -128,7 +139,7 @@ Create a ZIP file of the skill:
 
 > 💡 Prefer an agent on your computer. Validation runs both versions against your application, and a chat in the browser usually cannot reach it.
 
-> 🧪 The skill was developed and tested with Claude Code. OpenCode 1.18.35 finds it, but no migration was made with it. The other installations follow each product's documentation and were not tested.
+> 🧪 The skill was developed and tested with Claude Code. OpenCode 1.18.35 finds it, but no migration was made with it. The one-line installation and the others follow each product's documentation and were not tested.
 
 ## 🚀 Use
 
