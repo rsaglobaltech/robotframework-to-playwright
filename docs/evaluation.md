@@ -135,6 +135,10 @@ The complete suite, browsers included, on GitHub's machines (2026-12-22, commit 
 
 The browser tests with Edge on Windows, original and migrated: 29 of 29 (run 51128741959).
 
+With Node.js 26.15.1, on 2026-12-23: 220 of 220 on Linux in Docker (`sandbox/linux/test.sh`). Windows was not repeated.
+
+The runs on GitHub's machines belong to the private repository where the project started, so their pages are not public.
+
 The first Windows run passed 166 of 169. One failure was in a test, one was a page of the demo application that was too fast for a slow machine, and one was a defect of the skill: reading the manifest failed while a validation was saving it.
 
 The Harbor and Plone pilots were validated before actions other than typed text were compared, and were not repeated.

@@ -77,7 +77,7 @@ failed             appointments_list.robot::Staff Appointments Are Displayed Chr
 ## 📋 Requirements
 
 - 🐍 Python 3.11+ with Robot Framework 6.1+, preferably the environment of your Robot project
-- 🟢 Node.js 20+
+- 🟢 Node.js, latest LTS: **26.15.1 or later**. Node.js 22 and 24 also work, with their latest update. 🔐 Do not use 26.0 to 26.15.0: they have a [critical vulnerability](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) (CVE-2026-143945)
 - 🌐 Chrome or Edge, only to validate
 
 ## 📦 Install

@@ -2,7 +2,7 @@
 name: robotframework-to-playwright
 description: Migrate Robot Framework tests (SeleniumLibrary, Browser Library, RequestsLibrary, .robot and .resource files) to Playwright Test with TypeScript, one test, suite or project at a time, and prove that each migrated test checks the same things. Use this skill whenever the user wants to convert, port, rewrite or move Robot Framework tests or keywords to Playwright, to analyze or plan such a migration, to validate, repair or resume one already started, or to report its progress, even if they only say "move our robot tests to playwright" or "why does this migrated test fail".
 license: MIT
-compatibility: Python 3.11+ with robotframework 6.1+, Node.js 20+. Browsers are needed only to validate.
+compatibility: Python 3.11+ with robotframework 6.1+, Node.js 22, 24 or 26 with its latest update (on 26, at least 26.15.1). Browsers are needed only to validate.
 ---
 
 # Robot Framework to Playwright
