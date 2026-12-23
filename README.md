@@ -143,14 +143,107 @@ Create a ZIP file of the skill:
 
 ## 🚀 Use
 
-Ask in your own words:
+Ask in your own words. The agent stops when it needs a decision from you.
+
+### 🐣 First time, or a small project
 
 ```text
 Analyze the Robot project in ../my-robot-tests for a Playwright migration
-Migrate the login suite and validate it
-Why does this migrated test fail?
-Continue the migration and give me the report
 ```
+```text
+Migrate the login suite to ../my-playwright-tests and validate it
+```
+
+### 🏢 A large project, step by step
+
+Do not ask for everything at once. These prompts cover what we needed when we migrated a whole project of 48 tests and parts of Plone and Harbor. We only analyzed the largest one, Spryker, with 5,591 tests.
+
+**1. 🔍 See what is there.** Nothing runs and nothing is written in your project.
+
+```text
+Analyze ../my-robot-tests for a migration to Playwright. Do not run any test.
+Tell me how many tests can be migrated now, how many are blocked, and which
+causes block the most tests. Suggest a small suite to start with.
+```
+
+**2. 🧩 Release the blocked tests.** One missing library or Python keyword can block most of the project.
+
+```text
+Many keywords come from an installed package. Its source is in
+../venv/lib/python3.12/site-packages. Analyze again with that folder.
+```
+```text
+List the custom Python keywords that block tests, the most used first. For each
+one, explain what it does and propose a TypeScript replacement. I will decide.
+```
+
+**3. 🛡️ Check that it is safe to run.**
+
+```text
+Before you run anything, look for what the tests and the application can do
+outside: real mail, payments, other servers, system commands, deleted data.
+Show me what you find and wait.
+```
+
+**4. 🗺️ Plan, and start with a pilot.**
+
+```text
+Write the migration plan: suite order, shared keywords, risks, hosts and how
+each suite will be validated. Wait for my approval.
+```
+```text
+I approve the plan. Migrate only the pilot suite, validate it, and tell me what
+you learned before you continue.
+```
+
+**5. ✍️ Continue suite by suite.**
+
+```text
+Continue with the next three suites of the plan. Validate each one before you
+start the next. If one fails three times, stop and explain it.
+```
+```text
+The application is at http://localhost:8080. The URLs are in variables.py:
+pass them to the original tests with --variable. The passwords are in
+environment variables; do not write them in any file.
+```
+```text
+The original setup closes every Chrome window. Run the original tests in a
+container, not on my computer.
+```
+
+**6. ⏯️ Come back another day.**
+
+```text
+Resume the migration in ../my-robot-tests-migration. Tell me what is validated,
+what changed since the last time and what comes next.
+```
+
+**7. 🔧 Understand a failure.**
+
+```text
+This test passes in Robot and fails in Playwright. Find out which side is wrong:
+the migration, the application, the data or the original test. Do not change
+what the test expects.
+```
+```text
+This original test always fails in Firefox. Take its reference in Chrome, and
+validate it separately.
+```
+
+**8. 💥 Prove it.** The best question at the end, and the one that found a mistake that 48 green tests had hidden.
+
+```text
+In my local copy of the application, break the save operation on purpose. Run
+the original and the migrated suite, and compare which tests fail and at which
+check. Restore the application afterwards.
+```
+```text
+Generate the report. Keep apart what is validated, what is blocked and what you
+could not prove, and list the replacements that I declared.
+```
+
+> 💡 The prompts are examples: change the paths, the addresses and the browser. They follow the steps of [our migrations](docs/evaluation.md); they are not a word-for-word record.
 
 ## 🤝 Contribute
 
@@ -168,8 +261,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Never send passwords, private add
 uv sync                                  # Python tools and Robot libraries
 npm install                              # specgate, pinned in package.json
 uv run rfbrowser init chromium
-uv run pytest -q -m "not browser"        # seconds
-uv run pytest -q -m browser              # two to three minutes, real browsers
+uv run pytest -q -m "not browser"        # one or two minutes
+uv run pytest -q -m browser              # about four minutes, real browsers
 npx specgate check                       # the gate
 ```
 
