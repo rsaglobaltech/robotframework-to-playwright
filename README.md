@@ -1,18 +1,78 @@
-# 🤖 ➜ 🎭 robotframework-to-playwright
+<div align="center">
 
-An [Agent Skill](https://agentskills.io) that migrates Robot Framework tests to Playwright Test with TypeScript, and proves that each migrated test checks the same things.
+# 🤖 ➜ 🎭 Robot Framework to Playwright
 
-The skill is `skill/robotframework-to-playwright/`; everything else here is for its development.
+### Your migrated tests pass. But do they still test the same things?
 
-## ✨ What it does
+**An agent skill that migrates Robot Framework to Playwright + TypeScript, and proves it by running both versions.**
 
-- 🔍 **Analyzes** SeleniumLibrary, Browser and RequestsLibrary suites without running them.
-- 🗺️ **Plans** the migration and waits for your approval before it writes code.
-- ✍️ **Migrates** one test, one suite or the whole project. The original tests are never changed.
-- ✅ **Validates** by running both versions and comparing assertions, typed texts, clicks and requests.
-- 🔧 **Repairs**, ⏯️ **resumes** and 📊 **reports**, from a manifest that keeps the state.
+[![Agent Skill](https://img.shields.io/badge/Agent-Skill-8A2BE2)](https://agentskills.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+![Claude Code](https://img.shields.io/badge/Claude_Code-tested-D97757)
+![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33)
+![Robot Framework](https://img.shields.io/badge/Robot_Framework-6.1+-000000)
+![Systems](https://img.shields.io/badge/macOS_%7C_Linux_%7C_Windows-tested-0078D4)
 
-Largest migration so far: a public project with 48 tests, 48 validated. See [the evaluation](docs/evaluation.md).
+[Install](#-install) · [How it works](#-how-it-works) · [Proof](#-proof-on-real-projects) · [Limits](#%EF%B8%8F-known-limits)
+
+</div>
+
+---
+
+## 😱 The problem
+
+An AI agent can rewrite a Robot test in seconds. The new test is green. And it may have lost an assertion, typed another value or skipped a step, with nobody noticing.
+
+**A green test is not proof. A comparison is.**
+
+| | Only converting | This skill |
+|---|:---:|:---:|
+| Writes Playwright code | ✅ | ✅ |
+| Runs the original and the migrated test | ❌ | ✅ |
+| Compares each assertion, typed text, click and request | ❌ | ✅ |
+| Inverts the assertions, to see that they can fail | ❌ | ✅ |
+| Rejects skips, sleeps, added retries and invented selectors | ❌ | ✅ |
+| Says plainly what it could not prove | ❌ | ✅ |
+
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    A["🔍 Analyze"] --> B["🗺️ Plan"]
+    B --> C{"👤 You approve"}
+    C --> D["✍️ Migrate"]
+    D --> E["🤖 Run the original<br/>3 times"]
+    D --> F["🎭 Run the migrated<br/>normal and inverted"]
+    E --> G{"⚖️ Same behaviour?"}
+    F --> G
+    G -->|yes| H["✅ validated"]
+    G -->|no| I["🔧 Repair"]
+    I --> D
+```
+
+- 🔒 **Your original tests are never changed**, and no code is written before you approve the plan.
+- 🧩 **SeleniumLibrary, Browser and RequestsLibrary**, by test, by suite or the whole project.
+- ⏯️ **Stop and resume at any time**: a manifest keeps the state of every test.
+- 🕵️ **The agent cannot declare success.** Only the scripts write `validated`, and only with evidence.
+
+```text
+validated          login.robot::Valid Login Should Succeed
+validated          update_appointment.robot::Staff Can Update Appointments
+failed             appointments_list.robot::Staff Appointments Are Displayed Chronologically
+    outcome-differs: original: fail, migrated: passed
+```
+
+## 🏆 Proof on real projects
+
+| Public project | Migrated | Validated |
+|---|:---:|:---:|
+| [dental-appointment](https://github.com/shanebishop/dental-appointment), the whole project: React, Django, PostgreSQL | 48 | **48** ✅ |
+| [Plone](https://github.com/plone/Products.CMFPlone), two suites | 12 | **12** ✅ |
+| [Harbor](https://github.com/goharbor/harbor), one test | 1 | **1** ✅ |
+
+💥 **Then we broke the application on purpose.** In each of these projects, the original and the migrated test failed at the same check. In one of them this also exposed a mistake that 48 green tests had hidden. The numbers, the failures and what stays unproven are in [the evaluation](docs/evaluation.md).
+
+⭐ **If this saves you a migration, a star helps other teams find it.**
 
 ## 📋 Requirements
 
@@ -75,11 +135,15 @@ Create a ZIP file of the skill:
 Ask in your own words:
 
 ```text
-Analyze the Robot project in ../robot_ui_tests for a Playwright migration
+Analyze the Robot project in ../my-robot-tests for a Playwright migration
 Migrate the login suite and validate it
 Why does this migrated test fail?
 Continue the migration and give me the report
 ```
+
+## 🤝 Contribute
+
+Did it fail with your project? [Open an issue](https://github.com/rsaglobaltech/robotframework-to-playwright/issues) with a small `.robot` file that shows it. Remove passwords and private addresses first.
 
 ## 🛠️ Develop
 
@@ -117,3 +181,7 @@ npx specgate check                       # the gate
 - An original that fails always in one browser has no passing reference there. It needs another browser, validated apart, or it stays unvalidated.
 - Library keyword lists come from SeleniumLibrary 6.9.0, Browser 21.1.0 and RequestsLibrary 0.9.7. A keyword that exists only in another version appears as unresolved.
 - Supported browsers: Chrome and Edge. Tested with Chrome and Chromium on macOS, Linux and Windows, and with Edge on Windows. Firefox, WebKit and remote grids are out of scope. The originals of one pilot ran in Firefox; the migrated tests never did.
+
+## 📄 License
+
+[MIT](LICENSE)
